@@ -1,0 +1,17 @@
+[
+  {
+    "id": "demo-reference",
+    "title": "Synthetic demonstration record — not a real publication",
+    "year": 2026,
+    "doi": "10.1234/example.2026",
+    "source_url": "https://doi.org/10.1234/example.2026",
+    "verification_status": "unverified",
+    "claims": [
+      {
+        "text": "Demonstration only; not a medical claim.",
+        "source_id": "demo-reference",
+        "reviewed": false
+      }
+    ]
+  }
+]
