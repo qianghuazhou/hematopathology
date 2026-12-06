@@ -1,0 +1,59 @@
+@import url("theme-tokens.css");
+
+/* Shared presentation for the homepage's diagnostic references and subpages. */
+.heme-reference {
+  --bg: var(--paper);
+  --panel: var(--surface);
+  --card: var(--surface);
+  --text: var(--ink);
+  --muted: var(--slate);
+  --primary: var(--moss);
+  --primary-2: var(--moss);
+  --accent: var(--moss);
+  --accent-soft: var(--moss-soft);
+  --border: var(--line);
+  --soft: var(--moss-soft);
+  --tag: var(--moss-soft);
+  --blue: var(--moss);
+  --navy: var(--moss);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.heme-reference h1,
+.heme-reference h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+.heme-reference h1 { color: var(--ink); }
+.heme-reference h2 { color: var(--moss); }
+.heme-reference .reference-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--moss);
+  box-shadow: none;
+  color: var(--ink);
+}
+.heme-reference .reference-hero h1 {
+  color: var(--ink);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+.heme-reference .reference-hero p,
+.heme-reference .reference-hero small { color: var(--slate); }
+.heme-reference .reference-hero .eyebrow { color: var(--eosin-ink); }
+.heme-reference :is(.reference-hero a, .back-link, .back) { color: var(--moss); }
+.heme-reference .reference-hero .toc {
+  background: var(--moss-soft);
+  border-color: var(--line);
+}
+.heme-reference :is(.card, .panel, .sidebar, .section-card) { border-radius: var(--radius); }
+.heme-reference :is(input[type="search"], input[type="text"], select) { border-color: var(--line-strong); }
+.heme-reference :focus-visible {
+  outline: 3px solid var(--hema);
+  outline-offset: 2px;
+}
+@media print {
+  body.heme-reference { background: #fff; }
+}

@@ -1,0 +1,20 @@
+:root{
+  --ink:#1E1B33;
+  --slate:#5B5873;
+  --paper:#FBF9F6;
+  --surface:#FFFFFF;
+  --line:#E6E1DA;
+  --line-strong:#CFC8BE;
+
+  --hema:#3B3F8F;      --hema-soft:#ECEDF8;
+  --eosin:#C2456F;     --eosin-ink:#A8335B;  --eosin-soft:#FBEAF0;
+  --moss:#25695A;      --moss-soft:#E6F2EF;
+
+  --font-body:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  --radius:12px;
+  --radius-lg:16px;
+  --width:1200px;
+}
