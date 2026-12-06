@@ -3,501 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hematopathology Resources Dashboard</title>
-  <style>
-    :root {
-      --primary: #243447;
-      --primary-2: #2f455c;
-      --accent: #1f7abd;
-      --accent-soft: #eaf4fc;
-      --bg: #f5f7fa;
-      --card: #ffffff;
-      --text: #263238;
-      --muted: #667085;
-      --border: #dde4ec;
-      --shadow: 0 10px 24px rgba(36, 52, 71, 0.08);
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-      line-height: 1.55;
-      background: radial-gradient(circle at top left, #e8f3fb 0, transparent 34%), var(--bg);
-      color: var(--text);
-    }
-
-    .page {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 28px 0 40px;
-    }
-
-    header {
-      overflow: hidden;
-      position: relative;
-      padding: 34px 30px;
-      margin-bottom: 26px;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    header::after {
-      content: "";
-      position: absolute;
-      inset: auto -80px -120px auto;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      letter-spacing: -0.03em;
-    }
-
-    .subtitle {
-      margin: 8px 0 0;
-      max-width: 720px;
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 1rem;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 0 22px;
-      flex-wrap: wrap;
-    }
-
-    .search {
-      flex: 1 1 320px;
-      min-width: 240px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(36, 52, 71, 0.04);
-    }
-
-    .count {
-      color: var(--muted);
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-
-    section {
-      margin-top: 30px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 14px;
-      color: var(--primary);
-      font-size: 0.92rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .section-title::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--border);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    .card {
-      display: flex;
-      min-height: 76px;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 5px;
-      padding: 11px 14px;
-      color: inherit;
-      text-decoration: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 4px 14px rgba(36, 52, 71, 0.035);
-      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-    }
-
-    .card:hover,
-    .card:focus-visible {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-      outline: none;
-    }
-
-    .card-title {
-      margin: 0;
-      color: var(--accent);
-      font-size: 1rem;
-      font-weight: 750;
-      line-height: 1.3;
-    }
-
-    .tag {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      padding: 2px 7px;
-      color: var(--primary);
-      background: var(--accent-soft);
-      border: 1px solid #d6eafa;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    footer {
-      margin-top: 42px;
-      padding-top: 20px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 640px) {
-      .page {
-        width: min(100% - 20px, 1180px);
-        padding-top: 14px;
-      }
-
-      header {
-        padding: 26px 20px;
-        border-radius: 16px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <title>Hematopathology Resources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <main class="page">
-    <header>
-      <h1>Hematopathology Resources</h1>
-      <p class="subtitle">Diagnostic reporting, synoptic generators, reference pages, and daily-practice utilities.</p>
-    </header>
-
-    <div class="toolbar" aria-label="Dashboard tools">
-      <input id="searchInput" class="search" type="search" placeholder="Search tools, references, or versions..." aria-label="Search dashboard" />
-      <div id="resultCount" class="count"></div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#reporting">Reporting tools</a>
+        <a href="#utilities">Utilities</a>
+        <a href="#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="#searchInput">Search <kbd>/</kbd></a>
+      </nav>
     </div>
+  </header>
 
-    <section>
-      <h2 class="section-title">Reporting Tools</h2>
-      <div class="grid">
-        
-        <a href="cbc_smear_comment_generator_v91.html" class="card">
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Diagnostic reporting and reference</p>
+        <h1>Reporting tools and references for hematopathology practice.</h1>
+        <p class="lede">Synoptic generators, daily-practice utilities and diagnostic references, in one place.</p>
+        <div class="search-row" role="search">
+          <label class="visually-hidden" for="searchInput">Search tools and references</label>
+          <input id="searchInput" class="search" type="search" placeholder="Search tools, references or versions" autocomplete="off" />
+        </div>
+        <div id="resultCount" class="count" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="reporting" class="section cat-reporting">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z M15 3v4h4 M10 12h6 M10 16h6"/></svg></span>
           <div>
-            <h3 class="card-title">CBC Smear Reporting</h3>
-            
+            <h2>Reporting tools</h2>
+            <p>Generators that build report text from your selections.</p>
           </div>
+        </div>
+        <div class="cards">
+        <a href="cbc_smear_comment_generator_v91.html" class="card">
+          <h3 class="card-title">CBC Smear Reporting</h3>
           <span class="tag">v91</span>
         </a>
-
         <a href="bone_marrow_workspace.html" class="card">
-          <div>
-            <h3 class="card-title">Bone Marrow Reporting Workspace</h3>
-            
-          </div>
+          <h3 class="card-title">Bone Marrow Reporting Workspace</h3>
           <span class="tag">v17</span>
         </a>
-
         <a href="lymphoma_reporting_workspace.html" class="card">
-          <div>
-            <h3 class="card-title">Lymphoma Reporting Workspace</h3>
-            
-          </div>
+          <h3 class="card-title">Lymphoma Reporting Workspace</h3>
           <span class="tag">v1</span>
         </a>
-
         <a href="lymph_node_morphology_generator.html" class="card">
-          <div>
-            <h3 class="card-title">Lymph Node Morphology Description</h3>
-            
-          </div>
+          <h3 class="card-title">Lymph Node Morphology Description</h3>
           <span class="tag">v1</span>
         </a>
-
         <a href="heme_bodyfluid_comment_generator.html" class="card">
-          <div>
-            <h3 class="card-title">Body Fluid Reporting</h3>
-            
-          </div>
+          <h3 class="card-title">Body Fluid Reporting</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="integrated_hematopathology_cytology.html" class="card">
-          <div>
-            <h3 class="card-title">Cytology Reporting</h3>
-            
-          </div>
+          <h3 class="card-title">Cytology Reporting</h3>
           <span class="tag">v3.0</span>
         </a>
-<a href="Hb Electrophoresis Reporting Generator.html" class="card">
-          <div>
-            <h3 class="card-title">Hb Electrophoresis Reporting</h3>
-            
-          </div>
+        <a href="Hb Electrophoresis Reporting Generator.html" class="card">
+          <h3 class="card-title">Hb Electrophoresis Reporting</h3>
           <span class="tag">v6.0</span>
         </a>
         <a href="IgG4_RD_Synoptic_Generator.html" class="card">
-          <div>
-            <h3 class="card-title">IgG4-Related Disease</h3>
-            
-          </div>
+          <h3 class="card-title">IgG4-Related Disease</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="castleman_diagnostic_template.html" class="card">
-          <div>
-            <h3 class="card-title">Castleman Disease</h3>
-            
-          </div>
+          <h3 class="card-title">Castleman Disease</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="rosai_dorfman_reference_v2.html" class="card">
-          <div>
-            <h3 class="card-title">Rosai–Dorfman Disease</h3>
-            
-          </div>
+          <h3 class="card-title">Rosai–Dorfman Disease</h3>
           <span class="tag">v2.0</span>
         </a>
         <a href="diagnosis_templates_v3.html" class="card">
-          <div>
-            <h3 class="card-title">Diagnosis Templates</h3>
-            
-          </div>
+          <h3 class="card-title">Diagnosis Templates</h3>
           <span class="tag">v3.0</span>
         </a>
-        <a href="flow_cytometry_reporting_tool.html" class="card"><div><h3 class="card-title">Flow Cytometry Reporting</h3></div><span class="tag">v1</span></a>
+        <a href="flow_cytometry_reporting_tool.html" class="card">
+          <h3 class="card-title">Flow Cytometry Reporting</h3>
+          <span class="tag">v1</span>
+        </a>
+        </div>
       </div>
     </section>
 
-
-<section>
-      <h2 class="section-title">Utilities</h2>
-      <div class="grid">
-        <a href="cell_counter_v3.html" class="card">
+    <section id="utilities" class="section cat-utilities">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10 M18 7h2 M4 17h2 M10 17h10 M14 5v4 M6 15v4"/></svg></span>
           <div>
-            <h3 class="card-title">Cell Counter</h3>
-            
+            <h2>Utilities</h2>
+            <p>Counters and estimators for the bench and the microscope.</p>
           </div>
+        </div>
+        <div class="cards">
+        <a href="cell_counter_v3.html" class="card">
+          <h3 class="card-title">Cell Counter</h3>
           <span class="tag">v3.0</span>
         </a>
-
         <a href="schistocyte_assisted_counter_v2.html" class="card">
-          <div>
-            <h3 class="card-title">Schistocyte Counter</h3>
-            
-          </div>
+          <h3 class="card-title">Schistocyte Counter</h3>
           <span class="tag">v2.0</span>
         </a>
-
         <a href="megakaryocyte_morphology_classifier.html" class="card">
-          <div>
-            <h3 class="card-title">Megakaryocyte Morphology</h3>
-            
-          </div>
+          <h3 class="card-title">Megakaryocyte Morphology</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="cd34_estimator.html" class="card">
-          <div>
-            <h3 class="card-title">CD34 BM IHC Estimation Tool</h3>
-            
-          </div>
+          <h3 class="card-title">CD34 BM IHC Estimation Tool</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="ki67_automated_estimator.html" class="card">
-          <div>
-            <h3 class="card-title">Ki-67 IHC Estimation Tool</h3>
-            
-          </div>
+          <h3 class="card-title">Ki-67 IHC Estimation Tool</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="p53_estimator.html" class="card">
-          <div>
-            <h3 class="card-title">p53 IHC Estimation Tool</h3>
-            
-          </div>
+          <h3 class="card-title">p53 IHC Estimation Tool</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="Tumor_ROI_Smart_Assist_Layer.html" class="card">
-          <div>
-            <h3 class="card-title">Nuclear IHC Estimation Tool</h3>
-            
-          </div>
+          <h3 class="card-title">Nuclear IHC Estimation Tool</h3>
           <span class="tag">v1.0</span>
         </a>
-
         <a href="membrane_stain_estimator.html" class="card">
-          <div>
-            <h3 class="card-title">Membrane IHC Estimation Tool</h3>
-            
-          </div>
+          <h3 class="card-title">Membrane IHC Estimation Tool</h3>
           <span class="tag">v1.0</span>
         </a>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">Subpages and Diagnostic References</h2>
-      <div class="grid">
-        
-
-
-        
-
-        <a href="transfusion_medicine.html" class="card">
+    <section id="references" class="section cat-references">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h10"/></svg></span>
           <div>
-            <h3 class="card-title">Transfusion Medicine</h3>
-            
+            <h2>References and subpages</h2>
+            <p>Diagnostic references, education and practice updates.</p>
           </div>
+        </div>
+        <div class="cards">
+        <a href="transfusion_medicine.html" class="card">
+          <h3 class="card-title">Transfusion Medicine</h3>
           <span class="tag">Subpage</span>
         </a>
-
         <a href="practice_update.html" class="card">
-          <div>
-            <h3 class="card-title">Practice Update — Weekly Evidence Watch</h3>
-            
-          </div>
+          <h3 class="card-title">Practice Update — Weekly Evidence Watch</h3>
           <span class="tag">Weekly</span>
         </a>
-
         <a href="research.html" class="card">
-          <div>
-            <h3 class="card-title">Research</h3>
-            
-          </div>
+          <h3 class="card-title">Research</h3>
           <span class="tag">Subpage</span>
         </a>
-
         <a href="RCReview/RCReview_index.html" class="card">
-          <div>
-            <h3 class="card-title">Royal College Review</h3>
-            
-          </div>
+          <h3 class="card-title">Royal College Review</h3>
           <span class="tag">Education</span>
         </a>
-
         <a href="aggressive_large_b_cell_lymphoma_approach_v4.html" class="card">
-          <div>
-            <h3 class="card-title">Aggressive B-Cell Lymphoma Approach</h3>
-            
-          </div>
+          <h3 class="card-title">Aggressive B-Cell Lymphoma Approach</h3>
           <span class="tag">v4 · WHO/ICC</span>
         </a>
-
         <a href="mediastinal_lymphoma_reference.html" class="card">
-          <div>
-            <h3 class="card-title">Mediastinal Lymphomas</h3>
-            
-          </div>
+          <h3 class="card-title">Mediastinal Lymphomas</h3>
           <span class="tag">Reference</span>
         </a>
-
         <a href="plasmacytosis_lymph_node_differential.html" class="card">
-          <div>
-            <h3 class="card-title">Lymph Node Plasmacytosis</h3>
-            
-          </div>
+          <h3 class="card-title">Lymph Node Plasmacytosis</h3>
           <span class="tag">Reference</span>
         </a>
-
         <a href="mzl_lpl_reference.html" class="card">
-          <div>
-            <h3 class="card-title">MZL vs LPL</h3>
-            
-          </div>
+          <h3 class="card-title">MZL vs LPL</h3>
           <span class="tag">Reference</span>
         </a>
-
         <a href="t_cell_lymphoma_diagnostic_reference_v2.html" class="card">
-          <div>
-            <h3 class="card-title">T-Cell Lymphoma Approach</h3>
-            
-          </div>
+          <h3 class="card-title">T-Cell Lymphoma Approach</h3>
           <span class="tag">Reference</span>
         </a>
-
         <a href="WHO2022_MPN_Diagnostic_Criteria_Tool.html" class="card">
-          <div>
-            <h3 class="card-title">WHO 2022 MPN Diagnostic Criteria</h3>
-            
-          </div>
+          <h3 class="card-title">WHO 2022 MPN Diagnostic Criteria</h3>
           <span class="tag">Reference</span>
         </a>
-
         <a href="heme_ihc_reference_v3.html" class="card">
-          <div>
-            <h3 class="card-title">IHC Stains Reference</h3>
-            
-          </div>
+          <h3 class="card-title">IHC Stains Reference</h3>
           <span class="tag">v3</span>
         </a>
-
         <a href="NYGH_WHO_HAEM5_Molecular_Workflow_2026.html" class="card">
-          <div>
-            <h3 class="card-title">NYGH WHO-HAEM5 Molecular Workflow</h3>
-            
-          </div>
+          <h3 class="card-title">NYGH WHO-HAEM5 Molecular Workflow</h3>
           <span class="tag">Reference</span>
         </a>
         <a href="fungal_histopathology_reference.html" class="card">
-          <div><h3 class="card-title">Fungal Histopathology &amp; Mimics</h3></div>
+          <h3 class="card-title">Fungal Histopathology &amp; Mimics</h3>
           <span class="tag">Diagnostic Reference</span>
         </a>
-
-        <a href="lymph_node_nonlymphoma_reference.html" class="card"><div><h3 class="card-title">Non-Lymphoma Lymph Node Pathology</h3></div><span class="tag">Diagnostic Reference</span></a>
-
-        <a href="benign_lymph_node_inclusions.html" class="card"><div><h3 class="card-title">Benign Non-Lymphoid Inclusions in Lymph Nodes</h3></div><span class="tag">Reference</span></a>
+        <a href="lymph_node_nonlymphoma_reference.html" class="card">
+          <h3 class="card-title">Non-Lymphoma Lymph Node Pathology</h3>
+          <span class="tag">Diagnostic Reference</span>
+        </a>
+        <a href="benign_lymph_node_inclusions.html" class="card">
+          <h3 class="card-title">Benign Non-Lymphoid Inclusions in Lymph Nodes</h3>
+          <span class="tag">Reference</span>
+        </a>
+        </div>
       </div>
     </section>
 
-    
-
-    <footer>
-      © 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      © 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.
+    </div>
+  </footer>
 
   <script>
     const searchInput = document.getElementById('searchInput');
     const resultCount = document.getElementById('resultCount');
     const cards = Array.from(document.querySelectorAll('.card'));
+    const sections = Array.from(document.querySelectorAll('.section'));
 
     function updateSearch() {
       const query = searchInput.value.trim().toLowerCase();
@@ -510,10 +247,22 @@
         if (match) visible += 1;
       });
 
+      sections.forEach(section => {
+        const any = Array.from(section.querySelectorAll('.card')).some(c => c.style.display !== 'none');
+        section.style.display = any ? '' : 'none';
+      });
+
       resultCount.textContent = `${visible} / ${cards.length} tools`;
     }
 
     searchInput.addEventListener('input', updateSearch);
+    document.addEventListener('keydown', event => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if (event.key === '/' && !typing) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
     updateSearch();
   </script>
 </body>
