@@ -133,3 +133,28 @@ kbd{padding:1px 7px;border:1px solid var(--line);border-radius:6px;background:va
   .subpage .table-wrap { overflow: visible; }
   .subpage .report-output { color: var(--ink); background: var(--surface); }
 }
+
+/* Reporting form controls. Dynamic preset buttons keep their existing class. */
+.reporting-form :is(select, input:not([type]), input[type="text"]) {
+  width: 100%; max-width: 100%; min-width: 0; min-height: 44px;
+  padding: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+.reporting-form :is(.hint, .small, .ref) { color: var(--slate); }
+.reporting-form .sheet > h2:first-child { margin-top: 0; }
+.reporting-form :is(.actions, .sheet, .field) { margin-bottom: 12px; }
+.reporting-form .preset-button {
+  min-height: 44px; padding: 4px 12px; text-align: left; font: inherit;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.reporting-form :is(.tab.active, .specimen-toggle .active, .preset-button.selected) {
+  color: var(--hema); background: var(--hema-soft); border-color: var(--hema);
+  text-decoration: underline;
+}
+.reporting-form :is(.btn, .pill-option, textarea, select) { max-width: 100%; }
+.reporting-form .report-output { min-height: 16em; }
+@media print {
+  .reporting-form :is(.no-print, .btns, .actions) { display: none; }
+  .reporting-form .sheet { border: 0; }
+}
