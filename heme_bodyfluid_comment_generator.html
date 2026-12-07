@@ -4,106 +4,123 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Heme Body Fluids / CSF Cytology Comment Generator - FNA Style v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent2:#eff6ff;--danger:#fee2e2;--dangerText:#991b1b}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.35}
-header{background:linear-gradient(135deg,#0f172a,#1d4ed8);color:white;padding:18px 22px}
-header h1{margin:0 0 4px;font-size:22px;letter-spacing:.2px}
-header p{margin:0;color:#dbeafe;font-size:13px}
-main{max-width:1540px;margin:14px auto;padding:0 14px 22px}
-.grid{display:grid;grid-template-columns:280px minmax(560px,1fr) 440px;gap:14px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
-.card h2{font-size:16px;margin:0 0 10px;color:#0f172a}.card h3{font-size:13px;margin:0 0 8px;color:#0f172a}
-label{font-weight:700;font-size:12px;color:#374151}.field{margin-bottom:10px}
-input[type="text"],select,textarea{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:8px 10px;font-size:14px;background:white;color:var(--ink);outline:none}
-input[type="text"]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-
-.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.type-pill{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:9px 10px;font-size:13px;font-weight:700;color:#374151;cursor:pointer;user-select:none}
-.type-pill input{width:auto;margin:0}
-.type-pill:has(input:checked){background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.small{font-size:11px;color:var(--muted);margin-top:5px}.sep{border-top:1px solid var(--line);height:0;margin:12px 0}.warn{color:#b45309;font-weight:600}
-.findings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subcard{border:1px solid var(--line);background:#f8fafc;border-radius:14px;padding:12px}.subcard.active{border-color:#93c5fd;background:#eff6ff}.subcard h3{display:flex;justify-content:space-between;align-items:center;gap:8px}.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;background:#eff6ff;color:#1d4ed8}.badge.gray{background:#f3f4f6;color:#374151}
-.checks{display:grid;grid-template-columns:1fr;gap:6px}.checks label{display:flex;gap:8px;align-items:flex-start;font-weight:600;line-height:1.2;border:1px solid #e5e7eb;background:white;border-radius:9px;padding:6px 8px;margin:0;font-size:13px}.checks input{width:auto;margin:1px 0 0}.compact{display:grid;grid-template-columns:1fr 1fr;gap:6px}.compact label{font-size:13px;padding:5px 7px}
-.btns{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-button{border:0;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer;font-size:13px;background:#e5e7eb;color:#111827}button.primary{background:var(--accent);color:white}button.secondary{background:#e5e7eb;color:#111827}button.danger{background:var(--danger);color:var(--dangerText)}button:active{transform:translateY(1px)}
-#output{background:#0b1220;color:#e5e7eb;border-radius:14px;padding:14px;min-height:500px;font-family:Consolas,Menlo,monospace;font-size:15px;line-height:1.45;border:0;resize:vertical}.mono{font-family:Consolas,Menlo,monospace}
-@media(max-width:1180px){.grid{grid-template-columns:1fr}.findings{grid-template-columns:1fr}#output{min-height:320px}}
-@media print{body{background:white}header,.btns,.small.no-print{display:none}.grid{display:block}.card{box-shadow:none;border:0}#output{color:black;background:white;border:0;padding:0}}
+.grid { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 16px; align-items: start; }
+.output-card { grid-column: 2; grid-row: 1 / span 2; }
+.findings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.checks { display: grid; gap: 4px; }
+.subcard.active { border-color: var(--hema); }
+.warn { color: var(--eosin-ink); }
+@media (max-width: 800px), print {
+  .grid, .findings { grid-template-columns: minmax(0,1fr); }
+  .output-card { grid-column: auto; grid-row: auto; }
+}
+@media screen and (min-width: 801px) {
+  .reporting-form textarea.report-output { min-height: 500px; }
+}
+@media print {
+  .reporting-form textarea.report-output { field-sizing: content; height: auto; overflow: visible; }
+}
 </style>
 </head>
-<body>
-<header><h1>Heme Body Fluids / CSF Cytology Comment Generator</h1><p>Compact one-screen layout with Body Fluid and CSF findings side-by-side; two-button specimen selector; ASCII-safe output.</p></header>
+<body class="subpage">
+<header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting" aria-current="page">Reporting tools</a>
+        <a href="index.html#utilities">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </header>
+<div class="wrap reporting-form">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Heme Body Fluids / CSF Cytology Comment Generator</span></nav>
+<header class="page-header"><span class="chip">Reporting tools</span><h1>Heme Body Fluids / CSF Cytology Comment Generator <small>v6</small></h1><p>Compact one-screen layout with Body Fluid and CSF findings side-by-side; two-button specimen selector; ASCII-safe output.</p></header>
 <main class="grid">
-<section class="card">
+<section class="sheet">
 <h2>Case / Output Options</h2>
-<div class="field"><label>Specimen type</label><div class="type-toggle" role="radiogroup" aria-label="Specimen type"><label class="type-pill"><input type="radio" name="specimenType" value="BODY_FLUID" checked>Body fluid</label><label class="type-pill"><input type="radio" name="specimenType" value="CSF">CSF</label></div></div>
-<div class="field"><label>Site</label><input id="site" type="text" placeholder="e.g., Pleural fluid, right / CSF"/></div>
-<div class="field"><label>Known history</label><input id="history" type="text" placeholder="e.g., CLL; carcinoma; shunt; post-op"/></div>
-<div class="field"><label>Output style</label><select id="style"><option value="SHORT">Short comment</option><option value="REPORT">Report sections</option><option value="EXPANDED">Expanded report</option></select></div>
-<div class="field"><label>Include history line</label><select id="includeHistory"><option value="AUTO" selected>Auto if entered</option><option value="YES">Yes</option><option value="NO">No</option></select></div>
+<div class="field"><label>Specimen type</label><div class="type-toggle" role="radiogroup" aria-label="Specimen type"><label class="type-pill pill-option"><input type="radio" name="specimenType" value="BODY_FLUID" checked>Body fluid</label><label class="type-pill pill-option"><input type="radio" name="specimenType" value="CSF">CSF</label></div></div>
+<div class="field"><label for="site">Site</label><input id="site" type="text" placeholder="e.g., Pleural fluid, right / CSF"/></div>
+<div class="field"><label for="history">Known history</label><input id="history" type="text" placeholder="e.g., CLL; carcinoma; shunt; post-op"/></div>
+<div class="field"><label for="style">Output style</label><select id="style"><option value="SHORT">Short comment</option><option value="REPORT">Report sections</option><option value="EXPANDED">Expanded report</option></select></div>
+<div class="field"><label for="includeHistory">Include history line</label><select id="includeHistory"><option value="AUTO" selected>Auto if entered</option><option value="YES">Yes</option><option value="NO">No</option></select></div>
 <div class="sep"></div>
 <p class="small">Select the specimen type first. The matching finding panel is highlighted. Both panels are visible to avoid scrolling.</p>
 <p class="small warn" id="warn"></p>
 </section>
 
-<section class="card">
+<section class="sheet">
 <h2>Findings</h2>
 <div class="findings">
-<div class="subcard" id="bodyPanel"><h3>Body fluid <span class="badge gray">pleural/peritoneal/pericardial</span></h3><div class="checks compact" id="checksBody">
-<label><input type="checkbox" data-tag="NO_MALIGNANT">No malignant cells seen</label>
-<label><input type="checkbox" data-tag="MALIGNANT_UNCERTAIN">Atypical cells</label>
-<label><input type="checkbox" data-tag="BENIGN_EPITH">Benign epithelial cells</label>
-<label><input type="checkbox" data-tag="REACTIVE_MESO">Reactive mesothelial cells</label>
-<label><input type="checkbox" data-tag="ATYP_MESO">Atypical mesothelial cells, likely reactive</label>
-<label><input type="checkbox" data-tag="MACROPHAGES">Macrophages</label>
-<label><input type="checkbox" data-tag="HEMOSIDERIN_MACS">Hemosiderin-laden macrophages</label>
-<label><input type="checkbox" data-tag="EOSINOPHILS">Eosinophils</label>
-<label><input type="checkbox" data-tag="BACKGROUND_BLOOD">Background blood</label>
-<label><input type="checkbox" data-tag="DEGENERATING_CELLS">Degenerating cells / limited</label>
-<label><input type="checkbox" data-tag="NECRO_DEBRIS">Necro-inflammatory debris</label>
-<label><input type="checkbox" data-tag="NEUTRO_PRED">Neutrophil predominant</label>
-<label><input type="checkbox" data-tag="BACT_COCCI_EC">Extracellular bacterial cocci</label>
-<label><input type="checkbox" data-tag="BACT_COCCI_IC">Intracellular bacterial cocci</label>
-<label><input type="checkbox" data-tag="MIXED_FLORA_EC">Extracellular mixed flora</label>
-<label><input type="checkbox" data-tag="MIXED_FLORA_IC">Intracellular mixed flora</label>
-<label><input type="checkbox" data-tag="FUNGAL_YEAST">Fungal yeast</label>
-<label><input type="checkbox" data-tag="FUNGAL_HYPHAE">Fungal hyphae</label>
-<label><input type="checkbox" data-tag="VIRAL_CPE">Viral cytopathic changes</label>
-<label><input type="checkbox" data-tag="NO_ORGS">No microorganisms seen</label>
-<label><input type="checkbox" data-tag="MONO_ATYP_SMALL_LYMPH">Atypical small lymphoid cells / low-grade LPD</label>
-<label><input type="checkbox" data-tag="MONO_ATYP_LARGE_LYMPH">Atypical large lymphoid cells / high-grade lymphoma</label>
-<label><input type="checkbox" data-tag="MALIGN_GLANDULAR">Malignant glandular cells, ?adenocarcinoma</label>
-<label><input type="checkbox" data-tag="MALIGNANT_CLUSTERS">3D malignant clusters, ?carcinoma</label>
-<label><input type="checkbox" data-tag="LARGE_PLEO_MALIGN">Large pleomorphic malignant cells</label>
-<label><input type="checkbox" data-tag="CORRELATE_CYTO">Correlate with cytology</label>
+<div class="subcard sheet" id="bodyPanel"><h3>Body fluid <span class="chip badge gray">pleural/peritoneal/pericardial</span></h3><div class="checks compact" id="checksBody">
+<label class="pill-option"><input type="checkbox" data-tag="NO_MALIGNANT">No malignant cells seen</label>
+<label class="pill-option"><input type="checkbox" data-tag="MALIGNANT_UNCERTAIN">Atypical cells</label>
+<label class="pill-option"><input type="checkbox" data-tag="BENIGN_EPITH">Benign epithelial cells</label>
+<label class="pill-option"><input type="checkbox" data-tag="REACTIVE_MESO">Reactive mesothelial cells</label>
+<label class="pill-option"><input type="checkbox" data-tag="ATYP_MESO">Atypical mesothelial cells, likely reactive</label>
+<label class="pill-option"><input type="checkbox" data-tag="MACROPHAGES">Macrophages</label>
+<label class="pill-option"><input type="checkbox" data-tag="HEMOSIDERIN_MACS">Hemosiderin-laden macrophages</label>
+<label class="pill-option"><input type="checkbox" data-tag="EOSINOPHILS">Eosinophils</label>
+<label class="pill-option"><input type="checkbox" data-tag="BACKGROUND_BLOOD">Background blood</label>
+<label class="pill-option"><input type="checkbox" data-tag="DEGENERATING_CELLS">Degenerating cells / limited</label>
+<label class="pill-option"><input type="checkbox" data-tag="NECRO_DEBRIS">Necro-inflammatory debris</label>
+<label class="pill-option"><input type="checkbox" data-tag="NEUTRO_PRED">Neutrophil predominant</label>
+<label class="pill-option"><input type="checkbox" data-tag="BACT_COCCI_EC">Extracellular bacterial cocci</label>
+<label class="pill-option"><input type="checkbox" data-tag="BACT_COCCI_IC">Intracellular bacterial cocci</label>
+<label class="pill-option"><input type="checkbox" data-tag="MIXED_FLORA_EC">Extracellular mixed flora</label>
+<label class="pill-option"><input type="checkbox" data-tag="MIXED_FLORA_IC">Intracellular mixed flora</label>
+<label class="pill-option"><input type="checkbox" data-tag="FUNGAL_YEAST">Fungal yeast</label>
+<label class="pill-option"><input type="checkbox" data-tag="FUNGAL_HYPHAE">Fungal hyphae</label>
+<label class="pill-option"><input type="checkbox" data-tag="VIRAL_CPE">Viral cytopathic changes</label>
+<label class="pill-option"><input type="checkbox" data-tag="NO_ORGS">No microorganisms seen</label>
+<label class="pill-option"><input type="checkbox" data-tag="MONO_ATYP_SMALL_LYMPH">Atypical small lymphoid cells / low-grade LPD</label>
+<label class="pill-option"><input type="checkbox" data-tag="MONO_ATYP_LARGE_LYMPH">Atypical large lymphoid cells / high-grade lymphoma</label>
+<label class="pill-option"><input type="checkbox" data-tag="MALIGN_GLANDULAR">Malignant glandular cells, ?adenocarcinoma</label>
+<label class="pill-option"><input type="checkbox" data-tag="MALIGNANT_CLUSTERS">3D malignant clusters, ?carcinoma</label>
+<label class="pill-option"><input type="checkbox" data-tag="LARGE_PLEO_MALIGN">Large pleomorphic malignant cells</label>
+<label class="pill-option"><input type="checkbox" data-tag="CORRELATE_CYTO">Correlate with cytology</label>
 </div></div>
 
-<div class="subcard" id="csfPanel"><h3>CSF <span class="badge gray">cytology</span></h3><div class="checks compact" id="checksCSF">
-<label><input type="checkbox" data-tag="CSF_NO_MALIGNANT">No malignant cells seen</label>
-<label><input type="checkbox" data-tag="CSF_FEW_RBC">Few RBCs</label>
-<label><input type="checkbox" data-tag="CSF_RBC_PREDOM">Predominance of RBCs</label>
-<label><input type="checkbox" data-tag="CSF_LYMPHO_PLEO">Reactive lymphocytes / pleocytosis</label>
-<label><input type="checkbox" data-tag="CSF_NEUTRO_PREDOM">Neutrophil predominant</label>
-<label><input type="checkbox" data-tag="CSF_BM_CONTAM">Maturing hematopoietic elements / BM contamination</label>
-<label><input type="checkbox" data-tag="CSF_RARE_BLASTLIKE">Rare blast-like cells, unclear significance</label>
-<label><input type="checkbox" data-tag="CSF_BLASTS_KNOWN">Blasts present</label>
-<label><input type="checkbox" data-tag="CSF_RARE_ATYPICAL">Rare atypical cells, unclear significance</label>
-<label><input type="checkbox" data-tag="CSF_MALIGN_TUMOR">Malignant tumor cells</label>
-<label><input type="checkbox" data-tag="CSF_BACT_COCCI_IC">Intracellular bacteria</label>
-<label><input type="checkbox" data-tag="CSF_BACT_COCCI_EC">Extracellular bacteria</label>
-<label><input type="checkbox" data-tag="CSF_FUNGAL_HYPHAE">Fungal hyphae</label>
-<label><input type="checkbox" data-tag="CSF_HEMOPHAG">Hemophagocytic histiocytes</label>
-<label><input type="checkbox" data-tag="CSF_HEMOSIDERIN">Hemosiderin-laden histiocytes</label>
+<div class="subcard sheet" id="csfPanel"><h3>CSF <span class="chip badge gray">cytology</span></h3><div class="checks compact" id="checksCSF">
+<label class="pill-option"><input type="checkbox" data-tag="CSF_NO_MALIGNANT">No malignant cells seen</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_FEW_RBC">Few RBCs</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_RBC_PREDOM">Predominance of RBCs</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_LYMPHO_PLEO">Reactive lymphocytes / pleocytosis</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_NEUTRO_PREDOM">Neutrophil predominant</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_BM_CONTAM">Maturing hematopoietic elements / BM contamination</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_RARE_BLASTLIKE">Rare blast-like cells, unclear significance</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_BLASTS_KNOWN">Blasts present</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_RARE_ATYPICAL">Rare atypical cells, unclear significance</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_MALIGN_TUMOR">Malignant tumor cells</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_BACT_COCCI_IC">Intracellular bacteria</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_BACT_COCCI_EC">Extracellular bacteria</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_FUNGAL_HYPHAE">Fungal hyphae</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_HEMOPHAG">Hemophagocytic histiocytes</label>
+<label class="pill-option"><input type="checkbox" data-tag="CSF_HEMOSIDERIN">Hemosiderin-laden histiocytes</label>
 </div></div>
 </div>
 </section>
 
-<section class="card output-card"><h2>Generated Text <span class="badge">ASCII-safe</span></h2>
-<div class="btns"><button class="primary" id="generateBtn">Generate</button><button class="secondary" id="copyBtn">Copy</button><button class="danger" id="resetBtn">Reset</button></div>
-<textarea id="output" spellcheck="false" class="mono"></textarea><p class="small no-print">Buttons are beside the output for faster copy/paste. Body Fluid and CSF panels remain visible in parallel.</p></section>
+<section class="sheet output-card"><h2><label for="output">Generated Text</label> <span class="chip badge">ASCII-safe</span></h2>
+<div class="btns actions"><button class="primary btn" id="generateBtn">Generate</button><button class="secondary btn" id="copyBtn">Copy</button><button class="danger btn secondary" id="resetBtn">Reset</button></div>
+<textarea id="output" spellcheck="false" class="mono report-output"></textarea><p class="small no-print">Buttons are beside the output for faster copy/paste. Body Fluid and CSF panels remain visible in parallel.</p></section>
 </main>
+</div>
+<footer class="site-footer">
+    <div class="wrap">
+      © 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.
+    </div>
+  </footer>
 <script>
 const $ = (id)=>document.getElementById(id);
 function sanitize(s){return (s||"").trim();}

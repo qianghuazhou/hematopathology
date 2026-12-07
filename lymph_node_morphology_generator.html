@@ -2,278 +2,221 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lymph Node Morphology Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 <style>
-  :root{
-    --ink:#1c2430;
-    --slate:#4b5768;
-    --line:#d9dee4;
-    --paper:#f7f8fa;
-    --panel:#ffffff;
-    --accent:#2b5a63;
-    --accent-soft:#e7eef0;
-    --mono: "IBM Plex Mono","SFMono-Regular",Consolas,monospace;
-    --serif: "Source Serif Pro","Georgia",serif;
-    --sans: "Inter","Segoe UI",Arial,sans-serif;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:var(--sans); font-size:14px; line-height:1.5;
-  }
-  .wrap{max-width:1180px; margin:0 auto; padding:28px 24px 60px;}
-  header{
-    display:flex; align-items:baseline; justify-content:space-between;
-    border-bottom:2px solid var(--ink); padding-bottom:12px; margin-bottom:22px;
-  }
-  header h1{
-    font-family:var(--serif); font-size:22px; font-weight:600; margin:0; letter-spacing:.2px;
-  }
-  header .sub{color:var(--slate); font-size:12px; text-transform:uppercase; letter-spacing:.08em;}
-  .layout{display:grid; grid-template-columns: 1.1fr 0.9fr; gap:22px;}
-  @media (max-width:920px){ .layout{grid-template-columns:1fr;} }
-
-  .specimen-toggle{
-    display:flex; gap:0; margin-bottom:18px; border:1px solid var(--ink); border-radius:6px; overflow:hidden; width:fit-content;
-  }
-  .specimen-toggle button{
-    border:none; background:var(--panel); color:var(--ink); padding:8px 18px; font:inherit; cursor:pointer;
-    font-weight:600; font-size:13px;
-  }
-  .specimen-toggle button.active{ background:var(--ink); color:#fff; }
-
-  .card{
-    background:var(--panel); border:1px solid var(--line); border-radius:8px;
-    padding:16px 18px; margin-bottom:14px;
-  }
-  .card h2{
-    font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent);
-    margin:0 0 12px 0; padding-bottom:8px; border-bottom:1px solid var(--line);
-  }
-  .field{ margin-bottom:12px; }
-  .field:last-child{ margin-bottom:0; }
-  .field label{ display:block; font-size:12.5px; color:var(--slate); margin-bottom:4px; }
-  select, input[type=text]{
-    width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:5px;
-    background:#fff; font:inherit; color:var(--ink);
-  }
-  select:focus, input:focus{ outline:2px solid var(--accent); outline-offset:1px; }
-
-  .check-row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
-  .check-row input[type=checkbox]{ width:15px; height:15px; accent-color:var(--accent); }
-  .check-row .amt{ width:110px; }
-  .check-row.disabled .amt{ opacity:.4; pointer-events:none; }
-
-  .cyto-toggle{
-    display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; font-weight:600;
-  }
-  .cyto-toggle input{ width:16px; height:16px; accent-color:var(--accent); }
-  .cyto-body{ display:none; }
-  .cyto-body.show{ display:block; }
-
-  .output-col{ position:sticky; top:20px; align-self:start; }
-  .output-card{
-    background:var(--ink); border-radius:8px; padding:16px 18px; color:#f2f4f6;
-  }
-  .output-card h2{
-    font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#9fb8bd;
-    margin:0 0 10px 0; display:flex; justify-content:space-between; align-items:center; border:none;
-  }
-  #output{
-    width:100%; min-height:520px; resize:vertical; background:#12181f; color:#e9edf0;
-    border:1px solid #2c3846; border-radius:6px; padding:12px; font-family:var(--mono);
-    font-size:12.5px; line-height:1.55; white-space:pre-wrap;
-  }
-  .copy-btn{
-    background:var(--accent-soft); color:var(--ink); border:none; border-radius:5px;
-    padding:6px 12px; font:inherit; font-size:12px; font-weight:600; cursor:pointer;
-  }
-  .copy-btn:hover{ background:#d3e2e5; }
-  .copy-btn.copied{ background:#2b5a63; color:#fff; }
-  .hint{ color:var(--slate); font-size:11.5px; margin-top:8px; }
-
-/* Compact, directly selectable morphology choices */
-.choice-grid{display:flex;flex-wrap:wrap;gap:6px}
-.choice-pill{display:inline-flex!important;align-items:center;gap:6px;padding:7px 10px!important;border:1px solid #d9dee4;border-radius:8px;background:#fff;cursor:pointer;font-size:12.5px!important;margin:0!important;color:#1c2430!important}
-.choice-pill input{width:15px;height:15px;accent-color:#2563eb;flex:none}
-.choice-pill:has(input:checked){background:#eef6ff;border-color:#2563eb;color:#1d4ed8!important}
-.choice-pill:hover{border-color:#2563eb}
-.preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.preset-button{border:1px solid #dbe3ef;background:#fff;color:#334155;border-radius:8px;text-align:left;padding:9px;cursor:pointer;font-size:12px}.preset-button:hover,.preset-button.selected{background:#eef6ff;border-color:#2563eb;color:#1d4ed8}#morph-edit{width:100%;min-height:150px;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font:13px/1.5 Arial,sans-serif}@media(max-width:600px){.preset-grid{grid-template-columns:1fr}}
+.layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+.output-col { align-self: start; position: sticky; top: 0; }
+.choice-grid, .check-row, .cyto-toggle { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.check-row .amt { width: auto; }
+.check-row.disabled .amt { opacity: .4; pointer-events: none; }
+.cyto-body { display: none; }
+.cyto-body.show { display: block; }
+.preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-block: 12px; }
+@media (max-width: 800px), print { .layout { grid-template-columns: minmax(0,1fr); } .output-col { position: static; } }
+@media (max-width: 640px) { .preset-grid { grid-template-columns: 1fr; } }
+@media screen and (min-width: 801px) {
+  .reporting-form textarea.report-output { min-height: 520px; }
+}
+@media print {
+  .reporting-form textarea.report-output { field-sizing: content; height: auto; overflow: visible; }
+}
 </style>
 </head>
-<body>
-<div class="wrap">
-
-  <header>
-    <div>
-      <h1>Lymph Node &mdash; Morphologic Description</h1>
-      <div class="sub">Excisional / Incisional / Core Needle Biopsy</div>
+<body class="subpage">
+<header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting" aria-current="page">Reporting tools</a>
+        <a href="index.html#utilities">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
     </div>
   </header>
+<div class="wrap reporting-form">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Lymph Node &mdash; Morphologic Description</span></nav>
+<header class="page-header"><span class="chip">Reporting tools</span><h1>Lymph Node &mdash; Morphologic Description <small>v1</small></h1><p>Excisional / Incisional / Core Needle Biopsy</p></header>
+<main>
 
-  <div class="specimen-toggle">
-    <button id="btn-exc">Excisional / Incisional</button>
-    <button id="btn-core" class="active">Core Needle</button>
+  
+
+  <div class="specimen-toggle actions">
+    <button class="btn secondary pill-option" id="btn-exc">Excisional / Incisional</button>
+    <button id="btn-core" class="active btn secondary pill-option">Core Needle</button>
   </div>
 
   <div class="layout">
     <div class="input-col">
-<div class="card" id="morph-presets"><h2>Diagnosis-based morphology starters</h2><div class="hint">Choose a subtype to populate an editable morphology paragraph. These are starting descriptions; confirm the findings in the actual sections. WHO5 terminology is used where applicable.</div><div class="preset-grid" id="preset-grid"></div><div class="field"><label for="morph-edit">Editable morphology</label><textarea id="morph-edit" rows="7" placeholder="Choose a starter above or write your own morphology..."></textarea></div><div class="check-row"><label><input type="checkbox" id="use-preset" checked> Use edited morphology in report</label></div><button type="button" id="clear-preset" class="copy-btn">Clear morphology starter</button></div>
+<div class="sheet" id="morph-presets"><h2>Diagnosis-based morphology starters</h2><div class="hint">Choose a subtype to populate an editable morphology paragraph. These are starting descriptions; confirm the findings in the actual sections. WHO5 terminology is used where applicable.</div><div class="preset-grid" id="preset-grid"></div><div class="field"><label for="morph-edit">Editable morphology</label><textarea id="morph-edit" rows="7" placeholder="Choose a starter above or write your own morphology..."></textarea></div><div class="check-row"><label class="pill-option"><input type="checkbox" id="use-preset" checked> Use edited morphology in report</label></div><button type="button" id="clear-preset" class="copy-btn btn secondary">Clear morphology starter</button></div>
 
       <!-- ================= EXCISIONAL FORM ================= -->
       <div id="form-exc" style="display:none;">
 
-        <div class="card">
+        <div class="sheet">
           <h2>Architecture</h2>
           <div class="field">
             <label>Nodal architecture</label>
-            <div class="choice-grid" data-k="arch" role="group" aria-label="arch"><label class="choice-pill"><input type="checkbox" data-choice="arch" value="preserved"><span>preserved</span></label><label class="choice-pill"><input type="checkbox" data-choice="arch" value="partially effaced"><span>partially effaced</span></label><label class="choice-pill"><input type="checkbox" data-choice="arch" value="diffusely effaced"><span>diffusely effaced</span></label></div>
+            <div class="choice-grid" data-k="arch" role="group" aria-label="arch"><label class="choice-pill pill-option"><input type="checkbox" data-choice="arch" value="preserved"><span>preserved</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="arch" value="partially effaced"><span>partially effaced</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="arch" value="diffusely effaced"><span>diffusely effaced</span></label></div>
           </div>
           <div class="field">
             <label>Capsule</label>
-            <div class="choice-grid" data-k="capsule" role="group" aria-label="capsule"><label class="choice-pill"><input type="checkbox" data-choice="capsule" value="intact"><span>intact</span></label><label class="choice-pill"><input type="checkbox" data-choice="capsule" value="thickened"><span>thickened</span></label><label class="choice-pill"><input type="checkbox" data-choice="capsule" value="infiltrated by adjacent tissue"><span>infiltrated by adjacent tissue</span></label></div>
+            <div class="choice-grid" data-k="capsule" role="group" aria-label="capsule"><label class="choice-pill pill-option"><input type="checkbox" data-choice="capsule" value="intact"><span>intact</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="capsule" value="thickened"><span>thickened</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="capsule" value="infiltrated by adjacent tissue"><span>infiltrated by adjacent tissue</span></label></div>
           </div>
           <div class="field">
             <label>Extranodal extension</label>
-            <div class="choice-grid" data-k="ene" role="group" aria-label="ene"><label class="choice-pill"><input type="checkbox" data-choice="ene" value="No"><span>No</span></label><label class="choice-pill"><input type="checkbox" data-choice="ene" value="Focal"><span>Focal</span></label><label class="choice-pill"><input type="checkbox" data-choice="ene" value="Extensive"><span>Extensive</span></label></div>
+            <div class="choice-grid" data-k="ene" role="group" aria-label="ene"><label class="choice-pill pill-option"><input type="checkbox" data-choice="ene" value="No"><span>No</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="ene" value="Focal"><span>Focal</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="ene" value="Extensive"><span>Extensive</span></label></div>
           </div>
         </div>
 
-        <div class="card">
+        <div class="sheet">
           <h2>Follicles</h2>
           <div class="field">
             <label>Number / distribution</label>
-            <div class="choice-grid" data-k="follNum" role="group" aria-label="follNum"><label class="choice-pill"><input type="checkbox" data-choice="follNum" value="normal in number and distribution"><span>normal in number and distribution</span></label><label class="choice-pill"><input type="checkbox" data-choice="follNum" value="increased in number"><span>increased in number</span></label><label class="choice-pill"><input type="checkbox" data-choice="follNum" value="decreased in number"><span>decreased in number</span></label><label class="choice-pill"><input type="checkbox" data-choice="follNum" value="absent"><span>absent</span></label></div>
+            <div class="choice-grid" data-k="follNum" role="group" aria-label="follNum"><label class="choice-pill pill-option"><input type="checkbox" data-choice="follNum" value="normal in number and distribution"><span>normal in number and distribution</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="follNum" value="increased in number"><span>increased in number</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="follNum" value="decreased in number"><span>decreased in number</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="follNum" value="absent"><span>absent</span></label></div>
           </div>
           <div class="field">
             <label>Germinal center quality</label>
-            <div class="choice-grid" data-k="follQuality" role="group" aria-label="follQuality"><label class="choice-pill"><input type="checkbox" data-choice="follQuality" value="reactive germinal centers with tingible body macrophages and polarization"><span>reactive, tingible body macrophages, polarized</span></label><label class="choice-pill"><input type="checkbox" data-choice="follQuality" value="expanded, coalescent, and back-to-back germinal centers"><span>expanded, coalescent, back-to-back</span></label><label class="choice-pill"><input type="checkbox" data-choice="follQuality" value="attenuated or absent mantle zones"><span>attenuated / absent mantle zones</span></label><label class="choice-pill"><input type="checkbox" data-choice="follQuality" value="follicle lysis"><span>follicle lysis</span></label></div>
+            <div class="choice-grid" data-k="follQuality" role="group" aria-label="follQuality"><label class="choice-pill pill-option"><input type="checkbox" data-choice="follQuality" value="reactive germinal centers with tingible body macrophages and polarization"><span>reactive, tingible body macrophages, polarized</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="follQuality" value="expanded, coalescent, and back-to-back germinal centers"><span>expanded, coalescent, back-to-back</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="follQuality" value="attenuated or absent mantle zones"><span>attenuated / absent mantle zones</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="follQuality" value="follicle lysis"><span>follicle lysis</span></label></div>
           </div>
           <div class="field">
             <label>Atypical / monotonous follicles</label>
-            <div class="choice-grid" data-k="follAtypia" role="group" aria-label="follAtypia"><label class="choice-pill"><input type="checkbox" data-choice="follAtypia" value="No"><span>No</span></label><label class="choice-pill"><input type="checkbox" data-choice="follAtypia" value="Occasional"><span>Occasional</span></label></div>
+            <div class="choice-grid" data-k="follAtypia" role="group" aria-label="follAtypia"><label class="choice-pill pill-option"><input type="checkbox" data-choice="follAtypia" value="No"><span>No</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="follAtypia" value="Occasional"><span>Occasional</span></label></div>
           </div>
         </div>
 
-        <div class="card">
+        <div class="sheet">
           <h2>Interfollicular / Paracortex</h2>
           <div class="field">
             <label>Volume</label>
-            <div class="choice-grid" data-k="paraVol" role="group" aria-label="paraVol"><label class="choice-pill"><input type="checkbox" data-choice="paraVol" value="normal in volume"><span>normal in volume</span></label><label class="choice-pill"><input type="checkbox" data-choice="paraVol" value="expanded"><span>expanded</span></label></div>
+            <div class="choice-grid" data-k="paraVol" role="group" aria-label="paraVol"><label class="choice-pill pill-option"><input type="checkbox" data-choice="paraVol" value="normal in volume"><span>normal in volume</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="paraVol" value="expanded"><span>expanded</span></label></div>
           </div>
           <div class="field">
             <label>Composition</label>
-            <div class="choice-grid" data-k="paraComp" role="group" aria-label="paraComp"><label class="choice-pill"><input type="checkbox" data-choice="paraComp" value="small mature lymphocytes"><span>small mature lymphocytes</span></label><label class="choice-pill"><input type="checkbox" data-choice="paraComp" value="mixed small lymphocytes, histiocytes, and immunoblasts"><span>mixed small lymphocytes, histiocytes, immunoblasts</span></label><label class="choice-pill"><input type="checkbox" data-choice="paraComp" value="atypical lymphoid cells"><span>atypical lymphoid cells</span></label></div>
+            <div class="choice-grid" data-k="paraComp" role="group" aria-label="paraComp"><label class="choice-pill pill-option"><input type="checkbox" data-choice="paraComp" value="small mature lymphocytes"><span>small mature lymphocytes</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="paraComp" value="mixed small lymphocytes, histiocytes, and immunoblasts"><span>mixed small lymphocytes, histiocytes, immunoblasts</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="paraComp" value="atypical lymphoid cells"><span>atypical lymphoid cells</span></label></div>
           </div>
           <div class="field">
             <label>Vascularity</label>
-            <div class="choice-grid" data-k="vasc" role="group" aria-label="vasc"><label class="choice-pill"><input type="checkbox" data-choice="vasc" value="normal high endothelial venules"><span>normal high endothelial venules</span></label><label class="choice-pill"><input type="checkbox" data-choice="vasc" value="increased arborizing high endothelial venules"><span>increased, arborizing HEVs</span></label></div>
+            <div class="choice-grid" data-k="vasc" role="group" aria-label="vasc"><label class="choice-pill pill-option"><input type="checkbox" data-choice="vasc" value="normal high endothelial venules"><span>normal high endothelial venules</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="vasc" value="increased arborizing high endothelial venules"><span>increased, arborizing HEVs</span></label></div>
           </div>
           <div class="field">
             <label>Large atypical cells / immunoblasts</label>
-            <div class="choice-grid" data-k="paraAtypia" role="group" aria-label="paraAtypia"><label class="choice-pill"><input type="checkbox" data-choice="paraAtypia" value="No"><span>No</span></label><label class="choice-pill"><input type="checkbox" data-choice="paraAtypia" value="Occasional"><span>Occasional</span></label></div>
+            <div class="choice-grid" data-k="paraAtypia" role="group" aria-label="paraAtypia"><label class="choice-pill pill-option"><input type="checkbox" data-choice="paraAtypia" value="No"><span>No</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="paraAtypia" value="Occasional"><span>Occasional</span></label></div>
           </div>
         </div>
 
-        <div class="card">
+        <div class="sheet">
           <h2>Sinuses</h2>
           <div class="field">
             <label>Patency</label>
-            <div class="choice-grid" data-k="sinusPatency" role="group" aria-label="sinusPatency"><label class="choice-pill"><input type="checkbox" data-choice="sinusPatency" value="patent"><span>patent</span></label><label class="choice-pill"><input type="checkbox" data-choice="sinusPatency" value="distended"><span>distended</span></label><label class="choice-pill"><input type="checkbox" data-choice="sinusPatency" value="effaced"><span>effaced</span></label></div>
+            <div class="choice-grid" data-k="sinusPatency" role="group" aria-label="sinusPatency"><label class="choice-pill pill-option"><input type="checkbox" data-choice="sinusPatency" value="patent"><span>patent</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="sinusPatency" value="distended"><span>distended</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="sinusPatency" value="effaced"><span>effaced</span></label></div>
           </div>
           <div class="field">
             <label>Sinus histiocytosis</label>
-            <div class="choice-grid" data-k="sinusHist" role="group" aria-label="sinusHist"><label class="choice-pill"><input type="checkbox" data-choice="sinusHist" value="present"><span>present</span></label><label class="choice-pill"><input type="checkbox" data-choice="sinusHist" value="absent"><span>absent</span></label></div>
+            <div class="choice-grid" data-k="sinusHist" role="group" aria-label="sinusHist"><label class="choice-pill pill-option"><input type="checkbox" data-choice="sinusHist" value="present"><span>present</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="sinusHist" value="absent"><span>absent</span></label></div>
           </div>
           <div class="field">
             <label>Atypical cells within sinuses</label>
-            <div class="choice-grid" data-k="sinusAtypia" role="group" aria-label="sinusAtypia"><label class="choice-pill"><input type="checkbox" data-choice="sinusAtypia" value="No"><span>No</span></label><label class="choice-pill"><input type="checkbox" data-choice="sinusAtypia" value="Occasional"><span>Occasional</span></label></div>
+            <div class="choice-grid" data-k="sinusAtypia" role="group" aria-label="sinusAtypia"><label class="choice-pill pill-option"><input type="checkbox" data-choice="sinusAtypia" value="No"><span>No</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="sinusAtypia" value="Occasional"><span>Occasional</span></label></div>
           </div>
         </div>
 
       </div>
 
       <!-- ================= CORE FORM ================= -->
-      <div id="form-core"><div class="card"><h2>Core Biopsy</h2><div class="field"><label>Sample adequacy</label><div class="choice-grid" data-k="coreAdequacy"><label class="choice-pill"><input type="checkbox" data-choice="coreAdequacy" value="Adequate lymphoid tissue"><span>Adequate lymphoid tissue</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreAdequacy" value="Limited lymphoid tissue"><span>Limited lymphoid tissue</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreAdequacy" value="Scant lymphoid tissue"><span>Scant lymphoid tissue</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreAdequacy" value="Predominantly fibroadipose tissue"><span>Predominantly fibroadipose tissue</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreAdequacy" value="Crushed / fragmented tissue"><span>Crushed / fragmented tissue</span></label></div></div><div class="field"><label>Growth pattern / architecture</label><div class="choice-grid" data-k="corePattern"><label class="choice-pill"><input type="checkbox" data-choice="corePattern" value="Preserved lymphoid architecture"><span>Preserved lymphoid architecture</span></label><label class="choice-pill"><input type="checkbox" data-choice="corePattern" value="Nodular / follicular pattern"><span>Nodular / follicular pattern</span></label><label class="choice-pill"><input type="checkbox" data-choice="corePattern" value="Diffuse pattern"><span>Diffuse pattern</span></label><label class="choice-pill"><input type="checkbox" data-choice="corePattern" value="Vaguely nodular pattern"><span>Vaguely nodular pattern</span></label><label class="choice-pill"><input type="checkbox" data-choice="corePattern" value="Mixed nodular and diffuse pattern"><span>Mixed nodular and diffuse pattern</span></label><label class="choice-pill"><input type="checkbox" data-choice="corePattern" value="Architecture not reliably assessable"><span>Architecture not reliably assessable</span></label></div></div><div class="field"><label>Follicular findings</label><div class="choice-grid" data-k="coreFollicles"><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Reactive secondary follicles"><span>Reactive secondary follicles</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Polarized germinal centres"><span>Polarized germinal centres</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Tingible body macrophages"><span>Tingible body macrophages</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Expanded mantle zones"><span>Expanded mantle zones</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Attenuated mantle zones"><span>Attenuated mantle zones</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Expanded marginal zones"><span>Expanded marginal zones</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Primary follicles"><span>Primary follicles</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Increased follicles / follicular hyperplasia"><span>Increased follicles / follicular hyperplasia</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Closely packed / back-to-back follicles"><span>Closely packed / back-to-back follicles</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Atypical follicles"><span>Atypical follicles</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Follicular colonization"><span>Follicular colonization</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Follicles not identified"><span>Follicles not identified</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreFollicles" value="Not assessable"><span>Not assessable</span></label></div></div><div class="field"><label>Interfollicular / background features</label><div class="choice-grid" data-k="coreBackground"><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Unremarkable"><span>Unremarkable</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Expanded interfollicular areas"><span>Expanded interfollicular areas</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Prominent high endothelial venules"><span>Prominent high endothelial venules</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Sinus histiocytosis"><span>Sinus histiocytosis</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Increased histiocytes"><span>Increased histiocytes</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Increased plasma cells"><span>Increased plasma cells</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Mixed inflammatory background"><span>Mixed inflammatory background</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Pigment-laden histiocytes"><span>Pigment-laden histiocytes</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Granulomas"><span>Granulomas</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Prominent immunoblasts"><span>Prominent immunoblasts</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreBackground" value="Not assessable"><span>Not assessable</span></label></div></div><div class="field"><label>Lymphoid cell composition</label><div class="choice-grid" data-k="coreCells"><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Predominantly small mature lymphocytes"><span>Predominantly small mature lymphocytes</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Polymorphous lymphoid population"><span>Polymorphous lymphoid population</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Small to intermediate-sized atypical lymphocytes"><span>Small to intermediate-sized atypical lymphocytes</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Monocytoid lymphoid cells"><span>Monocytoid lymphoid cells</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Mixed small and large lymphoid cells"><span>Mixed small and large lymphoid cells</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Predominantly large atypical lymphoid cells"><span>Predominantly large atypical lymphoid cells</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Monotonous atypical lymphoid population"><span>Monotonous atypical lymphoid population</span></label><label class="choice-pill"><input type="checkbox" data-choice="coreCells" value="Scattered large atypical cells"><span>Scattered large atypical cells</span></label></div></div></div></div>
+      <div id="form-core"><div class="sheet"><h2>Core Biopsy</h2><div class="field"><label>Sample adequacy</label><div class="choice-grid" data-k="coreAdequacy"><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreAdequacy" value="Adequate lymphoid tissue"><span>Adequate lymphoid tissue</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreAdequacy" value="Limited lymphoid tissue"><span>Limited lymphoid tissue</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreAdequacy" value="Scant lymphoid tissue"><span>Scant lymphoid tissue</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreAdequacy" value="Predominantly fibroadipose tissue"><span>Predominantly fibroadipose tissue</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreAdequacy" value="Crushed / fragmented tissue"><span>Crushed / fragmented tissue</span></label></div></div><div class="field"><label>Growth pattern / architecture</label><div class="choice-grid" data-k="corePattern"><label class="choice-pill pill-option"><input type="checkbox" data-choice="corePattern" value="Preserved lymphoid architecture"><span>Preserved lymphoid architecture</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="corePattern" value="Nodular / follicular pattern"><span>Nodular / follicular pattern</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="corePattern" value="Diffuse pattern"><span>Diffuse pattern</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="corePattern" value="Vaguely nodular pattern"><span>Vaguely nodular pattern</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="corePattern" value="Mixed nodular and diffuse pattern"><span>Mixed nodular and diffuse pattern</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="corePattern" value="Architecture not reliably assessable"><span>Architecture not reliably assessable</span></label></div></div><div class="field"><label>Follicular findings</label><div class="choice-grid" data-k="coreFollicles"><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Reactive secondary follicles"><span>Reactive secondary follicles</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Polarized germinal centres"><span>Polarized germinal centres</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Tingible body macrophages"><span>Tingible body macrophages</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Expanded mantle zones"><span>Expanded mantle zones</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Attenuated mantle zones"><span>Attenuated mantle zones</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Expanded marginal zones"><span>Expanded marginal zones</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Primary follicles"><span>Primary follicles</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Increased follicles / follicular hyperplasia"><span>Increased follicles / follicular hyperplasia</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Closely packed / back-to-back follicles"><span>Closely packed / back-to-back follicles</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Atypical follicles"><span>Atypical follicles</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Follicular colonization"><span>Follicular colonization</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Follicles not identified"><span>Follicles not identified</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreFollicles" value="Not assessable"><span>Not assessable</span></label></div></div><div class="field"><label>Interfollicular / background features</label><div class="choice-grid" data-k="coreBackground"><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Unremarkable"><span>Unremarkable</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Expanded interfollicular areas"><span>Expanded interfollicular areas</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Prominent high endothelial venules"><span>Prominent high endothelial venules</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Sinus histiocytosis"><span>Sinus histiocytosis</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Increased histiocytes"><span>Increased histiocytes</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Increased plasma cells"><span>Increased plasma cells</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Mixed inflammatory background"><span>Mixed inflammatory background</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Pigment-laden histiocytes"><span>Pigment-laden histiocytes</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Granulomas"><span>Granulomas</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Prominent immunoblasts"><span>Prominent immunoblasts</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreBackground" value="Not assessable"><span>Not assessable</span></label></div></div><div class="field"><label>Lymphoid cell composition</label><div class="choice-grid" data-k="coreCells"><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Predominantly small mature lymphocytes"><span>Predominantly small mature lymphocytes</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Polymorphous lymphoid population"><span>Polymorphous lymphoid population</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Small to intermediate-sized atypical lymphocytes"><span>Small to intermediate-sized atypical lymphocytes</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Monocytoid lymphoid cells"><span>Monocytoid lymphoid cells</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Mixed small and large lymphoid cells"><span>Mixed small and large lymphoid cells</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Predominantly large atypical lymphoid cells"><span>Predominantly large atypical lymphoid cells</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Monotonous atypical lymphoid population"><span>Monotonous atypical lymphoid population</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="coreCells" value="Scattered large atypical cells"><span>Scattered large atypical cells</span></label></div></div></div></div>
 
       <!-- ================= SHARED: CYTOLOGIC DETAIL ================= -->
-      <div class="card">
+      <div class="sheet">
         <div class="cyto-toggle">
-          <input type="checkbox" id="cytoEnable">
-          <label for="cytoEnable">Include cytologic detail (atypical/monotonous population present)</label>
+          <label class="pill-option" for="cytoEnable"><input type="checkbox" id="cytoEnable"> Include cytologic detail (atypical/monotonous population present)</label>
         </div>
         <div id="cytoBody" class="cyto-body">
           <div class="field">
             <label>Cell size</label>
-            <div class="choice-grid" data-k="cellSize" role="group" aria-label="cellSize"><label class="choice-pill"><input type="checkbox" data-choice="cellSize" value="small"><span>small</span></label><label class="choice-pill"><input type="checkbox" data-choice="cellSize" value="small-to-intermediate"><span>small-to-intermediate</span></label><label class="choice-pill"><input type="checkbox" data-choice="cellSize" value="intermediate"><span>intermediate</span></label><label class="choice-pill"><input type="checkbox" data-choice="cellSize" value="large"><span>large</span></label></div>
+            <div class="choice-grid" data-k="cellSize" role="group" aria-label="cellSize"><label class="choice-pill pill-option"><input type="checkbox" data-choice="cellSize" value="small"><span>small</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="cellSize" value="small-to-intermediate"><span>small-to-intermediate</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="cellSize" value="intermediate"><span>intermediate</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="cellSize" value="large"><span>large</span></label></div>
           </div>
           <div class="field">
             <label>Nuclear contour</label>
-            <div class="choice-grid" data-k="nucContour" role="group" aria-label="nucContour"><label class="choice-pill"><input type="checkbox" data-choice="nucContour" value="round"><span>round</span></label><label class="choice-pill"><input type="checkbox" data-choice="nucContour" value="irregular"><span>irregular</span></label><label class="choice-pill"><input type="checkbox" data-choice="nucContour" value="cleaved"><span>cleaved</span></label><label class="choice-pill"><input type="checkbox" data-choice="nucContour" value="convoluted"><span>convoluted</span></label></div>
+            <div class="choice-grid" data-k="nucContour" role="group" aria-label="nucContour"><label class="choice-pill pill-option"><input type="checkbox" data-choice="nucContour" value="round"><span>round</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="nucContour" value="irregular"><span>irregular</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="nucContour" value="cleaved"><span>cleaved</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="nucContour" value="convoluted"><span>convoluted</span></label></div>
           </div>
           <div class="field">
             <label>Chromatin</label>
-            <div class="choice-grid" data-k="chromatin" role="group" aria-label="chromatin"><label class="choice-pill"><input type="checkbox" data-choice="chromatin" value="condensed"><span>condensed</span></label><label class="choice-pill"><input type="checkbox" data-choice="chromatin" value="vesicular"><span>vesicular</span></label><label class="choice-pill"><input type="checkbox" data-choice="chromatin" value="fine"><span>fine</span></label></div>
+            <div class="choice-grid" data-k="chromatin" role="group" aria-label="chromatin"><label class="choice-pill pill-option"><input type="checkbox" data-choice="chromatin" value="condensed"><span>condensed</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="chromatin" value="vesicular"><span>vesicular</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="chromatin" value="fine"><span>fine</span></label></div>
           </div>
           <div class="field">
             <label>Nucleoli</label>
-            <div class="choice-grid" data-k="nucleoli" role="group" aria-label="nucleoli"><label class="choice-pill"><input type="checkbox" data-choice="nucleoli" value="inconspicuous"><span>inconspicuous</span></label><label class="choice-pill"><input type="checkbox" data-choice="nucleoli" value="small"><span>small</span></label><label class="choice-pill"><input type="checkbox" data-choice="nucleoli" value="prominent"><span>prominent</span></label></div>
+            <div class="choice-grid" data-k="nucleoli" role="group" aria-label="nucleoli"><label class="choice-pill pill-option"><input type="checkbox" data-choice="nucleoli" value="inconspicuous"><span>inconspicuous</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="nucleoli" value="small"><span>small</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="nucleoli" value="prominent"><span>prominent</span></label></div>
           </div>
           <div class="field">
             <label>Mitotic activity</label>
-            <div class="choice-grid" data-k="mitoses" role="group" aria-label="mitoses"><label class="choice-pill"><input type="checkbox" data-choice="mitoses" value="low"><span>low</span></label><label class="choice-pill"><input type="checkbox" data-choice="mitoses" value="brisk"><span>brisk</span></label></div>
+            <div class="choice-grid" data-k="mitoses" role="group" aria-label="mitoses"><label class="choice-pill pill-option"><input type="checkbox" data-choice="mitoses" value="low"><span>low</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="mitoses" value="brisk"><span>brisk</span></label></div>
           </div>
           <div class="field">
             <label>Necrosis</label>
-            <div class="choice-grid" data-k="necrosis" role="group" aria-label="necrosis"><label class="choice-pill"><input type="checkbox" data-choice="necrosis" value="not identified"><span>not identified</span></label><label class="choice-pill"><input type="checkbox" data-choice="necrosis" value="present, focal"><span>present, focal</span></label><label class="choice-pill"><input type="checkbox" data-choice="necrosis" value="present, extensive"><span>present, extensive</span></label></div>
+            <div class="choice-grid" data-k="necrosis" role="group" aria-label="necrosis"><label class="choice-pill pill-option"><input type="checkbox" data-choice="necrosis" value="not identified"><span>not identified</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="necrosis" value="present, focal"><span>present, focal</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="necrosis" value="present, extensive"><span>present, extensive</span></label></div>
           </div>
         </div>
       </div>
 
       <!-- ================= SHARED: BACKGROUND ================= -->
-      <div class="card">
+      <div class="sheet">
         <h2>Background</h2>
         <div class="check-row" data-bg="plasma">
-          <input type="checkbox" class="bg-enable"><label style="margin:0; width:110px;">Plasma cells</label>
-          <select class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
+          <label class="pill-option" for="bg-plasma"><input id="bg-plasma" type="checkbox" class="bg-enable"> Plasma cells</label>
+          <label class="visually-hidden" for="amt-plasma">Plasma cells amount</label><select id="amt-plasma" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="check-row" data-bg="eos">
-          <input type="checkbox" class="bg-enable"><label style="margin:0; width:110px;">Eosinophils</label>
-          <select class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
+          <label class="pill-option" for="bg-eos"><input id="bg-eos" type="checkbox" class="bg-enable"> Eosinophils</label>
+          <label class="visually-hidden" for="amt-eos">Eosinophils amount</label><select id="amt-eos" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="check-row" data-bg="histio">
-          <input type="checkbox" class="bg-enable"><label style="margin:0; width:110px;">Histiocytes</label>
-          <select class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
+          <label class="pill-option" for="bg-histio"><input id="bg-histio" type="checkbox" class="bg-enable"> Histiocytes</label>
+          <label class="visually-hidden" for="amt-histio">Histiocytes amount</label><select id="amt-histio" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="check-row" data-bg="neut">
-          <input type="checkbox" class="bg-enable"><label style="margin:0; width:110px;">Neutrophils</label>
-          <select class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
+          <label class="pill-option" for="bg-neut"><input id="bg-neut" type="checkbox" class="bg-enable"> Neutrophils</label>
+          <label class="visually-hidden" for="amt-neut">Neutrophils amount</label><select id="amt-neut" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="field" style="margin-top:10px;">
           <label>Granulomas</label>
-          <div class="choice-grid" data-k="granulomas" role="group" aria-label="granulomas"><label class="choice-pill"><input type="checkbox" data-choice="granulomas" value="not identified"><span>not identified</span></label><label class="choice-pill"><input type="checkbox" data-choice="granulomas" value="present, non-necrotizing"><span>present, non-necrotizing</span></label><label class="choice-pill"><input type="checkbox" data-choice="granulomas" value="present, necrotizing"><span>present, necrotizing</span></label></div>
+          <div class="choice-grid" data-k="granulomas" role="group" aria-label="granulomas"><label class="choice-pill pill-option"><input type="checkbox" data-choice="granulomas" value="not identified"><span>not identified</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="granulomas" value="present, non-necrotizing"><span>present, non-necrotizing</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="granulomas" value="present, necrotizing"><span>present, necrotizing</span></label></div>
         </div>
         <div class="field">
           <label>Fibrosis</label>
-          <div class="choice-grid" data-k="fibrosis" role="group" aria-label="fibrosis"><label class="choice-pill"><input type="checkbox" data-choice="fibrosis" value="not identified"><span>not identified</span></label><label class="choice-pill"><input type="checkbox" data-choice="fibrosis" value="present, focal"><span>present, focal</span></label><label class="choice-pill"><input type="checkbox" data-choice="fibrosis" value="present, sclerotic bands"><span>present, sclerotic bands</span></label></div>
+          <div class="choice-grid" data-k="fibrosis" role="group" aria-label="fibrosis"><label class="choice-pill pill-option"><input type="checkbox" data-choice="fibrosis" value="not identified"><span>not identified</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="fibrosis" value="present, focal"><span>present, focal</span></label><label class="choice-pill pill-option"><input type="checkbox" data-choice="fibrosis" value="present, sclerotic bands"><span>present, sclerotic bands</span></label></div>
         </div>
       </div>
 
     </div>
 
     <div class="output-col">
-      <div class="output-card">
+      <div class="output-card sheet">
         <h2>
-          <span>Generated Description</span>
-          <button class="copy-btn" id="copyBtn">Copy</button>
+          <label for="output">Generated Description</label>
+          <button class="copy-btn btn secondary" id="copyBtn">Copy</button>
         </h2>
-        <textarea id="output" readonly></textarea>
+        <textarea class="report-output" id="output" readonly></textarea>
         <div class="hint">Morphology only — no diagnostic language. Diagnosis and Comment are entered separately per report template.</div>
       </div>
     </div>
   </div>
+</main>
 </div>
-
+<footer class="site-footer">
+    <div class="wrap">
+      © 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.
+    </div>
+  </footer>
 <script>
 const btnExc = document.getElementById('btn-exc');
 const btnCore = document.getElementById('btn-core');
