@@ -19,6 +19,12 @@
   .grid, .findings { grid-template-columns: minmax(0,1fr); }
   .output-card { grid-column: auto; grid-row: auto; }
 }
+@media screen and (min-width: 801px) {
+  .reporting-form textarea.report-output { min-height: 500px; }
+}
+@media print {
+  .reporting-form textarea.report-output { field-sizing: content; height: auto; overflow: visible; }
+}
 </style>
 </head>
 <body class="subpage">

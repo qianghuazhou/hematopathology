@@ -19,6 +19,12 @@
 .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-block: 12px; }
 @media (max-width: 800px), print { .layout { grid-template-columns: minmax(0,1fr); } .output-col { position: static; } }
 @media (max-width: 640px) { .preset-grid { grid-template-columns: 1fr; } }
+@media screen and (min-width: 801px) {
+  .reporting-form textarea.report-output { min-height: 520px; }
+}
+@media print {
+  .reporting-form textarea.report-output { field-sizing: content; height: auto; overflow: visible; }
+}
 </style>
 </head>
 <body class="subpage">
@@ -132,8 +138,7 @@
       <!-- ================= SHARED: CYTOLOGIC DETAIL ================= -->
       <div class="sheet">
         <div class="cyto-toggle">
-          <input type="checkbox" id="cytoEnable">
-          <label for="cytoEnable">Include cytologic detail (atypical/monotonous population present)</label>
+          <label class="pill-option" for="cytoEnable"><input type="checkbox" id="cytoEnable"> Include cytologic detail (atypical/monotonous population present)</label>
         </div>
         <div id="cytoBody" class="cyto-body">
           <div class="field">
@@ -167,19 +172,19 @@
       <div class="sheet">
         <h2>Background</h2>
         <div class="check-row" data-bg="plasma">
-          <input id="bg-plasma" type="checkbox" class="bg-enable"><label for="bg-plasma">Plasma cells</label>
+          <label class="pill-option" for="bg-plasma"><input id="bg-plasma" type="checkbox" class="bg-enable"> Plasma cells</label>
           <label class="visually-hidden" for="amt-plasma">Plasma cells amount</label><select id="amt-plasma" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="check-row" data-bg="eos">
-          <input id="bg-eos" type="checkbox" class="bg-enable"><label for="bg-eos">Eosinophils</label>
+          <label class="pill-option" for="bg-eos"><input id="bg-eos" type="checkbox" class="bg-enable"> Eosinophils</label>
           <label class="visually-hidden" for="amt-eos">Eosinophils amount</label><select id="amt-eos" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="check-row" data-bg="histio">
-          <input id="bg-histio" type="checkbox" class="bg-enable"><label for="bg-histio">Histiocytes</label>
+          <label class="pill-option" for="bg-histio"><input id="bg-histio" type="checkbox" class="bg-enable"> Histiocytes</label>
           <label class="visually-hidden" for="amt-histio">Histiocytes amount</label><select id="amt-histio" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="check-row" data-bg="neut">
-          <input id="bg-neut" type="checkbox" class="bg-enable"><label for="bg-neut">Neutrophils</label>
+          <label class="pill-option" for="bg-neut"><input id="bg-neut" type="checkbox" class="bg-enable"> Neutrophils</label>
           <label class="visually-hidden" for="amt-neut">Neutrophils amount</label><select id="amt-neut" class="amt"><option>scant</option><option>mild</option><option>moderate</option><option>marked</option></select>
         </div>
         <div class="field" style="margin-top:10px;">
