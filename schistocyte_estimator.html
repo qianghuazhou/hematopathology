@@ -14,8 +14,29 @@ button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8p
 .canvases{display:grid;grid-template-columns:1fr 1fr;gap:14px}.canvasBox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.canvasBox h3{font-size:14px;margin:0 0 8px}canvas{width:100%;max-height:72vh;object-fit:contain;border:1px solid #ddd;border-radius:8px;background:#eee;cursor:crosshair}.small{font-size:12px;color:var(--muted);line-height:1.35}.stat{display:grid;grid-template-columns:1fr auto;gap:10px;padding:7px 0;border-bottom:1px dashed #e5e7eb}.value{font-weight:bold}.big{font-size:28px;color:var(--accent);font-weight:bold}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px}.red{background:#dc2626}.blueDot{background:#2563eb}.amberDot{background:#d97706}.greenDot{background:#22c55e}.warn{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;padding:10px;border-radius:10px;font-size:13px;line-height:1.35}.modeRow{display:flex;flex-wrap:wrap;gap:4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:980px){main{grid-template-columns:1fr}.canvases{grid-template-columns:1fr}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy-bridge.css">
 </head>
-<body>
+<body class="legacy cat-utilities">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting">Reporting tools</a>
+        <a href="index.html#utilities" aria-current="page">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#utilities">Utilities</a> / <span aria-current="page">Peripheral Blood Smear Schistocyte Estimator</span></nav></div>
+
 <header>
 <h1>Peripheral Blood Smear Schistocyte Estimator</h1>
 <div class="subtitle">Browser-only visual assistant for estimating fragmented red cells on Wright-Giemsa/peripheral blood smear images. Designed for ROI review with manual correction, not validated diagnostic AI.</div>
@@ -103,5 +124,6 @@ function copyReport(){report.select();document.execCommand('copy')}function togg
 function resetThresholds(){rbcSensitivity.value=36;darkness.value=28;fragmentBias.value=62;minSize.value=18;maxFragSize.value=420;syncLabels();analyze()}function clearRoi(){roi=null;analyze()}function clearExclusions(){exclusions=[];analyze()}function resetAll(){roi=loaded?{x:0,y:0,w:overlayCanvas.width,h:overlayCanvas.height}:null;exclusions=[];manualEstimate='';manualFinal.innerText='Not set';analyze()}function downloadOverlay(){if(!loaded)return;drawOverlay();const a=document.createElement('a');a.download='schistocyte_estimator_overlay.png';a.href=overlayCanvas.toDataURL('image/png');a.click()}function downloadCSV(){if(!last)return;const rows=[['case_slide','region','automated_percent','automated_bracket','manual_final','schistocyte_candidates','rbc_candidates'],[caseId.value,region.value,last.pct.toFixed(2),last.bracket,manualEstimate,last.fragObjects,last.rbcObjects]];const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='schistocyte_estimate.csv';a.click();URL.revokeObjectURL(url)}
 syncLabels();updateReport();
 </script>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
 </html>

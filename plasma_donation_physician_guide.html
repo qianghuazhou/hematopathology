@@ -50,8 +50,29 @@
     @media (max-width:760px){.container{padding:16px}.quick-nav-inner{padding:10px 16px}.hero{padding:24px 20px}h1{font-size:1.9rem}.hero-grid,.grid-2,.grid-3,.grid-4,.checklist{grid-template-columns:1fr}th,td{font-size:.9rem}}
     @media print{.quick-nav,.sidebar,.back-link{display:none}.layout{display:block}.card{box-shadow:none;break-inside:avoid}.container{max-width:100%;padding:8px}.hero{box-shadow:none}}
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy-bridge.css">
 </head>
-<body>
+<body class="legacy cat-references">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting">Reporting tools</a>
+        <a href="index.html#utilities">Utilities</a>
+        <a href="index.html#references" aria-current="page">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#references">References</a> / <span aria-current="page">Plasma Donation Physician Guide</span></nav></div>
+
   <div class="container">
     <a class="back-link" href="transfusion_medicine.html">← Back to Transfusion Medicine</a>
     <header class="hero">
@@ -317,5 +338,6 @@
       Prepared as a GitHub-ready standalone HTML reference page for a transfusion medicine site.
     </div>
   </div>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
 </html>
