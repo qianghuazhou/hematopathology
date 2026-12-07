@@ -18,8 +18,29 @@ button{border:1px solid var(--line);background:white;border-radius:8px;padding:8
 .table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{border-bottom:1px solid #e5e7eb;padding:6px;text-align:left}.dangerText{color:#991b1b;font-weight:bold}.note{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:9px;font-size:12px;line-height:1.35}.brackets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.brackets button{margin:0}.brackets button.active{background:#111827;color:white}
 @media(max-width:950px){main{grid-template-columns:1fr}.results{grid-template-columns:1fr 1fr}.canvasWrap{max-height:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy-bridge.css">
 </head>
-<body>
+<body class="legacy cat-utilities">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting">Reporting tools</a>
+        <a href="index.html#utilities" aria-current="page">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#utilities">Utilities</a> / <span aria-current="page">Manual-Assisted Schistocyte Counter</span></nav></div>
+
 <header>
   <h1>Manual-Assisted Schistocyte Counter</h1>
   <div class="subtitle">Human-in-the-loop peripheral blood smear tool. Click RBCs and schistocytes manually; optional field notes and ICSH-style reporting. No server upload.</div>
@@ -122,5 +143,6 @@ function downloadAnnotated(){if(!canvas.width)return;draw();let a=document.creat
 function downloadCSV(){const rows=[['field','type','x','y']];fields.forEach(f=>f.marks.forEach(m=>rows.push([f.name,m.type,Math.round(m.x),Math.round(m.y)])));let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='schistocyte_manual_count.csv';a.click();URL.revokeObjectURL(url);}
 updateAll();
 </script>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
 </html>

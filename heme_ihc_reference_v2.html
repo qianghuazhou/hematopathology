@@ -29,8 +29,30 @@ ul{margin-top:6px}li{margin:3px 0}.note{border-left:4px solid #2563eb;background
 .footer{font-size:12px;color:var(--muted);text-align:center;padding:20px}
 @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:relative;top:0}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy-bridge.css">
+<style id="legacy-banner">body.legacy header{background:linear-gradient(135deg,#1B5145,#25695A)!important}</style>
 </head>
-<body>
+<body class="legacy cat-references">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting">Reporting tools</a>
+        <a href="index.html#utilities">Utilities</a>
+        <a href="index.html#references" aria-current="page">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#references">References</a> / <span aria-current="page">Hematopathology IHC Reference</span></nav></div>
+
 <header>
 <h1>Hematopathology IHC Reference</h1>
 <p>Practical marker interpretation for lymphoma, bone marrow, leukemia, plasma cell, histiocytic, infectious and special stains. Updated expanded marker set.</p>
@@ -187,5 +209,6 @@ function filterCards(){
  document.querySelectorAll('.marker').forEach(c=>{c.classList.toggle('hidden', q && !c.innerText.toLowerCase().includes(q)); if(q && !c.classList.contains('hidden')) c.open=true;});
 }
 </script>
-<h2>Additional Mature B-cell Markers (from uploaded reference)</h2><table border="1" style="border-collapse:collapse;width:100%"><tr><th>Marker</th><th>Diagnostic utility</th></tr><tr><td>CD200</td><td>Strong in CLL/SLL; helps distinguish from mantle cell lymphoma.</td></tr><tr><td>LEF1</td><td>Highly supportive of CLL/SLL; nuclear stain; normal T cells also positive.</td></tr><tr><td>ROR1</td><td>Characteristic of CLL/SLL; useful adjunct.</td></tr><tr><td>CD81</td><td>Typically dim in CLL/SLL.</td></tr><tr><td>CD49d</td><td>Adverse prognostic marker in CLL.</td></tr><tr><td>CD38</td><td>Prognostic marker in CLL; plasma cell marker.</td></tr><tr><td>FMC7</td><td>Usually negative in CLL; positive in MCL, SMZL and many other B-cell lymphomas.</td></tr><tr><td>CD79b</td><td>Weak/negative in typical CLL; strong in MCL and others.</td></tr><tr><td>CD103</td><td>Hairy cell leukemia marker.</td></tr><tr><td>CD25</td><td>Hairy cell leukemia marker; also therapeutic target.</td></tr><tr><td>CD11c</td><td>Hairy cell leukemia; variable in SMZL/CLL.</td></tr><tr><td>Annexin A1</td><td>Highly specific for classic hairy cell leukemia.</td></tr><tr><td>Cyclin D1</td><td>Mantle cell lymphoma; rare proliferation-center positivity in CLL.</td></tr><tr><td>SOX11</td><td>Mantle cell lymphoma (especially cyclin D1-negative cases).</td></tr><tr><td>BCL2</td><td>Follicular lymphoma t(14;18); anti-apoptotic marker.</td></tr><tr><td>MYC</td><td>Burkitt lymphoma and high-grade B-cell lymphoma.</td></tr></table></body>
+<h2>Additional Mature B-cell Markers (from uploaded reference)</h2><table border="1" style="border-collapse:collapse;width:100%"><tr><th>Marker</th><th>Diagnostic utility</th></tr><tr><td>CD200</td><td>Strong in CLL/SLL; helps distinguish from mantle cell lymphoma.</td></tr><tr><td>LEF1</td><td>Highly supportive of CLL/SLL; nuclear stain; normal T cells also positive.</td></tr><tr><td>ROR1</td><td>Characteristic of CLL/SLL; useful adjunct.</td></tr><tr><td>CD81</td><td>Typically dim in CLL/SLL.</td></tr><tr><td>CD49d</td><td>Adverse prognostic marker in CLL.</td></tr><tr><td>CD38</td><td>Prognostic marker in CLL; plasma cell marker.</td></tr><tr><td>FMC7</td><td>Usually negative in CLL; positive in MCL, SMZL and many other B-cell lymphomas.</td></tr><tr><td>CD79b</td><td>Weak/negative in typical CLL; strong in MCL and others.</td></tr><tr><td>CD103</td><td>Hairy cell leukemia marker.</td></tr><tr><td>CD25</td><td>Hairy cell leukemia marker; also therapeutic target.</td></tr><tr><td>CD11c</td><td>Hairy cell leukemia; variable in SMZL/CLL.</td></tr><tr><td>Annexin A1</td><td>Highly specific for classic hairy cell leukemia.</td></tr><tr><td>Cyclin D1</td><td>Mantle cell lymphoma; rare proliferation-center positivity in CLL.</td></tr><tr><td>SOX11</td><td>Mantle cell lymphoma (especially cyclin D1-negative cases).</td></tr><tr><td>BCL2</td><td>Follicular lymphoma t(14;18); anti-apoptotic marker.</td></tr><tr><td>MYC</td><td>Burkitt lymphoma and high-grade B-cell lymphoma.</td></tr></table><div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
+</body>
 </html>

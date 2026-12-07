@@ -188,8 +188,30 @@ pre{
   pre{color:black;background:white;border:0;padding:0}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy-bridge.css">
+<style id="legacy-banner">body.legacy header{background:linear-gradient(135deg,#2B2F6B,#3B3F8F)!important}</style>
 </head>
-<body>
+<body class="legacy">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting" aria-current="page">Reporting tools</a>
+        <a href="index.html#utilities">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Castleman Disease Diagnostic Template - FNA Style v2</span></nav></div>
+
   <header>
     <h1>Castleman Disease / Castleman-like Lymphadenopathy Template</h1>
     <p>Structured morphology, IHC, differential diagnosis, and sign-out generator</p>
@@ -449,5 +471,6 @@ pre{
     });
     generateReport();
   </script>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
 </html>

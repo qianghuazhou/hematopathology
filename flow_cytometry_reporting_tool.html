@@ -33,8 +33,29 @@ button.secondary{background:#e2e8f0;color:#0f172a}button.ghost{background:#f8faf
 @media(max-width:1250px){.app{grid-template-columns:330px 1fr}.outPanel{grid-column:1/-1;min-height:auto}.main{min-height:auto}}
 @media(max-width:860px){.app{grid-template-columns:1fr}.sidebar{position:relative;max-height:none}.row,.row3,.refGrid{grid-template-columns:1fr}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy-bridge.css">
 </head>
-<body>
+<body class="legacy">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting" aria-current="page">Reporting tools</a>
+        <a href="index.html#utilities">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Flow Cytometry Reporting Tool</span></nav></div>
+
 <header>
   <h1>Flow Cytometry Reporting Tool</h1>
   <div class="subtitle">Specimen-first flow report builder with direct diagnosis/impression wording and optional concise findings.</div>
@@ -285,5 +306,6 @@ function downloadTxt(){let blob=new Blob([output.textContent],{type:'text/plain'
 function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
 window.onload=init;
 </script>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
 </html>

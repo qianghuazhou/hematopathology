@@ -100,8 +100,29 @@
 .choice-pill:hover{border-color:#2563eb}
 .preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.preset-button{border:1px solid #dbe3ef;background:#fff;color:#334155;border-radius:8px;text-align:left;padding:9px;cursor:pointer;font-size:12px}.preset-button:hover,.preset-button.selected{background:#eef6ff;border-color:#2563eb;color:#1d4ed8}#morph-edit{width:100%;min-height:150px;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font:13px/1.5 Arial,sans-serif}@media(max-width:600px){.preset-grid{grid-template-columns:1fr}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legacy-bridge.css">
 </head>
-<body>
+<body class="legacy">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting" aria-current="page">Reporting tools</a>
+        <a href="index.html#utilities">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Lymph Node Morphology Generator</span></nav></div>
+
 <div class="wrap">
 
   <header>
@@ -455,5 +476,6 @@ document.getElementById('clear-preset').onclick=()=>{document.getElementById('mo
 
 generate();
 </script>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
 </html>
