@@ -133,3 +133,17 @@ kbd{padding:1px 7px;border:1px solid var(--line);border-radius:6px;background:va
   .subpage .table-wrap { overflow: visible; }
   .subpage .report-output { color: var(--ink); background: var(--surface); }
 }
+
+/* collapsible menu (home page) and reference sub-groups */
+.menu-toggle{display:none}
+.subgroup{margin-top:24px}
+.subgroup:first-of-type{margin-top:0}
+.subgroup-title{margin:0 0 10px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+@media (max-width:699px){
+  .has-menu .wrap{min-height:64px}
+  .has-menu .menu-toggle{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:500 .95rem var(--font-body);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;cursor:pointer}
+  .has-menu .topnav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding-bottom:12px}
+  .has-menu .topnav.open{display:flex}
+  .has-menu .topnav a{padding:0 12px}
+  .has-menu .topnav .nav-search{margin-left:0;margin-top:4px}
+}

@@ -10,13 +10,14 @@
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar has-menu">
     <div class="wrap">
       <a class="brand" href="index.html">
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
         Hematopathology Resources
       </a>
-      <nav class="topnav" aria-label="Primary">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="topnav" id="site-nav" aria-label="Primary">
         <a href="#reporting">Reporting tools</a>
         <a href="#utilities">Utilities</a>
         <a href="#references">References</a>
@@ -157,67 +158,86 @@
             <p>Diagnostic references, education and practice updates.</p>
           </div>
         </div>
-        <div class="cards">
-        <a href="transfusion_medicine.html" class="card">
-          <h3 class="card-title">Transfusion Medicine</h3>
-          <span class="tag">Subpage</span>
-        </a>
-        <a href="practice_update.html" class="card">
-          <h3 class="card-title">Practice Update — Weekly Evidence Watch</h3>
-          <span class="tag">Weekly</span>
-        </a>
-        <a href="research.html" class="card">
-          <h3 class="card-title">Research</h3>
-          <span class="tag">Subpage</span>
-        </a>
-        <a href="RCReview/RCReview_index.html" class="card">
-          <h3 class="card-title">Royal College Review</h3>
-          <span class="tag">Education</span>
-        </a>
-        <a href="aggressive_large_b_cell_lymphoma_approach_v4.html" class="card">
-          <h3 class="card-title">Aggressive B-Cell Lymphoma Approach</h3>
-          <span class="tag">v4 · WHO/ICC</span>
-        </a>
-        <a href="mediastinal_lymphoma_reference.html" class="card">
-          <h3 class="card-title">Mediastinal Lymphomas</h3>
-          <span class="tag">Reference</span>
-        </a>
-        <a href="plasmacytosis_lymph_node_differential.html" class="card">
-          <h3 class="card-title">Lymph Node Plasmacytosis</h3>
-          <span class="tag">Reference</span>
-        </a>
-        <a href="mzl_lpl_reference.html" class="card">
-          <h3 class="card-title">MZL vs LPL</h3>
-          <span class="tag">Reference</span>
-        </a>
-        <a href="t_cell_lymphoma_diagnostic_reference_v2.html" class="card">
-          <h3 class="card-title">T-Cell Lymphoma Approach</h3>
-          <span class="tag">Reference</span>
-        </a>
-        <a href="WHO2022_MPN_Diagnostic_Criteria_Tool.html" class="card">
-          <h3 class="card-title">WHO 2022 MPN Diagnostic Criteria</h3>
-          <span class="tag">Reference</span>
-        </a>
-        <a href="heme_ihc_reference_v3.html" class="card">
-          <h3 class="card-title">IHC Stains Reference</h3>
-          <span class="tag">v3</span>
-        </a>
-        <a href="NYGH_WHO_HAEM5_Molecular_Workflow_2026.html" class="card">
-          <h3 class="card-title">NYGH WHO-HAEM5 Molecular Workflow</h3>
-          <span class="tag">Reference</span>
-        </a>
-        <a href="fungal_histopathology_reference.html" class="card">
-          <h3 class="card-title">Fungal Histopathology &amp; Mimics</h3>
-          <span class="tag">Diagnostic Reference</span>
-        </a>
-        <a href="lymph_node_nonlymphoma_reference.html" class="card">
-          <h3 class="card-title">Non-Lymphoma Lymph Node Pathology</h3>
-          <span class="tag">Diagnostic Reference</span>
-        </a>
-        <a href="benign_lymph_node_inclusions.html" class="card">
-          <h3 class="card-title">Benign Non-Lymphoid Inclusions in Lymph Nodes</h3>
-          <span class="tag">Reference</span>
-        </a>
+                <div class="subgroup">
+          <h3 class="subgroup-title">Lymphoma</h3>
+          <div class="cards">
+            <a href="aggressive_large_b_cell_lymphoma_approach_v4.html" class="card">
+              <h3 class="card-title">Aggressive B-Cell Lymphoma Approach</h3>
+              <span class="tag">Algorithm · v4</span>
+            </a>
+            <a href="mediastinal_lymphoma_reference.html" class="card">
+              <h3 class="card-title">Mediastinal Lymphomas</h3>
+              <span class="tag">Differential</span>
+            </a>
+            <a href="mzl_lpl_reference.html" class="card">
+              <h3 class="card-title">MZL vs LPL</h3>
+              <span class="tag">Differential</span>
+            </a>
+            <a href="t_cell_lymphoma_diagnostic_reference_v2.html" class="card">
+              <h3 class="card-title">T-Cell Lymphoma Approach</h3>
+              <span class="tag">Algorithm</span>
+            </a>
+          </div>
+        </div>
+        <div class="subgroup">
+          <h3 class="subgroup-title">Lymph node differentials</h3>
+          <div class="cards">
+            <a href="plasmacytosis_lymph_node_differential.html" class="card">
+              <h3 class="card-title">Lymph Node Plasmacytosis</h3>
+              <span class="tag">Differential</span>
+            </a>
+            <a href="lymph_node_nonlymphoma_reference.html" class="card">
+              <h3 class="card-title">Non-Lymphoma Lymph Node Pathology</h3>
+              <span class="tag">Differential</span>
+            </a>
+            <a href="benign_lymph_node_inclusions.html" class="card">
+              <h3 class="card-title">Benign Non-Lymphoid Inclusions in Lymph Nodes</h3>
+              <span class="tag">Differential</span>
+            </a>
+            <a href="fungal_histopathology_reference.html" class="card">
+              <h3 class="card-title">Fungal Histopathology &amp; Mimics</h3>
+              <span class="tag">Differential</span>
+            </a>
+          </div>
+        </div>
+        <div class="subgroup">
+          <h3 class="subgroup-title">Bone marrow and myeloid</h3>
+          <div class="cards">
+            <a href="WHO2022_MPN_Diagnostic_Criteria_Tool.html" class="card">
+              <h3 class="card-title">WHO 2022 MPN Diagnostic Criteria</h3>
+              <span class="tag">Criteria</span>
+            </a>
+          </div>
+        </div>
+        <div class="subgroup">
+          <h3 class="subgroup-title">Methods</h3>
+          <div class="cards">
+            <a href="heme_ihc_reference_v3.html" class="card">
+              <h3 class="card-title">IHC Stains Reference</h3>
+              <span class="tag">v3</span>
+            </a>
+            <a href="NYGH_WHO_HAEM5_Molecular_Workflow_2026.html" class="card">
+              <h3 class="card-title">NYGH WHO-HAEM5 Molecular Workflow</h3>
+              <span class="tag">Workflow</span>
+            </a>
+          </div>
+        </div>
+        <div class="subgroup">
+          <h3 class="subgroup-title">Learning and updates</h3>
+          <div class="cards">
+            <a href="transfusion_medicine.html" class="card">
+              <h3 class="card-title">Transfusion Medicine</h3>
+              <span class="tag">Subpage</span>
+            </a>
+            <a href="practice_update.html" class="card">
+              <h3 class="card-title">Practice Update: Weekly Evidence Watch</h3>
+              <span class="tag">Weekly</span>
+            </a>
+            <a href="research.html" class="card">
+              <h3 class="card-title">Research</h3>
+              <span class="tag">Subpage</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -252,6 +272,11 @@
         section.style.display = any ? '' : 'none';
       });
 
+      document.querySelectorAll('.subgroup').forEach(group => {
+        const any = Array.from(group.querySelectorAll('.card')).some(c => c.style.display !== 'none');
+        group.style.display = any ? '' : 'none';
+      });
+
       resultCount.textContent = `${visible} / ${cards.length} tools`;
     }
 
@@ -261,6 +286,28 @@
       if (event.key === '/' && !typing) {
         event.preventDefault();
         searchInput.focus();
+      }
+    });
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteNav = document.getElementById('site-nav');
+    function setMenu(open) {
+      siteNav.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    }
+    menuToggle.addEventListener('click', () => setMenu(!siteNav.classList.contains('open')));
+    siteNav.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link) return;
+      setMenu(false);
+      if (link.classList.contains('nav-search')) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && siteNav.classList.contains('open')) {
+        setMenu(false);
+        menuToggle.focus();
       }
     });
     updateSearch();
