@@ -5,7 +5,14 @@
     "purpose": "WSI reading",
     "priority": "P0",
     "url": "https://github.com/openslide/openslide-python",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "QuPath",
@@ -13,7 +20,14 @@
     "purpose": "Annotation and IHC quantification",
     "priority": "P0",
     "url": "https://github.com/qupath/qupath",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "MONAI",
@@ -21,7 +35,14 @@
     "purpose": "Deep learning framework",
     "priority": "P1",
     "url": "https://github.com/Project-MONAI/MONAI",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "TIAToolbox",
@@ -29,7 +50,14 @@
     "purpose": "WSI processing and inference",
     "priority": "P0",
     "url": "https://github.com/TissueImageAnalytics/tiatoolbox",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "CLAM",
@@ -37,7 +65,14 @@
     "purpose": "Weakly supervised MIL",
     "priority": "P1",
     "url": "https://github.com/mahmoodlab/CLAM",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "HistomicsTK",
@@ -45,7 +80,14 @@
     "purpose": "Color and image features",
     "priority": "P2",
     "url": "https://github.com/DigitalSlideArchive/HistomicsTK",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "cuCIM",
@@ -53,7 +95,14 @@
     "purpose": "GPU image processing",
     "priority": "P2",
     "url": "https://github.com/rapidsai/cucim",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "ASAP",
@@ -61,7 +110,14 @@
     "purpose": "WSI viewing and annotation",
     "priority": "P2",
     "url": "https://github.com/computationalpathologygroup/ASAP",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "PathML",
@@ -69,7 +125,14 @@
     "purpose": "Reproducible preprocessing",
     "priority": "P2",
     "url": "https://github.com/Dana-Farber-AIOS/pathml",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "StarDist",
@@ -77,7 +140,14 @@
     "purpose": "Nuclear instance segmentation",
     "priority": "P1",
     "url": "https://github.com/stardist/stardist",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Cellpose",
@@ -85,7 +155,14 @@
     "purpose": "Cell segmentation",
     "priority": "P1",
     "url": "https://github.com/MouseLand/cellpose",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Slideflow",
@@ -93,7 +170,14 @@
     "purpose": "WSI model workflows",
     "priority": "P2",
     "url": "https://github.com/jamesdolezal/slideflow",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Research analysis",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "pydicom",
@@ -101,7 +185,14 @@
     "purpose": "DICOM metadata and files",
     "priority": "P0",
     "url": "https://github.com/pydicom/pydicom",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "wsidicom",
@@ -109,7 +200,14 @@
     "purpose": "DICOM whole-slide images",
     "priority": "P0",
     "url": "https://github.com/imi-bigpicture/wsidicom",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "dcm4chee",
@@ -117,7 +215,14 @@
     "purpose": "Enterprise DICOM archive",
     "priority": "P2",
     "url": "https://github.com/dcm4che/dcm4chee-arc-light",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "OHIF Viewer",
@@ -125,7 +230,14 @@
     "purpose": "DICOM web viewer",
     "priority": "P1",
     "url": "https://github.com/OHIF/Viewers",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Orthanc",
@@ -133,7 +245,14 @@
     "purpose": "Lightweight DICOM server",
     "priority": "P0",
     "url": "https://github.com/jodogne/OrthancMirror",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "HAPI FHIR",
@@ -141,7 +260,14 @@
     "purpose": "FHIR interoperability",
     "priority": "P1",
     "url": "https://github.com/hapifhir/hapi-fhir",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "OpenMRS",
@@ -149,7 +275,14 @@
     "purpose": "Electronic medical record",
     "priority": "Later",
     "url": "https://github.com/openmrs/openmrs-core",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "Later",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Microsoft FHIR Server",
@@ -157,7 +290,14 @@
     "purpose": "FHIR server alternative",
     "priority": "Later",
     "url": "https://github.com/microsoft/fhir-server",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "Later",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "SMART FHIR Client",
@@ -165,7 +305,14 @@
     "purpose": "Python FHIR client",
     "priority": "P1",
     "url": "https://github.com/smart-on-fhir/client-py",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "OpenEMR",
@@ -173,7 +320,14 @@
     "purpose": "Clinic EMR",
     "priority": "Later",
     "url": "https://github.com/openemr/openemr",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "Later",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Cornerstone3D",
@@ -181,7 +335,14 @@
     "purpose": "Web imaging rendering",
     "priority": "P2",
     "url": "https://github.com/cornerstonejs/cornerstone3D",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "dcmjs",
@@ -189,7 +350,14 @@
     "purpose": "JavaScript DICOM processing",
     "priority": "P2",
     "url": "https://github.com/dcmjs-org/dcmjs",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Interoperability",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "HistoQC",
@@ -197,7 +365,14 @@
     "purpose": "WSI quality control",
     "priority": "P0",
     "url": "https://github.com/choosehappy/HistoQC",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "OpenSeadragon",
@@ -205,7 +380,14 @@
     "purpose": "Web tiled-image viewer",
     "priority": "P2",
     "url": "https://github.com/openseadragon/openseadragon",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Digital Slide Archive",
@@ -213,7 +395,14 @@
     "purpose": "Central slide management",
     "priority": "P0 candidate",
     "url": "https://github.com/DigitalSlideArchive/digital_slide_archive",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Cytomine",
@@ -221,7 +410,14 @@
     "purpose": "Collaborative annotation",
     "priority": "P1 alternative",
     "url": "https://github.com/cytomine/Cytomine-community-edition",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Label Studio",
@@ -229,7 +425,14 @@
     "purpose": "Patch-level labeling",
     "priority": "P1",
     "url": "https://github.com/HumanSignal/label-studio",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "OpenSlide C",
@@ -237,7 +440,14 @@
     "purpose": "Core WSI library",
     "priority": "P0",
     "url": "https://github.com/openslide/openslide",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "libvips",
@@ -245,7 +455,14 @@
     "purpose": "Large-image conversion",
     "priority": "P1",
     "url": "https://github.com/libvips/libvips",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Fiji",
@@ -253,7 +470,14 @@
     "purpose": "Image analysis tools",
     "priority": "P2",
     "url": "https://github.com/fiji/fiji",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "Bio-Formats",
@@ -261,7 +485,14 @@
     "purpose": "Microscopy format conversion",
     "priority": "P1",
     "url": "https://github.com/ome/bioformats",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "OMERO",
@@ -269,7 +500,14 @@
     "purpose": "Research image repository",
     "priority": "P2 alternative",
     "url": "https://github.com/ome/omero-server",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P2",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "napari",
@@ -277,7 +515,14 @@
     "purpose": "Multidimensional image viewer",
     "priority": "P1",
     "url": "https://github.com/napari/napari",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P1",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   },
   {
     "name": "scikit-image",
@@ -285,6 +530,13 @@
     "purpose": "Morphology measurements",
     "priority": "P0",
     "url": "https://github.com/scikit-image/scikit-image",
-    "verification": "Repository/version/API not independently verified"
+    "priorityTier": "P0",
+    "role": "Data management",
+    "license": "Not verified",
+    "latestVersion": "Not verified",
+    "maintenanceStatus": "Not verified",
+    "installationEnvironment": "Not verified",
+    "lastVerified": null,
+    "verificationStatus": "Pending repository, license, release and installation review"
   }
 ]
