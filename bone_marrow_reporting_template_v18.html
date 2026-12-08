@@ -313,7 +313,7 @@
 <label class="pillOpt"><input type="radio" name="aspSpicules__radio" data-pill-single="aspSpicules" value="not assessed"><span>Not assessed</span></label>
 <input type="hidden" id="aspSpicules"></div></div>
         <div><label>Cellularity</label><div class="pillGrid" data-pill-wrap="aspCell"><label class="pillOpt"><input type="radio" name="aspCell__radio" data-pill-single="aspCell" value="normocellular for age"><span>Normocellular</span></label>
-<label class="pillOpt"><input type="radio" name="aspCell__radio" data-pill-single="aspCell" value="hypercellular for bone marrow"><span>Hypercellular</span></label>
+<label class="pillOpt"><input type="radio" name="aspCell__radio" data-pill-single="aspCell" value="hypercellular for age"><span>Hypercellular</span></label>
 <label class="pillOpt"><input type="radio" name="aspCell__radio" data-pill-single="aspCell" value="hypocellular with increased adipocytes"><span>Hypocellular</span></label>
 <input type="hidden" id="aspCell"></div></div>
       </div>
@@ -751,53 +751,53 @@
       <div class="presetGroup">
         <h3>Core / staging / reactive</h3>
         <div class="presetBtns">
-          <button class="light" onclick="loadNormal()">Normal Marrow</button>
-          <button class="light" onclick="loadAnemiaNegativeMDS()">Anemia; No evidence of MDS</button>
-          <button class="light" onclick="loadCytopeniaReactiveAggregates()">Cytopenia; Reactive Aggregates</button>
-          <button class="light" onclick="loadNegativeLymphomaStaging()">Negative Lymphoma Staging</button>
-          <button class="light" onclick="loadPositiveLymphomaStaging()">Positive Lymphoma Staging</button>
+          <button class="light" onclick="runPreset(loadNormal)">Normal Marrow</button>
+          <button class="light" onclick="runPreset(loadAnemiaNegativeMDS)">Anemia; No evidence of MDS</button>
+          <button class="light" onclick="runPreset(loadCytopeniaReactiveAggregates)">Cytopenia; Reactive Aggregates</button>
+          <button class="light" onclick="runPreset(loadNegativeLymphomaStaging)">Negative Lymphoma Staging</button>
+          <button class="light" onclick="runPreset(loadPositiveLymphomaStaging)">Positive Lymphoma Staging</button>
         </div>
       </div>
       <div class="presetGroup">
         <h3>Acute leukemia / lymphoblastic</h3>
         <div class="presetBtns">
-          <button class="light" onclick="loadAml()">AML</button>
-          <button class="light" onclick="loadBall()">B-ALL</button>
-          <button class="light" onclick="loadTall()">T-ALL / T-LBL</button>
-          <button class="light" onclick="loadEtpAll()">ETP-ALL</button>
-          <button class="light" onclick="loadMpalBMyeloid()">MPAL B/Myeloid</button>
-          <button class="light" onclick="loadMpalTMyeloid()">MPAL T/Myeloid</button>
+          <button class="light" onclick="runPreset(loadAml)">AML</button>
+          <button class="light" onclick="runPreset(loadBall)">B-ALL</button>
+          <button class="light" onclick="runPreset(loadTall)">T-ALL / T-LBL</button>
+          <button class="light" onclick="runPreset(loadEtpAll)">ETP-ALL</button>
+          <button class="light" onclick="runPreset(loadMpalBMyeloid)">MPAL B/Myeloid</button>
+          <button class="light" onclick="runPreset(loadMpalTMyeloid)">MPAL T/Myeloid</button>
         </div>
       </div>
       <div class="presetGroup">
         <h3>MDS / MPN / MDS-MPN</h3>
         <div class="presetBtns">
-          <button class="light" onclick="loadMdsLowGrade()">MDS Low Grade</button>
-          <button class="light" onclick="loadMdsEb()">MDS-IB / EB</button>
-          <button class="light" onclick="loadCml()">CML</button>
-          <button class="light" onclick="loadCmml()">CMML</button>
-          <button class="light" onclick="loadEssentialThrombocythemia()">Essential Thrombocythemia</button>
-          <button class="light" onclick="loadPolycythemiaVera()">Polycythemia Vera (PV)</button>
-          <button class="light" onclick="loadPostPvMyelofibrosis()">Post-PV Myelofibrosis</button>
-          <button class="light" onclick="loadMyelofibrosis()">Myelofibrosis</button>
+          <button class="light" onclick="runPreset(loadMdsLowGrade)">MDS Low Grade</button>
+          <button class="light" onclick="runPreset(loadMdsEb)">MDS-IB / EB</button>
+          <button class="light" onclick="runPreset(loadCml)">CML</button>
+          <button class="light" onclick="runPreset(loadCmml)">CMML</button>
+          <button class="light" onclick="runPreset(loadEssentialThrombocythemia)">Essential Thrombocythemia</button>
+          <button class="light" onclick="runPreset(loadPolycythemiaVera)">Polycythemia Vera (PV)</button>
+          <button class="light" onclick="runPreset(loadPostPvMyelofibrosis)">Post-PV Myelofibrosis</button>
+          <button class="light" onclick="runPreset(loadMyelofibrosis)">Myelofibrosis</button>
         </div>
       </div>
       <div class="presetGroup">
         <h3>Mature B-cell / plasma cell</h3>
         <div class="presetBtns">
-          <button class="light" onclick="loadCd5Cd10NegativeBLpd()">CD5-/CD10- B-LPD</button>
-          <button class="light" onclick="loadLpl()">Lymphoplasmacytic Lymphoma (LPL)</button>
-          <button class="light" onclick="loadMarginalZoneSplenic()">Marginal Zone / Splenic Lymphoma</button>
-          <button class="light" onclick="loadMantleCellLymphoma()">Mantle Cell Lymphoma (MCL)</button>
-          <button class="light" onclick="loadAggressiveBCellLarge()">Aggressive B-cell / DLBCL</button>
-          <button class="light" onclick="loadHgblDoubleHit()">HGBL Double-hit</button>
-          <button class="light" onclick="loadPlasmaCellNeoplasm()">Plasma Cell Neoplasm</button>
+          <button class="light" onclick="runPreset(loadCd5Cd10NegativeBLpd)">CD5-/CD10- B-LPD</button>
+          <button class="light" onclick="runPreset(loadLpl)">Lymphoplasmacytic Lymphoma (LPL)</button>
+          <button class="light" onclick="runPreset(loadMarginalZoneSplenic)">Marginal Zone / Splenic Lymphoma</button>
+          <button class="light" onclick="runPreset(loadMantleCellLymphoma)">Mantle Cell Lymphoma (MCL)</button>
+          <button class="light" onclick="runPreset(loadAggressiveBCellLarge)">Aggressive B-cell / DLBCL</button>
+          <button class="light" onclick="runPreset(loadHgblDoubleHit)">HGBL Double-hit</button>
+          <button class="light" onclick="runPreset(loadPlasmaCellNeoplasm)">Plasma Cell Neoplasm</button>
         </div>
       </div>
       <div class="presetGroup">
         <h3>Mature T/NK-cell</h3>
         <div class="presetBtns">
-          <button class="light" onclick="loadTpll()">T-PLL</button>
+          <button class="light" onclick="runPreset(loadTpll)">T-PLL</button>
         </div>
       </div>
     </div>
@@ -909,7 +909,7 @@ function normalizeOneTemplateValue(id, value, mode){
   if(/crush artifact|crushed/.test(x)) common.push('are limited by crush artifact');
   if(/dry tap|yielded no spicules/.test(x)) common.push('yielded no spicules (dry tap)');
   if(/normocellular/.test(x)) common.push('normocellular for age');
-  if(/hypercellular/.test(x)) common.push('hypercellular for bone marrow','hypercellular for age','markedly hypercellular for age');
+  if(/hypercellular/.test(x)) common.push('hypercellular for age','hypercellular for age','markedly hypercellular for age');
   if(/hypocellular/.test(x)) common.push('hypocellular with increased adipocytes','hypocellular for age');
 
   if(/adequate in number|normal in number|present in normal numbers|proportionately normal in number/.test(x)) common.push('adequate in number','proportionately normal in number','normal in number');
@@ -1059,7 +1059,13 @@ function cellLineageFinding(label, num, mat, morph, other, extent){
   if(n) parts.push(n);
   // Avoid duplication: "orderly maturation" is enough when morphology repeats the same idea.
   if(mo && m && mo.toLowerCase()===m.toLowerCase()) mo='';
-  if(m && /mainly normoblastic maturation/i.test(mo)) {
+  const NORMAL_MAT=/^(mainly normoblastic maturation|orderly maturation through all stages|orderly maturation|proper maturation|full-spectrum maturation)$/i;
+  const ABNORMAL_MAT=/(dysplastic|left-shifted|megaloblast|limited)/i;
+  if(m && ABNORMAL_MAT.test(m)) {
+    // Abnormal maturation takes priority: drop normal-default morphology phrases that would contradict it
+    // (e.g. "dysplastic maturation" + "mainly normoblastic maturation", "left-shifted" + "orderly maturation").
+    mo=mo.split(/\s*;\s*/).filter(p=>p && !NORMAL_MAT.test(p)).join('; ');
+  } else if(m && /mainly normoblastic maturation/i.test(mo)) {
     // Erythroid: normoblastic maturation already implies appropriate erythroid maturation.
     m='';
   }
@@ -1107,10 +1113,10 @@ function diffCountOutput(){
     out+='DIFFERENTIAL'+(total?' ('+total+' cells counted)':'')+':\n';
     if(total && Number(total)<200) out+='Comment: Limited differential ('+total+' cells counted); interpret with caution.\n';
     out+=values.map(([name,val])=>name+' '+addPercent(val)).join('\n')+'\n';
-    if(values.length===fields.length){
-      const sum=values.reduce((s,x)=>s+Number(x[1]),0);
-      if(Math.abs(sum-100)>1) out+='Comment: Differential totals '+Number(sum.toFixed(2))+'%; verify counts.\n';
-    }
+    // Check the total whenever counts are entered: any total above 100% is an error, and once
+    // every cell type has a value the total should be ~100%.
+    const sum=values.reduce((s,x)=>s+Number(x[1]),0);
+    if(sum>101 || (values.length===fields.length && Math.abs(sum-100)>1)) out+='Comment: Differential totals '+Number(sum.toFixed(2))+'%; verify counts.\n';
   }
   if(mer) out+='M:E ratio: '+mer.replace(/\.$/,'')+'\n';
   return out;
@@ -1297,7 +1303,7 @@ function finalizePresetInputs(){
   const isPlasma = /plasma cell neoplasm|plasma cells? comprising|myeloma/.test(dx);
 
   if(isAcute){
-    setIfBlank('aspCell','hypercellular for bone marrow');
+    setIfBlank('aspCell','hypercellular for age');
     setIfBlank('bxCellPhrase','hypercellular for age');
     setIfBlank('bxArch','partially effaced by abnormal cellular infiltrates');
     setIfBlank('aspBlasts','are increased (>=20%)');
@@ -1390,7 +1396,7 @@ function generateReport(){
   r += section('DIAGNOSIS');
   const site = v('specimenSite');
   const pbdx = v('pbdx');
-  const hasAbnormalPbDx = !!(pbdx && !/^no significant morphologic abnormality\.?$/i.test(pbdx));
+  const hasAbnormalPbDx = !!(pbdx && !/^no significant morphologic abnormalit(?:y|ies)\.?$/i.test(pbdx));
   // Avoid duplicating peripheral blood in the diagnosis: when PB has a meaningful
   // abnormality it receives its own diagnostic heading and is omitted from the marrow heading.
   const specimenParts = hasAbnormalPbDx
@@ -1504,7 +1510,7 @@ function applyNormalAspirate(){set('touchPrep','contains marrow elements');set('
 function applyNormalBiopsy(cell='40%'){set('bxQuality','adequate for evaluation');set('bxCellPhrase','normocellular for age');set('bxCell',cell);set('bxArch','preserved');set('bxEryNum','normal in number');set('bxEryMat','');set('bxEryMorph','mainly normoblastic maturation');set('bxMyeNum','normal in number');set('bxMyeMat','');set('bxMyeMorph','orderly maturation through all stages');set('bxMkNum','adequate in number');set('bxMkMorph','normal morphology');set('bxBlasts','not increased (<5%)');set('bxLymph','not increased');set('bxPlasma','not increased');set('bxMast','not increased');set('trabBone','unremarkable');set('clot','contains marrow fragments.');set('retic','Reticulin: Not increased (MF grade 0 of 3 fibrosis).');set('trichrome','');}
 function applyBasicIhc(){set('ihcCd34','highlights no increase in blasts (<5%)');set('ihcCd117','highlights scattered immature myeloid precursors and mast cells');set('ihcCd61','highlights scattered megakaryocytes');set('ihcCd138','highlights scattered plasma cells');set('ihcKappaLambda','shows polytypic plasma cells');set('ihcCd3','highlights scattered small T cells');set('ihcCd20','highlights scattered small B cells');}
 function loadNormal(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('40%');applyBasicIhc();set('dx1','Normocellular bone marrow with maturing trilineage hematopoiesis and no increase in blasts.');set('dx2','');set('pbdx','No significant morphologic abnormalities.');set('commentType','');generateReport();}
-function loadAnemiaNegativeMDS(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','Moderately hypercellular bone marrow with mild erythroid-predominant maturing trilineage hematopoiesis.');set('dx2','');set('pbdx','Normocytic anemia.');set('commentType','nonspecific');set('customComment','There is no diagnostic evidence of a myeloid neoplasm. Correlation with clinical findings and investigation for non-neoplastic causes of anemia, including nutritional deficiencies, medications, inflammation, liver disease and renal disease, is recommended.');set('pbRbc','Normocytic anemia with no significant anisopoikilocytosis.');set('pbPlt','Increased in number with unremarkable morphology.');set('aspCell','hypercellular for bone marrow');set('aspEryNum','proportionately increased');set('aspMyeNum','proportionately decreased');set('bxCellPhrase','hypercellular for age');set('bxEryNum','increased');set('bxMyeNum','decreased');set('retic','Reticulin: Mildly diffusely increased (MF grade 1 of 3 fibrosis).');generateReport();}
+function loadAnemiaNegativeMDS(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','Moderately hypercellular bone marrow with mild erythroid-predominant maturing trilineage hematopoiesis.');set('dx2','');set('pbdx','Normocytic anemia.');set('commentType','nonspecific');set('customComment','There is no diagnostic evidence of a myeloid neoplasm. Correlation with clinical findings and investigation for non-neoplastic causes of anemia, including nutritional deficiencies, medications, inflammation, liver disease and renal disease, is recommended.');set('pbRbc','Normocytic anemia with no significant anisopoikilocytosis.');set('pbPlt','Increased in number with unremarkable morphology.');set('aspCell','hypercellular for age');set('aspEryNum','proportionately increased');set('aspMyeNum','proportionately decreased');set('bxCellPhrase','hypercellular for age');set('bxEryNum','increased');set('bxMyeNum','decreased');set('retic','Reticulin: Mildly diffusely increased (MF grade 1 of 3 fibrosis).');generateReport();}
 function loadCytopeniaReactiveAggregates(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','Normocellular/Hypercellular/Hypocellular bone marrow with maturing trilineage hematopoiesis, reactive lymphoid aggregates, no overt dysplasia and no increase in blasts.');set('dx2','');set('pbdx','Cytopenia.');set('commentType','nonspecific');set('customComment','No evidence of a hematolymphoid neoplasm is identified. Correlation with clinical findings and potential reactive causes, including autoimmune or inflammatory conditions and infection, is recommended.');set('bxLymph','reactive lymphoid aggregates present');set('ihcCd3','highlights frequent T cells within and around the aggregates');set('ihcCd20','highlights fewer small B cells without an abnormal distribution');generateReport();}
 function loadNegativeLymphomaStaging(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','Normocellular/Hypercellular/Hypocellular bone marrow with maturing trilineage hematopoiesis and no increase in blasts.');set('dx2','');set('pbdx','');set('commentType','posttx');set('customComment','No evidence of marrow involvement by the patient\'s known lymphoma is identified. Clinical correlation is recommended.');set('ihcCd3','highlights scattered/frequent small T cells');set('ihcCd20','highlights rare/scattered small B cells');generateReport();}
 function loadPositiveLymphomaStaging(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','[LYMPHOMA SUBTYPE], involving approximately __% of marrow cellularity.');set('dx2','');set('pbdx','Normocytic anemia.');set('commentType','lymphoma');set('customComment','The findings are consistent with marrow involvement by the patient\'s known lymphoma, pending confirmation of subtype where applicable. Correlation with prior pathology and clinical findings is recommended.');set('pbRbc','Normocytic anemia.');set('pbWbc','No circulating blasts.');set('pbPlt','Mildly decreased in number.');set('aspEryNum','proportionately decreased');set('aspMyeNum','proportionately decreased');set('aspMkNum','proportionately decreased');set('aspLymph','increased');set('bxCellPhrase','hypercellular for age');set('bxEryNum','decreased');set('bxMyeNum','decreased');set('bxMkNum','decreased');set('bxLymph','increased lymphoid infiltrate in a diffuse pattern');set('retic','Reticulin fibrosis is increased in association with the lymphoid infiltrate/aggregates.');set('ihcExtra','Additional lymphoma markers: CD5 ___. CD10 ___. BCL2 ___. BCL6 ___. Cyclin D1 ___. LEF1 ___. Ki-67 ___.');generateReport();}
@@ -1640,7 +1646,7 @@ function loadLplExtensive(){
   set('pbWbc','Increased atypical lymphoid cells with variable pale basophilic cytoplasm, irregular nuclei, and variably condensed chromatin.');
   set('pbPlt','Normal in number.');
   set('aspQuality','contain adequate cellular marrow particles');
-  set('aspCell','hypercellular for bone marrow');
+  set('aspCell','hypercellular for age');
   set('aspEryNum','proportionately decreased');
   set('aspEryMat','show proper maturation');
   set('aspEryMorph','mainly normoblastic maturation');
@@ -1764,7 +1770,7 @@ function loadHgblDoubleHit(){
   set('pbWbc','Rare small to medium-sized atypical lymphoid cells with scant basophilic cytoplasm, irregular/occasionally clefted nuclei, and slightly dispersed chromatin are present.');
   set('pbPlt','Markedly decreased in number.');
   set('aspQuality','contain adequate cellular marrow particles');
-  set('aspCell','hypercellular for bone marrow');
+  set('aspCell','hypercellular for age');
   set('aspMkNum','proportionately decreased');
   set('aspMkMorph','');
   set('aspEryNum','proportionately decreased');
@@ -1900,7 +1906,7 @@ function loadTall(){
   set('pbWbc','Circulating lymphoblasts are present/increased. The blasts are small to medium-sized with high nuclear-to-cytoplasmic ratio, variably dispersed chromatin, inconspicuous to distinct nucleoli, and scant basophilic cytoplasm.');
   set('pbPlt','Decreased in number.');
   set('aspQuality','contain adequate cellular marrow particles');
-  set('aspCell','hypercellular for bone marrow');
+  set('aspCell','hypercellular for age');
   set('aspMkNum','proportionately decreased');
   set('aspMkMorph','');
   set('aspEryNum','proportionately decreased');
@@ -1972,7 +1978,7 @@ function loadEtpAll(){
   set('pbWbc','Circulating lymphoblasts are present/increased. The blasts are small to medium-sized with high nuclear-to-cytoplasmic ratio, variably dispersed chromatin, inconspicuous to distinct nucleoli, and scant basophilic cytoplasm.');
   set('pbPlt','Decreased in number.');
   set('aspQuality','contain adequate cellular marrow particles');
-  set('aspCell','hypercellular for bone marrow');
+  set('aspCell','hypercellular for age');
   set('aspMkNum','proportionately decreased');
   set('aspMkMorph','');
   set('aspEryNum','proportionately decreased');
@@ -2027,11 +2033,11 @@ function loadEtpAll(){
 }
 
 function loadPlasmaCellNeoplasm(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','PLASMA CELL NEOPLASM involving approximately ___% of marrow cellularity, with ___ light chain restriction.');set('dx2','');set('pbdx','Normocytic anemia.');set('commentType','plasma');set('customComment','Correlation with serum and urine monoclonal protein studies, serum free light chains, imaging and plasma cell FISH/cytogenetic studies is recommended for classification and risk assessment.');set('pbRbc','Normocytic anemia.');set('pbWbc','No circulating plasma cells or blasts identified.');set('pbPlt','Normal/decreased in number.');set('dPlasma','XX');set('aspPlasma','atypical plasma cells are present');set('bxPlasma','increased plasma cells in interstitial/focal aggregates, comprising approximately ___% of marrow cellularity');set('ihcCd138','highlights increased plasma cells, approximately XX% of marrow cellularity');set('ihcKappaLambda','shows ___ light chain restriction in the plasma cells');set('ihcExtra','Cyclin D1 ___. CD56 ___.');generateReport();}
-function loadMdsLowGrade(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('70%');applyBasicIhc();set('dx1','Hypercellular bone marrow with erythroid and megakaryocytic dysplasia, no increase in blasts.');set('pbdx','Mildly macrocytic anemia.');set('commentType','mDS');set('customComment','The morphologic findings raise concern for a myelodysplastic neoplasm. Definitive classification requires integration of persistent cytopenias, clinical history, cytogenetic and molecular studies, and exclusion of non-neoplastic causes of dysplasia.');set('pbRbc','Mild macrocytic anemia with anisopoikilocytosis.');set('aspCell','hypercellular for bone marrow');set('aspEryNum','proportionately increased');set('aspEryMat','show dysplastic maturation');set('aspEryMorph','nuclear budding; multinuclearity; megaloblastoid changes');set('aspMyeNum','proportionately decreased');set('aspMyeMat','show left-shifted maturation');set('aspMyeMorph','hypogranularity');set('aspMkNum','proportionately increased');set('aspMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('ringSid','not increased');set('bxCellPhrase','hypercellular for age');set('bxEryNum','increased');set('bxEryMat','dysplastic maturation');set('bxMyeNum','relatively decreased');set('bxMyeMat','show left-shifted maturation');set('bxMkNum','increased');set('bxMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('retic','Reticulin: Mildly diffusely increased (MF grade 1 of 3 fibrosis).');set('ihcCd61','highlights variable megakaryocytes, including small forms');generateReport();}
+function loadMdsLowGrade(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('70%');applyBasicIhc();set('dx1','Hypercellular bone marrow with erythroid and megakaryocytic dysplasia, no increase in blasts.');set('pbdx','Mildly macrocytic anemia.');set('commentType','mDS');set('customComment','The morphologic findings raise concern for a myelodysplastic neoplasm. Definitive classification requires integration of persistent cytopenias, clinical history, cytogenetic and molecular studies, and exclusion of non-neoplastic causes of dysplasia.');set('pbRbc','Mild macrocytic anemia with anisopoikilocytosis.');set('aspCell','hypercellular for age');set('aspEryNum','proportionately increased');set('aspEryMat','show dysplastic maturation');set('aspEryMorph','nuclear budding; multinuclearity; megaloblastoid changes');set('aspMyeNum','proportionately decreased');set('aspMyeMat','show left-shifted maturation');set('aspMyeMorph','hypogranularity');set('aspMkNum','proportionately increased');set('aspMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('ringSid','not increased');set('bxCellPhrase','hypercellular for age');set('bxEryNum','increased');set('bxEryMat','dysplastic maturation');set('bxMyeNum','relatively decreased');set('bxMyeMat','show left-shifted maturation');set('bxMkNum','increased');set('bxMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('retic','Reticulin: Mildly diffusely increased (MF grade 1 of 3 fibrosis).');set('ihcCd61','highlights variable megakaryocytes, including small forms');generateReport();}
 function loadMdsEb(){loadMdsLowGrade();set('dx1','Moderately hypercellular bone marrow with trilineage dysplasia and increased blasts (5-9%).');set('pbdx','Myeloid dysplasia with leukoerythroblastosis.');set('customComment','The findings raise concern for a myelodysplastic neoplasm with increased blasts. Definitive classification requires integration of blast percentage, cytopenias, clinical history, cytogenetic and molecular findings, and exclusion of other causes of dysplasia. Verify the blast estimate using an adequate aspirate when available.');set('pbWbc','Myeloid dysplasia with leukoerythroblastosis. Blasts are not markedly increased in peripheral blood.');set('aspBlasts','are mildly increased (5-9%)');set('bxBlasts','mildly increased (5-9%)');set('ihcCd34','highlights increased blasts (5-9%)');set('ihcCd117','highlights increased immature precursors');generateReport();}
-function loadAml(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','ACUTE MYELOID LEUKEMIA, with XX% blasts.');set('pbdx','See peripheral blood smear description.');set('commentType','mDS');set('customComment','Correlation with clinical, cytogenetic, molecular diagnostic and laboratory findings is advised. AML genetic risk classification should be finalized after integration of cytogenetic and molecular results.');set('pbRbc','Anemia with anisopoikilocytosis.');set('pbWbc','Circulating blasts are present/increased.');set('pbPlt','Decreased in number.');set('aspCell','hypercellular for bone marrow');set('aspEryNum','proportionately decreased');set('aspMyeNum','proportionately decreased');set('aspMyeMat','');set('aspMyeMorph','');set('aspMkNum','proportionately decreased');set('aspMkMorph','');set('aspBlasts','are increased (>=20%)');set('bxCellPhrase','hypercellular for age');set('bxEryNum','decreased');set('bxMyeNum','decreased');set('bxMyeMat','');set('bxMyeMorph','');set('bxMkNum','decreased');set('bxMkMorph','');set('bxBlasts','increased (>=20%)');set('ihcCd34','highlights increased blasts');set('ihcCd117','highlights increased blasts');set('ihcExtra','CD61 highlights megakaryocytes. CD3 and CD20 highlight scattered T cells and fewer B cells, respectively.');generateReport();}
-function loadCml(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('90%');applyBasicIhc();set('dx1','Markedly hypercellular bone marrow with granulocytic proliferation, left-shifted myelopoiesis and small hypolobated megakaryocytes, no increase in blasts.');set('dx2','');set('pbdx','Leukocytosis with maturing myeloid cells and basophilia.');set('customComment','The morphologic findings raise the possibility of chronic myeloid leukemia (CML). Confirmation of BCR::ABL1 is required for diagnosis. Correlation with molecular/cytogenetic studies and clinical findings is recommended.');set('pbWbc','Leukocytosis with full-spectrum maturing myeloid cells and basophilia. No circulating blast increase.');set('aspCell','hypercellular for bone marrow');set('aspEryNum','proportionately decreased');set('aspMyeNum','proportionately increased');set('aspMyeMorph','orderly maturation through all stages');set('aspMkNum','proportionately increased');set('aspMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('aspBlasts','are not increased (<5%)');set('bxCellPhrase','markedly hypercellular for age');set('bxEryNum','markedly decreased');set('bxMyeNum','markedly increased');set('bxMyeMorph','orderly maturation through all stages');set('bxMkNum','increased');set('bxMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('bxBlasts','not increased (<5%)');generateReport();}
-function loadCmml(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','Hypercellular bone marrow with dysplastic hematopoiesis and absolute peripheral blood monocytosis.');set('dx2','');set('pbdx','Neutrophilia and monocytosis with dysplastic features.');set('customComment','The findings raise the possibility of chronic myelomonocytic leukemia (CMML). Definitive classification requires assessment of persistent absolute and relative monocytosis, exclusion of reactive causes and other myeloid neoplasms, and integration of clinical, cytogenetic and molecular findings.');set('pbWbc','Neutrophilia and monocytosis with dysplastic features including hypolobulation and hypogranulation. No circulating blast increase.');set('aspCell','hypercellular for bone marrow');set('aspEryNum','proportionately decreased');set('aspEryMat','show dysplastic maturation');set('aspEryMorph','nuclear budding');set('aspMyeNum','proportionately increased');set('aspMyeMat','show left-shifted maturation');set('aspMyeMorph','hypogranularity; hyposegmentation (pseudo-Pelger-Huet anomaly)');set('aspMkNum','proportionately decreased');set('aspMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('aspBlasts','are not increased (<5%)');set('bxCellPhrase','hypercellular for age');set('bxEryNum','decreased');set('bxEryMat','dysplastic maturation');set('bxMyeNum','increased');set('bxMyeMat','show left-shifted maturation');set('bxMkNum','decreased/variable');set('bxMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');generateReport();}
+function loadAml(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','ACUTE MYELOID LEUKEMIA, with XX% blasts.');set('pbdx','See peripheral blood smear description.');set('commentType','mDS');set('customComment','Correlation with clinical, cytogenetic, molecular diagnostic and laboratory findings is advised. AML genetic risk classification should be finalized after integration of cytogenetic and molecular results.');set('pbRbc','Anemia with anisopoikilocytosis.');set('pbWbc','Circulating blasts are present/increased.');set('pbPlt','Decreased in number.');set('aspCell','hypercellular for age');set('aspEryNum','proportionately decreased');set('aspMyeNum','proportionately decreased');set('aspMyeMat','');set('aspMyeMorph','');set('aspMkNum','proportionately decreased');set('aspMkMorph','');set('aspBlasts','are increased (>=20%)');set('bxCellPhrase','hypercellular for age');set('bxEryNum','decreased');set('bxMyeNum','decreased');set('bxMyeMat','');set('bxMyeMorph','');set('bxMkNum','decreased');set('bxMkMorph','');set('bxBlasts','increased (>=20%)');set('ihcCd34','highlights increased blasts');set('ihcCd117','highlights increased blasts');set('ihcExtra','CD61 highlights megakaryocytes. CD3 and CD20 highlight scattered T cells and fewer B cells, respectively.');generateReport();}
+function loadCml(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('90%');applyBasicIhc();set('dx1','Markedly hypercellular bone marrow with granulocytic proliferation, left-shifted myelopoiesis and small hypolobated megakaryocytes, no increase in blasts.');set('dx2','');set('pbdx','Leukocytosis with maturing myeloid cells and basophilia.');set('customComment','The morphologic findings raise the possibility of chronic myeloid leukemia (CML). Confirmation of BCR::ABL1 is required for diagnosis. Correlation with molecular/cytogenetic studies and clinical findings is recommended.');set('pbWbc','Leukocytosis with full-spectrum maturing myeloid cells and basophilia. No circulating blast increase.');set('aspCell','hypercellular for age');set('aspEryNum','proportionately decreased');set('aspMyeNum','proportionately increased');set('aspMyeMorph','orderly maturation through all stages');set('aspMkNum','proportionately increased');set('aspMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('aspBlasts','are not increased (<5%)');set('bxCellPhrase','markedly hypercellular for age');set('bxEryNum','markedly decreased');set('bxMyeNum','markedly increased');set('bxMyeMorph','orderly maturation through all stages');set('bxMkNum','increased');set('bxMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('bxBlasts','not increased (<5%)');generateReport();}
+function loadCmml(){clearAll();window.__loadingTemplate=true;applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();set('dx1','Hypercellular bone marrow with dysplastic hematopoiesis and absolute peripheral blood monocytosis.');set('dx2','');set('pbdx','Neutrophilia and monocytosis with dysplastic features.');set('customComment','The findings raise the possibility of chronic myelomonocytic leukemia (CMML). Definitive classification requires assessment of persistent absolute and relative monocytosis, exclusion of reactive causes and other myeloid neoplasms, and integration of clinical, cytogenetic and molecular findings.');set('pbWbc','Neutrophilia and monocytosis with dysplastic features including hypolobulation and hypogranulation. No circulating blast increase.');set('aspCell','hypercellular for age');set('aspEryNum','proportionately decreased');set('aspEryMat','show dysplastic maturation');set('aspEryMorph','nuclear budding');set('aspMyeNum','proportionately increased');set('aspMyeMat','show left-shifted maturation');set('aspMyeMorph','hypogranularity; hyposegmentation (pseudo-Pelger-Huet anomaly)');set('aspMkNum','proportionately decreased');set('aspMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');set('aspBlasts','are not increased (<5%)');set('bxCellPhrase','hypercellular for age');set('bxEryNum','decreased');set('bxEryMat','dysplastic maturation');set('bxMyeNum','increased');set('bxMyeMat','show left-shifted maturation');set('bxMkNum','decreased/variable');set('bxMkMorph','small mononuclear megakaryocytes; hypolobated megakaryocytes');generateReport();}
 function loadPolycythemiaVera(){
   clearAll();window.__loadingTemplate=true;
   applyCommonNormalPb();applyNormalAspirate();applyNormalBiopsy('XX%');applyBasicIhc();
@@ -2209,6 +2215,24 @@ function loadMyelofibrosis(){
   generateReport();
 }
 window.addEventListener('load', ()=>{initPillGroups(); initSmartLogic(); generateReport();});
+// Preset guard: presets clear the whole form first. Ask before discarding anything the user has
+// entered or edited since the page opened or since the last preset was loaded.
+function formState(){
+  return Array.from(document.querySelectorAll('input, textarea, select'))
+    .filter(el=>el.id!=='reportOutput')
+    .map(el=>(el.type==='checkbox'||el.type==='radio')?(el.checked?'1':'0'):el.value)
+    .join('\u0001');
+}
+function runPreset(fn){
+  const baseline = window.__presetSnapshot ?? window.__blankSnapshot;
+  if(baseline!==undefined && formState()!==baseline){
+    if(!confirm('Loading this preset will replace everything currently entered in the form. Continue?')) return;
+  }
+  fn();
+  window.__presetSnapshot = formState();
+}
+window.addEventListener('load', ()=>{ window.__blankSnapshot = formState(); });
+
 
 function loadBall(){
   clearAll();window.__loadingTemplate=true;
@@ -2222,7 +2246,7 @@ function loadBall(){
   set('pbRbc','Anemia.');
   set('pbWbc','Circulating lymphoblasts are present.');
   set('pbPlt','Thrombocytopenia.');
-  set('aspCell','hypercellular for bone marrow');
+  set('aspCell','hypercellular for age');
   set('aspBlasts','are increased (>=20%)');
   set('dBlast','___');
   set('bxCellPhrase','hypercellular for age');
@@ -2255,7 +2279,7 @@ function loadMpalBMyeloid(){
   set('pbRbc','Anemia.');
   set('pbWbc','Circulating blasts are present.');
   set('pbPlt','Thrombocytopenia.');
-  set('aspCell','hypercellular for bone marrow');
+  set('aspCell','hypercellular for age');
   set('aspBlasts','are increased (>=20%)');
   set('dBlast','___');
   set('bxCellPhrase','hypercellular for age');
@@ -2286,7 +2310,7 @@ function loadMpalTMyeloid(){
   set('pbRbc','Anemia.');
   set('pbWbc','Circulating blasts are present.');
   set('pbPlt','Thrombocytopenia.');
-  set('aspCell','hypercellular for bone marrow');
+  set('aspCell','hypercellular for age');
   set('aspBlasts','are increased (>=20%)');
   set('dBlast','___');
   set('bxCellPhrase','hypercellular for age');
