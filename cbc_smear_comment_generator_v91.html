@@ -130,7 +130,9 @@ function generate(){
  const cmpMicroAnemiaTarget = on('rbc_anemia') && on('micro') && on('target') && !on('highrbc') && !on('stippling');
  const cmpMicroHypoTargetStippleHighRbc = on('micro') && on('hypo') && on('highrbc') && on('target') && on('stippling');
  const cmpDimorphicPappenheimer = on('dimorphic') && on('pappenheimer');
- const cmpMacroOvalAnemia = on('rbc_anemia') && on('macro') && on('ovalmacro');
+ const cmpMacroOvalAnemia = on('rbc_anemia') && on('ovalmacro');
+  const hasMacroShape = on('ovalmacro') || on('roundmacro');
+  const cmpMegaloblasticMorph = on('ovalmacro') && on('hyperseg');
  const cmpMacroRoundTargetStomato = on('roundmacro') && on('target') && on('stomato');
  const cmpMacroRoundTarget = on('roundmacro') && on('target') && !on('stomato');
  const cmpNeutropeniaThrombocytopenia = on('neutropenia') && on('thrombocytopenia') && !cmpPancytopenia;
@@ -153,12 +155,15 @@ function generate(){
  else if(cmpMicroHighRbc) addc('Microcytosis with a relatively high RBC count suggests thalassemia trait. Suggest iron studies and hemoglobin analysis if not previously known.');
  if(cmpDimorphicPappenheimer) addc('Dimorphic red cell population with Pappenheimer bodies raises consideration of a sideroblastic process, partial treatment of deficiency, recent transfusion, or myelodysplasia. Clinical correlation required.');
  else if(on('dimorphic')) addc('Dimorphic red cell population may be seen with recent transfusion, partially treated iron deficiency, combined nutritional deficiency, sideroblastic processes, or myelodysplastic syndromes. Clinical correlation required.');
- if(cmpMacroOvalAnemia) addc('Macrocytic anemia with oval macrocytes raises consideration of vitamin B12 or folate deficiency. Correlation with vitamin B12 and folate studies is recommended.');
- if(on('macro') && on('target') && on('stomato') && !on('roundmacro')) addc('Macrocytosis with target cells and stomatocytes may be seen with liver disease or alcohol-related changes. Clinical correlation is recommended.');
- else if(on('macro') && on('target') && !on('roundmacro')) addc('Macrocytosis with target cells may be seen with liver disease or alcohol-related changes.');
- if(cmpMacroRoundTargetStomato && !(on('macro') && on('target') && on('stomato'))) addc('Round macrocytosis with target cells and stomatocytes suggests alcohol-related change and/or liver disease. Clinical correlation required.');
- else if(cmpMacroRoundTarget && !(on('macro') && on('target'))) addc('Round macrocytosis with target cells suggests possible liver disease. Clinical correlation with liver function studies and alcohol history is recommended.');
- else if(on('roundmacro') && !on('macro') && !on('target')) addc('Round macrocytosis may be associated with alcohol use, liver disease, hypothyroidism, or medication effect.');
+ if(cmpMegaloblasticMorph) addc('Macro-ovalocytes with hypersegmented neutrophils strongly suggest megaloblastic erythropoiesis. Assess vitamin B12 and folate; consider methylmalonic acid if serum B12 is borderline or discordant with the smear.');
+  else if(cmpMacroOvalAnemia) addc('Macrocytic anemia with macro-ovalocytes suggests megaloblastic erythropoiesis, particularly vitamin B12 or folate deficiency; medication effect or myelodysplasia may also be considered. Correlation with vitamin B12 and folate studies is recommended.');
+  else if(on('ovalmacro')) addc('Macro-ovalocytes raise consideration of vitamin B12 or folate deficiency, medication effect, or dyserythropoiesis. Correlate with neutrophil morphology and clinical findings.');
+  if(on('ovalmacro') && on('dimorphic') && on('micro')) addc('Macro-ovalocytes with a dimorphic microcytic population may reflect combined nutritional deficiencies or a sideroblastic/dyserythropoietic process. Correlate with iron and vitamin studies and clinical context.');
+ if(on('macro') && on('target') && on('stomato') && !hasMacroShape) addc('Macrocytosis with target cells and stomatocytes may be seen with liver disease or alcohol-related changes. Clinical correlation is recommended.');
+ else if(on('macro') && on('target') && !hasMacroShape) addc('Macrocytosis with target cells may be seen with liver disease or alcohol-related changes.');
+ if(cmpMacroRoundTargetStomato) addc('Round macrocytosis with target cells and stomatocytes suggests alcohol-related change and/or liver disease. Clinical correlation required.');
+ else if(cmpMacroRoundTarget) addc('Round macrocytosis with target cells suggests possible liver disease. Clinical correlation with liver function studies and alcohol history is recommended.');
+ else if(on('roundmacro') && !on('target')) addc('Round macrocytes favour non-megaloblastic macrocytosis. Consider liver disease, alcohol use, hypothyroidism, medication effect, or reticulocytosis; correlate with reticulocyte count.');
  if(cmpMacroDysplasia) addc('Macrocytic anemia with dysplastic neutrophil features raises consideration of myelodysplasia or another marrow process. Clinical correlation and marrow evaluation may be considered if persistent or unexplained.');
  if(on('rbc_poly')) addc('Polycythemia may be relative, secondary, or primary. If persistent or unexplained, correlation with oxygenation status, serum erythropoietin level, and JAK2 mutation testing is recommended.');
 
@@ -207,9 +212,9 @@ function generate(){
  if(on('sickle')) addc('Sickle cells are identified, consistent with a sickling disorder. Correlation with hemoglobin analysis is recommended if the hemoglobinopathy pattern is not previously established.');
  // Do not infer hemoglobin C crystals or a specific sickling genotype from target cells.
  if(on('mega')) addc('Findings raise consideration of a megaloblastic process, including vitamin B12 or folate deficiency. Correlation with vitamin B12 and folate studies is recommended.');
- else if(on('macro') && on('hyperseg')) addc('Macrocytosis with neutrophil hypersegmentation raises consideration of vitamin B12 or folate deficiency. Correlation with vitamin B12 and folate studies is recommended.');
- else if(on('rbc_anemia') && on('macro') && !on('liver') && !cmpMacroDysplasia && !cmpMacroOvalAnemia) addc('Macrocytic anemia. Consider vitamin B12/folate deficiency, drug effect, liver disease, hypothyroidism, alcohol use, reticulocytosis and myelodysplasia.');
- else if(on('macro') && !on('liver')) addc('Isolated macrocytosis may be due to vitamin B12/folate deficiency, drug therapy, liver disease, hypothyroidism, alcohol use, reticulocytosis or myelodysplasia.');
+ else if(on('macro') && on('hyperseg') && !cmpMegaloblasticMorph) addc('Macrocytosis with neutrophil hypersegmentation raises consideration of vitamin B12 or folate deficiency. Correlation with vitamin B12 and folate studies is recommended.');
+ else if(on('rbc_anemia') && on('macro') && !on('liver') && !cmpMacroDysplasia && !hasMacroShape) addc('Macrocytic anemia. Consider vitamin B12/folate deficiency, drug effect, liver disease, hypothyroidism, alcohol use, reticulocytosis and myelodysplasia.');
+ else if(on('macro') && !on('liver') && !hasMacroShape) addc('Isolated macrocytosis may be due to vitamin B12/folate deficiency, drug therapy, liver disease, hypothyroidism, alcohol use, reticulocytosis or myelodysplasia.');
  if(on('retic')) addc('The findings support a regenerative marrow response, as may be seen with hemolysis, recent blood loss, or recovery from anemia. Correlation with reticulocyte count is recommended.');
  else if(on('poly') && (on('rbc_anemia')||on('nrbc')) && !cmpNormoPolyAnemia) addc('Polychromasia suggests increased erythropoietic activity, as may be seen with hemolysis, recent blood loss, or recovery from anemia. Correlation with reticulocyte count may be useful.');
  if(on('hemolysis')) addc('The findings support hemolysis in the appropriate setting. Correlation with reticulocyte count, bilirubin, LDH, haptoglobin, and DAT is recommended as clinically indicated.');
