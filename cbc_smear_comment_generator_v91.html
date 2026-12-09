@@ -93,7 +93,9 @@ function generate(){
 
  // Context comments first.
  if(on('ctx_neonate')) addc('Neonatal blood counts and red cell morphology should be interpreted using age-appropriate reference ranges.');
- // Prematurity is clinical context only; do not generate a standalone interpretive comment.
+ // Prematurity is clinical context only; interpret it with selected neonatal findings.
+ const prematurePattern = on('ctx_premature') && on('rbc_anemia') && on('normo') && on('poly') && on('nrbc') && (on('reactneut') || on('neutro'));
+ if(prematurePattern) addc('The findings may be consistent with prematurity-related hematologic changes in this neonate. Correlation with gestational age, postnatal age, and clinical findings is recommended.');
  if(on('ctx_neopoly')) addc('Neonatal polycythemia is often secondary; common associations include small-for-gestational-age status, maternal diabetes, and perinatal hypoxia.');
 
  // High-priority hematologic neoplasm / urgent patterns.
