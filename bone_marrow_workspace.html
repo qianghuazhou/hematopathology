@@ -3,18 +3,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 <style>
-.workspace-tabs { margin-bottom: 12px; }
-/* Size the embedded tool to the space below the tabs, not a second full viewport. */
-.workspace-frame { display: block; box-sizing: border-box; width: 100%; height: max(380px, calc(100dvh - 270px)); border: 1px solid var(--line); }
-@media (max-height: 800px) {
-  .workspace-tabs { margin-bottom: 6px; }
-  .page-header { margin-top: 8px; margin-bottom: 8px; }
-  .workspace-frame { height: max(320px, calc(100dvh - 235px)); }
-}
-@media (max-width: 700px) {
-  .workspace-frame { height: max(360px, calc(100dvh - 260px)); }
-}
+/* The shell owns the viewport; only the embedded report scrolls. */
+html, body { height: 100%; margin: 0; }
+body.subpage { height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+body.subpage > .topbar { flex: 0 0 auto; }
+body.subpage > .workspace-shell { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; }
+.workspace-shell > .breadcrumb, .workspace-shell > .page-header, .workspace-tabs { flex: 0 0 auto; }
+.workspace-tabs { margin-bottom: 6px; }
+.workspace-frame { display: block; box-sizing: border-box; width: 100%; height: auto; min-height: 0; flex: 1 1 0; border: 1px solid var(--line); }
 .workspace-frame[hidden] { display: none; }
+body.subpage > .site-footer { display: none; }
+@media (max-height: 800px) {
+  .workspace-shell > .breadcrumb { margin-top: 3px; margin-bottom: 3px; }
+  .workspace-shell > .page-header { margin-top: 3px; margin-bottom: 5px; padding-top: 0; padding-bottom: 0; }
+  .workspace-shell > .page-header p { margin: 0; }
+  .workspace-tabs { margin-bottom: 4px; }
+}
 </style>
 </head><body class="subpage">
 <header class="topbar">
@@ -32,7 +36,7 @@
       </nav>
     </div>
   </header>
-<div class="wrap">
+<div class="wrap workspace-shell">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Bone Marrow Workspace</span></nav>
 <header class="page-header"><span class="chip">Reporting tools</span><h1>Bone Marrow Workspace <small>v17</small></h1><p>BM Report · BM Synoptic · BM Report — UHN Style</p></header>
 <nav class="tabs workspace-tabs actions" role="tablist" aria-label="Bone marrow workflow"><button class="btn secondary pill-option" type="button" role="tab" id="report-tab" aria-controls="report-frame" aria-selected="false">1. BM Report</button><button class="btn secondary pill-option" type="button" role="tab" id="synoptic-tab" aria-controls="synoptic-frame" aria-selected="false">2. BM Synoptic</button><button class="btn secondary pill-option" type="button" role="tab" id="uhn-tab" aria-controls="uhn-frame" aria-selected="false">3. BM Report — UHN Style</button><a href="bcca_bone_marrow_case_references.html">BCCA Case References</a><a href="index.html">← Home</a></nav><iframe class="workspace-frame" id="report-frame" title="Bone marrow reporting v18" src="bone_marrow_reporting_template_v18.html?v=20261123-postpv-short" hidden></iframe><iframe class="workspace-frame" id="synoptic-frame" title="Bone marrow synoptic WHO5 v14" src="bone_marrow_synoptic_who5_with_dx_v14.html" hidden></iframe><iframe class="workspace-frame" id="uhn-frame" title="Bone Marrow Report Tool - UHN Style" src="bm_report_tool_uhn_style_v2.html?v=20261123-selection-buttons" hidden></iframe><script>const tabs=[document.getElementById('report-tab'),document.getElementById('synoptic-tab'),document.getElementById('uhn-tab')],frames=[document.getElementById('report-frame'),document.getElementById('synoptic-frame'),document.getElementById('uhn-frame')];function activate(i){tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(i===n));t.tabIndex=i===n?0:-1;frames[n].hidden=n!==i});history.replaceState(null,'',['#report','#synoptic','#uhn'][i])}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();let j=(i+(e.key==='ArrowRight'?1:-1)+4)%tabs.length;activate(j);tabs[j].focus()}})});activate(location.hash==='#uhn'?2:location.hash==='#synoptic'?1:0);</script>
