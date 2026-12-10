@@ -1444,10 +1444,10 @@ function generateReport(){
   if(v('aspVacuolation')) r += 'Vacuolation: '+sent(v('aspVacuolation'))+'\n';
   if(v('aspOther')) r += 'Other: '+sent(v('aspOther'))+'\n';
   r += ironStatusLine(v('ironStore'), v('ringSid'));
-  r += diffCountOutput();
   if(v('clotDescription')) r += 'Clot section: '+sent(normPart(v('clotDescription')))+'\n';
   else if(v('clotQuality')) r += 'Clot section: '+sent(v('clotQuality'))+'\n';
   if(v('clotOther')) r += 'Clot section comment: '+sent(v('clotOther'))+'\n';
+  r += diffCountOutput();
 
 
   r += '\n';
