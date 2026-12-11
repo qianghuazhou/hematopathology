@@ -3,25 +3,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 <style>
-/* The shell owns the viewport; only the embedded report scrolls. */
+/* The shell owns the viewport; only the embedded report scrolls.
+   Compact chrome (~90px expanded, ~46px collapsed) so the report gets the screen. */
 html, body { height: 100%; margin: 0; }
 body.subpage { height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-body.subpage > .topbar { flex: 0 0 auto; }
-body.subpage > .workspace-shell { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; }
-.workspace-shell > .breadcrumb, .workspace-shell > .page-header, .workspace-tabs { flex: 0 0 auto; }
-.workspace-tabs { margin-bottom: 6px; }
-.workspace-frame { display: block; box-sizing: border-box; width: 100%; height: auto; min-height: 0; flex: 1 1 0; border: 1px solid var(--line); }
+body.subpage > .topbar { flex: 0 0 auto; overflow: hidden; max-height: 64px; transition: max-height .18s ease, border-color .18s ease; }
+body.subpage > .topbar .wrap { min-height: 44px; width: calc(100% - 24px); max-width: none; gap: 4px 16px; }
+body.subpage > .topbar .brand { min-height: 36px; gap: 8px; font-size: 1rem; }
+body.subpage > .topbar .brand svg { width: 22px; height: 22px; }
+body.subpage > .topbar .topnav a { min-height: 32px; padding: 0 10px; font-size: .875rem; }
+body.subpage > .topbar .topnav .nav-search { margin-left: 4px; }
+body.ws-compact > .topbar { max-height: 0; border-bottom-color: transparent; }
+body.subpage > .workspace-shell { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; width: calc(100% - 16px); max-width: none; box-sizing: border-box; }
+.workspace-shell > .breadcrumb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+.ws-bar { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 5px 0; }
+.ws-bar > .page-header { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.ws-bar > .page-header h1 { font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
+.ws-bar > .page-header h1 small { font: 500 .75rem var(--font-body); color: var(--slate); }
+.ws-bar > .page-header .chip, .ws-bar > .page-header p { display: none; }
+.workspace-tabs { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.subpage .workspace-tabs .pill-option { min-height: 32px; padding: 2px 12px; font-size: .875rem; font-weight: 600; }
+.workspace-tabs > a { font-size: .875rem; padding: 0 4px; }
+.ws-menu { display: none; margin-left: auto; min-height: 30px; padding: 0 10px; font: 500 .8rem var(--font-body); color: var(--slate); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
+body.ws-compact .ws-menu { display: inline-flex; align-items: center; }
+.workspace-frame { display: block; box-sizing: border-box; width: 100%; height: auto; min-height: 0; flex: 1 1 0; border: 1px solid var(--line); border-radius: 6px 6px 0 0; }
 .workspace-frame[hidden] { display: none; }
 body.subpage > .site-footer { display: none; }
-@media (max-height: 800px) {
-  .workspace-shell > .breadcrumb { margin-top: 3px; margin-bottom: 3px; }
-  .workspace-shell > .page-header { margin-top: 3px; margin-bottom: 5px; padding-top: 0; padding-bottom: 0; }
-  .workspace-shell > .page-header p { margin: 0; }
-  .workspace-tabs { margin-bottom: 4px; }
-}
+@media (prefers-reduced-motion: reduce) { body.subpage > .topbar { transition: none; } }
+@media (max-width: 699px) { .ws-bar > .page-header h1 { white-space: normal; } }
 </style>
 </head><body class="subpage">
-<header class="topbar">
+<header class="topbar" id="site-topbar">
     <div class="wrap">
       <a class="brand" href="index.html">
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
@@ -38,8 +50,18 @@ body.subpage > .site-footer { display: none; }
   </header>
 <div class="wrap workspace-shell">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Bone Marrow Workspace</span></nav>
-<header class="page-header"><span class="chip">Reporting tools</span><h1>Bone Marrow Workspace <small>v17</small></h1><p>BM Report · BM Synoptic · BM Report — UHN Style</p></header>
-<nav class="tabs workspace-tabs actions" role="tablist" aria-label="Bone marrow workflow"><button class="btn secondary pill-option" type="button" role="tab" id="report-tab" aria-controls="report-frame" aria-selected="false">1. BM Report</button><button class="btn secondary pill-option" type="button" role="tab" id="synoptic-tab" aria-controls="synoptic-frame" aria-selected="false">2. BM Synoptic</button><button class="btn secondary pill-option" type="button" role="tab" id="uhn-tab" aria-controls="uhn-frame" aria-selected="false">3. BM Report — UHN Style</button><a href="bcca_bone_marrow_case_references.html">BCCA Case References</a><a href="index.html">← Home</a></nav><iframe class="workspace-frame" id="report-frame" title="Bone marrow reporting v18" src="bone_marrow_reporting_template_v18.html?v=20261123-postpv-short" hidden></iframe><iframe class="workspace-frame" id="synoptic-frame" title="Bone marrow synoptic WHO5 v14" src="bone_marrow_synoptic_who5_with_dx_v14.html" hidden></iframe><iframe class="workspace-frame" id="uhn-frame" title="Bone Marrow Report Tool - UHN Style" src="bm_report_tool_uhn_style_v2.html?v=20261123-selection-buttons" hidden></iframe><script>const tabs=[document.getElementById('report-tab'),document.getElementById('synoptic-tab'),document.getElementById('uhn-tab')],frames=[document.getElementById('report-frame'),document.getElementById('synoptic-frame'),document.getElementById('uhn-frame')];function activate(i){tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(i===n));t.tabIndex=i===n?0:-1;frames[n].hidden=n!==i});history.replaceState(null,'',['#report','#synoptic','#uhn'][i])}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();let j=(i+(e.key==='ArrowRight'?1:-1)+4)%tabs.length;activate(j);tabs[j].focus()}})});activate(location.hash==='#uhn'?2:location.hash==='#synoptic'?1:0);</script>
+<div class="ws-bar"><header class="page-header"><span class="chip">Reporting tools</span><h1>Bone Marrow Workspace <small>v17</small></h1><p>BM Report · BM Synoptic · BM Report — UHN Style</p></header>
+<nav class="tabs workspace-tabs actions" role="tablist" aria-label="Bone marrow workflow"><button class="btn secondary pill-option" type="button" role="tab" id="report-tab" aria-controls="report-frame" aria-selected="false">1. BM Report</button><button class="btn secondary pill-option" type="button" role="tab" id="synoptic-tab" aria-controls="synoptic-frame" aria-selected="false">2. BM Synoptic</button><button class="btn secondary pill-option" type="button" role="tab" id="uhn-tab" aria-controls="uhn-frame" aria-selected="false">3. BM Report — UHN Style</button><a href="bcca_bone_marrow_case_references.html">BCCA Case References</a><a href="index.html">← Home</a></nav><button class="ws-menu" type="button" id="ws-menu" aria-controls="site-topbar">Site menu ▾</button></div><iframe class="workspace-frame" id="report-frame" title="Bone marrow reporting v18" src="bone_marrow_reporting_template_v18.html?v=20261123-postpv-short" hidden></iframe><iframe class="workspace-frame" id="synoptic-frame" title="Bone marrow synoptic WHO5 v14" src="bone_marrow_synoptic_who5_with_dx_v14.html" hidden></iframe><iframe class="workspace-frame" id="uhn-frame" title="Bone Marrow Report Tool - UHN Style" src="bm_report_tool_uhn_style_v2.html?v=20261123-selection-buttons" hidden></iframe><script>const tabs=[document.getElementById('report-tab'),document.getElementById('synoptic-tab'),document.getElementById('uhn-tab')],frames=[document.getElementById('report-frame'),document.getElementById('synoptic-frame'),document.getElementById('uhn-frame')];function activate(i){tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(i===n));t.tabIndex=i===n?0:-1;frames[n].hidden=n!==i});history.replaceState(null,'',['#report','#synoptic','#uhn'][i])}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();let j=(i+(e.key==='ArrowRight'?1:-1)+4)%tabs.length;activate(j);tabs[j].focus()}})});activate(location.hash==='#uhn'?2:location.hash==='#synoptic'?1:0);
+/* Collapse the site top bar while the report is scrolled; restore at the top or via "Site menu". */
+(function(){var b=document.body,menu=document.getElementById('ws-menu');
+function topOf(f){try{var d=f.contentDocument;if(!d)return 0;var el=d.scrollingElement||d.documentElement;return el.scrollTop}catch(e){return 0}}
+function set(c){b.classList.toggle('ws-compact',c)}
+function update(f){if(f.hidden)return;var y=topOf(f);if(y>48)set(true);else if(y<8)set(false)}
+frames.forEach(function(f){function hook(){try{var w=f.contentWindow;w.addEventListener('scroll',function(){update(f)},{passive:true})}catch(e){}}
+ f.addEventListener('load',hook);if(f.contentDocument&&f.contentDocument.readyState==='complete')hook()});
+tabs.forEach(function(t,i){t.addEventListener('click',function(){set(topOf(frames[i])>48)})});
+menu.addEventListener('click',function(){set(false)});
+})();</script>
 </div>
 <footer class="site-footer">
     <div class="wrap">

@@ -257,6 +257,16 @@
   .disabledByLogic{opacity:.48;filter:grayscale(.3)}
 
 </style>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded')}catch(e){document.documentElement.classList.add('embedded')}</script>
+<style>/* Inside the Bone Marrow Workspace: header scrolls away, report panel fills the frame. */
+html.embedded header{position:static;padding:6px 14px;box-shadow:none}
+html.embedded header h1{font-size:16px;margin:0}
+html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
+@media(min-width:1301px){
+  html.embedded .outputCard{top:8px;height:calc(100vh - 16px)}
+  html.embedded #reportOutput{min-height:0}
+}
+</style>
 </head>
 <body>
 <header>
