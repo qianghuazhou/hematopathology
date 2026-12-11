@@ -3,9 +3,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 <style>
-.workspace-tabs { margin-bottom: 12px; }
-.workspace-frame { display: block; width: 100%; height: 100dvh; border: 1px solid var(--line); }
-.workspace-frame[hidden] { display: none; }
+html,body{height:100%;margin:0}
+body.subpage{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.subpage>.topbar{flex:0 0 auto;max-height:48px;overflow:hidden}
+body.subpage>.topbar .wrap{min-height:44px;width:calc(100% - 24px);max-width:none;gap:4px 12px}
+body.subpage>.topbar .brand{min-height:36px;font-size:1rem;gap:8px}
+body.subpage>.topbar .brand svg{width:22px;height:22px}
+body.subpage>.topbar .topnav a{min-height:32px;padding:0 8px;font-size:.875rem}
+body.subpage>.workspace-shell{flex:1 1 0;min-height:0;display:flex;flex-direction:column;width:calc(100% - 16px);max-width:none;box-sizing:border-box}
+.workspace-shell>.breadcrumb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0}
+.ws-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;padding:3px 0}
+.ws-bar>.page-header{margin:0;display:flex;align-items:baseline;gap:8px}
+.ws-bar>.page-header h1{font-size:1.05rem;line-height:1.2}
+.ws-bar>.page-header h1 small{font:500 .75rem var(--font-body);color:var(--slate)}
+.ws-bar>.page-header .chip,.ws-bar>.page-header p{display:none}
+.workspace-tabs{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0}
+.subpage .workspace-tabs .pill-option{min-height:30px;padding:2px 9px;font-size:.85rem;font-weight:600}
+.workspace-tabs>a{font-size:.85rem;padding:0 4px}
+.workspace-frame{display:block;box-sizing:border-box;width:100%;height:auto;min-height:0;flex:1 1 0;border:1px solid var(--line);border-radius:6px 6px 0 0}
+.workspace-frame[hidden]{display:none}
+body.subpage>.site-footer{display:none}
+@media(max-width:699px){.ws-bar>.page-header h1{font-size:.95rem}}
+
 </style>
 </head><body class="subpage">
 <header class="topbar">
@@ -23,10 +42,10 @@
       </nav>
     </div>
   </header>
-<div class="wrap">
+<div class="wrap workspace-shell">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#reporting">Reporting tools</a> / <span aria-current="page">Lymphoma Reporting Workspace</span></nav>
-<header class="page-header"><span class="chip">Reporting tools</span><h1>Lymphoma Reporting Workspace <small>v1</small></h1><p>Lymphoma Workspace · Delabie lymphoma report · Flow Phenotype · Non-Hodgkin Synoptic · Hodgkin Synoptic</p></header>
-<nav class="tabs workspace-tabs actions" role="tablist" aria-label="Lymphoma workflow"><button class="btn secondary pill-option" role="tab" id="report-tab" aria-controls="report-frame" aria-selected="true">1. Lymphoma Workspace</button><button class="btn secondary pill-option" role="tab" id="delabie-tab" aria-controls="delabie-frame" aria-selected="false">2. Delabie lymphoma report</button><button class="btn secondary pill-option" role="tab" id="flow-tab" aria-controls="flow-frame" aria-selected="false">3. Flow Phenotype</button><button class="btn secondary pill-option" role="tab" id="nhl-tab" aria-controls="nhl-frame" aria-selected="false">4. Non-Hodgkin Synoptic</button><button class="btn secondary pill-option" role="tab" id="hl-tab" aria-controls="hl-frame" aria-selected="false">5. Hodgkin Synoptic</button><a href="index.html">← Home</a></nav><iframe class="workspace-frame" id="report-frame" title="Lymph node reporting" src="lymph_node_reporting_workspace_v1.html"></iframe><iframe class="workspace-frame" id="delabie-frame" title="Lymphoma reporting Delabie style" src="dr_delabie_style_lymphoma_generator_v16.html?v=20261123-full-height-preview" hidden></iframe><iframe class="workspace-frame" id="nhl-frame" title="Non-Hodgkin lymphoma WHO5 synoptic" src="lymphoma_synoptic_generator_who5_v34.html" hidden></iframe><iframe class="workspace-frame" id="flow-frame" title="Flow cytometry lymphoma phenotype summarizer" src="flow_lymphoma_phenotype_summarizer.html?v=20261118c" hidden></iframe><iframe class="workspace-frame" id="hl-frame" title="Hodgkin lymphoma synoptic" src="hodgkin_synoptic_generator_v16.html" hidden></iframe><script>const ids=['report','delabie','flow','nhl','hl'],tabs=ids.map(id=>document.getElementById(id+'-tab')),frames=ids.map(id=>document.getElementById(id+'-frame'));function activate(i){tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;frames[n].hidden=n!==i});history.replaceState(null,'','#'+ids[i])}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;activate(j);tabs[j].focus()}})});window.addEventListener('message',event=>{if(event.origin!==location.origin)return;if(event.source!==document.getElementById('flow-frame').contentWindow)return;if(event.data?.type==='lymphoma-flow-summary'){const frame=document.getElementById('report-frame');frame.contentWindow.postMessage({type:'lymphoma-flow-summary',text:event.data.text},location.origin);activate(0)}});const initial=ids.indexOf(location.hash.slice(1));activate(initial<0?0:initial);</script>
+<div class="ws-bar"><header class="page-header"><span class="chip">Reporting tools</span><h1>Lymphoma Reporting Workspace <small>v1</small></h1><p>Lymphoma Workspace · Delabie lymphoma report · Flow Phenotype · Non-Hodgkin Synoptic · Hodgkin Synoptic</p></header>
+<nav class="tabs workspace-tabs actions" role="tablist" aria-label="Lymphoma workflow"><button class="btn secondary pill-option" role="tab" id="report-tab" aria-controls="report-frame" aria-selected="true">1. Lymphoma Workspace</button><button class="btn secondary pill-option" role="tab" id="delabie-tab" aria-controls="delabie-frame" aria-selected="false">2. Delabie lymphoma report</button><button class="btn secondary pill-option" role="tab" id="flow-tab" aria-controls="flow-frame" aria-selected="false">3. Flow Phenotype</button><button class="btn secondary pill-option" role="tab" id="nhl-tab" aria-controls="nhl-frame" aria-selected="false">4. Non-Hodgkin Synoptic</button><button class="btn secondary pill-option" role="tab" id="hl-tab" aria-controls="hl-frame" aria-selected="false">5. Hodgkin Synoptic</button><a href="index.html">← Home</a></nav></div><iframe class="workspace-frame" id="report-frame" title="Lymph node reporting" src="lymph_node_reporting_workspace_v1.html"></iframe><iframe class="workspace-frame" id="delabie-frame" title="Lymphoma reporting Delabie style" src="dr_delabie_style_lymphoma_generator_v16.html?v=20261123-full-height-preview" hidden></iframe><iframe class="workspace-frame" id="nhl-frame" title="Non-Hodgkin lymphoma WHO5 synoptic" src="lymphoma_synoptic_generator_who5_v34.html" hidden></iframe><iframe class="workspace-frame" id="flow-frame" title="Flow cytometry lymphoma phenotype summarizer" src="flow_lymphoma_phenotype_summarizer.html?v=20261118c" hidden></iframe><iframe class="workspace-frame" id="hl-frame" title="Hodgkin lymphoma synoptic" src="hodgkin_synoptic_generator_v16.html" hidden></iframe><script>const ids=['report','delabie','flow','nhl','hl'],tabs=ids.map(id=>document.getElementById(id+'-tab')),frames=ids.map(id=>document.getElementById(id+'-frame'));function activate(i){tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;frames[n].hidden=n!==i});history.replaceState(null,'','#'+ids[i])}tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;activate(j);tabs[j].focus()}})});window.addEventListener('message',event=>{if(event.origin!==location.origin)return;if(event.source!==document.getElementById('flow-frame').contentWindow)return;if(event.data?.type==='lymphoma-flow-summary'){const frame=document.getElementById('report-frame');frame.contentWindow.postMessage({type:'lymphoma-flow-summary',text:event.data.text},location.origin);activate(0)}});const initial=ids.indexOf(location.hash.slice(1));activate(initial<0?0:initial);</script>
 </div>
 <footer class="site-footer">
     <div class="wrap">
