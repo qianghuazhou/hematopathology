@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELN 2022 vs ELN 2027 AML recommendations</title>
+<meta name="claude:search" content="A side-by-side reference comparing the 2022 and 2027 European LeukemiaNet recommendations for adult acute myeloid leukemia. Readers filter and scan tables covering classification, diagnostic workup, genetic risk for intensive and less-intensive therapy, MRD, response criteria, treatment and transplant, with each row tagged new, changed, removed or unchanged. Styled like a lab poster with a deep blue title band and magenta highlights, similar to a WHO versus ICC classification crosswalk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1a33,#e8ecf6);--mute:light-dark(#4a5672,#a6b0c8);--band:#0b1f4b;--panel:light-dark(#f2f5fb,#0f1c3d);--line:light-dark(#d5dcea,#22325c);--acc:light-dark(#c40f53,#ff4f8f);--new:light-dark(#0b7a43,#4fd18b);--chg:light-dark(#b25a00,#ffb054);--rem:light-dark(#8a1c1c,#ff7b7b);--c22:light-dark(#3b5bdb,#8ea6ff);--c27:light-dark(#c40f53,#ff4f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:120px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:36px 0 30px}
+header h1{font-size:clamp(30px,5vw,50px);line-height:1.05}
+header p{color:#c9d3ec;max-width:68ch;margin:12px 0 0}
+.src{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.src span{border:1px solid #3a4f86;border-radius:6px;padding:6px 10px;font-size:14px;color:#dfe6f7}
+.src b{color:#fff}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px}
+.k div{background:#13295e;border-radius:8px;padding:14px 16px}
+.k strong{display:block;font:700 26px/1.1 "Red Hat Display",sans-serif;color:#ff6fa3}
+.k span{font-size:14px;color:#dfe6f7}
+</style>
+<header>
+<div class="wrap">
+<h1>ELN 2022 vs ELN 2027: what changed in adult AML</h1>
+<p>Side-by-side crosswalk of the European LeukemiaNet recommendations for diagnosis and management of AML in adults. The 2027 edition brings in the Classification Advancement Meeting (CAM) proposals for WHO-HAL6, rebuilds the less-intensive risk classifier and adopts ELN-DAVID 2025 MRD tiers.</p>
+<div class="src">
+<span><b>ELN 2022</b> · Döhner et al. Blood 2022;140(12):1345-77</span>
+<span><b>ELN 2027</b> · Döhner et al. Blood First Edition, doi 10.1182/blood.2026036780</span>
+</div>
+<div class="k">
+<div><strong>≥5% blasts</strong><span>defines AML with most recurrent genetic abnormalities (was ≥10%)</span></div>
+<div><strong>DDX41 · UBTF-TD</strong><span>new AML entities; both need ≥20% blasts and are provisionally intermediate risk</span></div>
+<div><strong>3 TP53 groups</strong><span>bi-allelic, mono-allelic, allelic state indeterminate; cnLOH testing advised</span></div>
+<div><strong>ELN-LI classifier</strong><span>separate risk table for less-intensive therapy; TP53, MECOM, complex karyotype now adverse</span></div>
+<div><strong>Optimal · warning · high risk</strong><span>MRD landmark tiers; ultrasensitive NGS for FLT3-ITD endorsed</span></div>
+</div>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:10px}
+.jump{display:flex;align-items:center;gap:8px;flex:1 1 300px}
+.jump label{font-weight:600;font-size:14px;white-space:nowrap}
+.jump select{font:16px "Red Hat Text",sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);flex:1;max-width:340px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input{font:16px "Red Hat Text",sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:220px;min-height:44px}
+.tools button{font:600 14px "Red Hat Text",sans-serif;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav>
+<div class="wrap">
+<div class="jump"><label for="sel">Jump to</label><select id="sel"><option value="index">Contents</option></select></div>
+<div class="tools">
+<input id="q" type="search" placeholder="Filter, e.g. TP53, CEBPA" aria-label="Filter rows">
+<button data-t="all" aria-pressed="true">All</button>
+<button data-t="new" aria-pressed="false">New</button>
+<button data-t="chg" aria-pressed="false">Changed</button>
+<button data-t="rem" aria-pressed="false">Removed</button>
+</div>
+</div>
+</nav>
+
+<style>
+main{padding:28px 0 40px}
+section{margin-bottom:40px}
+section h2{font-size:clamp(24px,3vw,32px);padding-bottom:6px;border-bottom:3px solid var(--band)}
+:root[data-theme=dark] section h2{border-color:var(--c22)}
+section > p{color:var(--mute);max-width:80ch;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font:600 14px "Red Hat Display",sans-serif;padding:10px;background:var(--panel);border-bottom:2px solid var(--line)}
+th.a{color:var(--c22)}th.b{color:var(--c27)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;width:18%}
+td:nth-child(2),td:nth-child(3){width:37%}
+tr.hide{display:none}
+.tag{display:inline-block;font:600 12px "Red Hat Text",sans-serif;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.t-new{color:var(--new)}.t-chg{color:var(--chg)}.t-rem{color:var(--rem)}.t-same{color:var(--mute)}
+mark{background:none;color:var(--acc);font-weight:600}
+.empty{color:var(--mute);font-style:italic;padding:10px 0;display:none}
+.note{background:var(--panel);border-left:4px solid var(--acc);padding:14px 16px;border-radius:0 8px 8px 0;margin-top:14px}
+#index h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+#index>p{color:var(--mute);margin:0 0 16px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:28px}
+.toc div{background:var(--panel);border-radius:8px;padding:14px 16px;border-top:4px solid var(--band)}
+:root[data-theme=dark] .toc div{border-color:var(--c22)}
+.toc h3{font-size:17px;margin-bottom:8px}
+.toc a{display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--line);min-height:44px;align-items:center}
+.toc a:last-child{border-bottom:0}
+.toc a:hover span:first-child{color:var(--acc);text-decoration:underline}
+.toc small{font-size:13px;color:var(--mute);white-space:nowrap}
+.toc small b{color:var(--acc)}
+.top{font:500 14px "Red Hat Text",sans-serif;float:right;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mute);margin-bottom:22px;align-items:center}
+</style>
+<main class="wrap">
+<section id="index">
+<h2>Contents</h2>
+<p>Sections grouped by clinical workflow. The count shows how many rows in each section are new or changed in 2027.</p>
+<div class="toc" id="toc"></div>
+</section>
+<div class="legend">Each row is tagged:
+<span class="tag t-new">New</span> only in 2027
+<span class="tag t-chg">Changed</span> revised in 2027
+<span class="tag t-rem">Removed</span> dropped in 2027
+<span class="tag t-same">Unchanged</span> carried over</div>
+<div id="out"></div>
+
+<section id="caveats">
+<a class="top" href="#index">Back to contents</a><h2>Caveats for sign-out</h2>
+<div class="note">
+<p style="margin-top:0"><b>The CAM categories are proposals.</b> ELN 2027 says to keep classifying with ICC 2022 or WHO-HAEM5 until WHO-HAL6 is published. For 10–19% blasts without a defining abnormality, report both ICC MDS/AML and WHO MDS-IB.</p>
+<p><b>Points to check in the First Edition text:</b></p>
+<ul>
+<li>CEBPA entity: Table 1 and footnote f say "in-frame bZIP", while the text and the risk table footnote say bZIP missense mutations still define the entity. Only in-frame InDels count as favorable risk.</li>
+<li>Table numbering: the text cites the IC and LI risk tables as Tables 6 and 7, but they are printed as Tables 5 and 6, and Table 7 is cited for both the LI risk table and the response criteria.</li>
+<li>ELN-LI table lists "Mutated DDX41" without the signaling and TP53 exclusions described in the text, and has no intermediate row for IDH1 with a signaling mutation.</li>
+<li>DDX41 or UBTF-TD versus TP53 precedence is unresolved; name both in the diagnosis.</li>
+</ul>
+<p style="margin-bottom:0;font-size:14px;color:var(--mute)">Compiled from the two publications for educational use; confirm against the final published 2027 version before clinical use.</p>
+</div>
+</section>
+</main>
+
+<script>
+{
+const D=[
+{id:"classification",t:"Classification",p:"ELN 2022 used ICC 2022. ELN 2027 adopts the CAM proposals that are expected to inform WHO-HAL6.",r:[
+["Classification used","International Consensus Classification (ICC) 2022","CAM proposals for a unified classification (to inform WHO-HAL6); ICC or WHO-HAEM5 still used for sign-out until WHO-HAL6 is published","chg"],
+["Blast threshold, AML with recurrent genetic abnormalities","≥10% in BM or PB; BCR::ABL1 requires ≥20%","≥5%; BCR::ABL1, DDX41 and UBTF-TD require ≥20%","chg"],
+["10–19% blasts, no defining abnormality","MDS/AML","Report both ICC MDS/AML and WHO MDS-IB (interchangeable terms) until WHO-HAL6","chg"],
+["AML with DDX41 mutation","Not an entity; DDX41 a germline predisposition gene","New entity (germline and/or somatic); part of the broader category of myeloid neoplasms with DDX41 mutation","new"],
+["AML with UBTF-TD","Not recognized","New entity; exon 13 in-frame tandem duplications; ~4% pediatric, 1–3% adult AML; often with FLT3-ITD and WT1","new"],
+["AML with NUP98 rearrangement","Listed under other rare recurring translocations","Named entity (NUP98::NSD1, HOXA9::NUP98, NUP98::DDX10, NUP98::KDM5A)","chg"],
+["Other rare recurrent alterations","PRDM16::RPN1, RBM15::MRTFA, NPM1::MLF1, ETV6::MNX1, KAT6A::CREBBP, PICALM::MLLT10, FUS::ERG, RUNX1::CBFA2T3, CBFA2T3::GLIS2","Expanded: adds NPM1 rearrangements, BCL11B activation, KAT6A rearrangements, NFIA rearrangements, MYB::GATA1, CBFB-GDXY, AMKL with HOX rearrangement, AMKL with GATA1 mutation (non-Down syndrome)","chg"],
+["CEBPA","In-frame bZIP mutation, mono- or biallelic","At least one bZIP mutation, mono- or biallelic (text includes missense); risk favorable only for in-frame InDel","chg"],
+["TP53","One entity: pathogenic TP53 mutation, VAF ≥10%","Three groups: bi-allelic inactivation (each VAF ≥10%), mono-allelic mutation (VAF ≥10%), allelic state indeterminate; cnLOH testing recommended","chg"],
+["AML-MR gene list","ASXL1, BCOR, EZH2, RUNX1, SF3B1, SRSF2, STAG2, U2AF1, ZRSR2","Same minus RUNX1 (8 genes); qualifying mutation needs VAF ≥10%","chg"],
+["AML-MR cytogenetics","Complex karyotype, del(5q)/t(5q)/add(5q), −7/del(7q), +8, del(12p)/t(12p)/add(12p), i(17q), −17/add(17p)/del(17p), del(20q), idic(X)(q13)","Complex karyotype, −5/del(5q)/add(5q), −7/del(7q)/add(7q), −17/del(17p)/add(17p), i(17q). Removed: +8, del(11q), del(12p), −13/del(13q), del(20q), idic(X)","chg"],
+["Progressed from MDS or MDS/MPN, no MR genetics","Qualifier added to the genetic category","Excluded from AML-MR; classified by genetics with the progression qualifier","chg"],
+["AML, not otherwise specified","Defined irrespective of multilineage dysplasia; no differentiation subtypes","Four differentiation qualifiers: monocytic, erythroid (pure erythroid), megakaryoblastic, plasmacytoid dendritic cell","chg"],
+["Pure erythroid leukemia","Not specifically defined","Qualifier allows very low myeloblasts with marked erythroid predominance (typically >80%); pronormoblasts count as blast equivalents","new"],
+["Diagnostic qualifiers","Therapy-related; progressed from MDS; progressed from MDS/MPN; germline predisposition","Retained: therapy-related (post-cytotoxic therapy), progressed from MDS or MDS/MPN, germline genetic tumor predisposition syndrome","same"],
+["Hierarchy","Recurrent abnormality > TP53 > MR gene mutation > MR cytogenetics","Same order; DDX41 or UBTF-TD versus TP53 unresolved, so name both","chg"],
+["MPAL categories","MPAL with BCR::ABL1; MPAL with KMT2A rearrangement; B/myeloid NOS; T/myeloid NOS; AUL","Genetic subtypes as \"acute leukemia with X, specify immunophenotype\": BCL11B, ZNF384, KMT2A, MLLT10, FOXF1; MPAL with BCR::ABL1 kept","chg"],
+["Mixed phenotype with AML-defining genetics","Not addressed","Other recurrent abnormalities, bi-allelic TP53, MR mutations or MR cytogenetics define AML even with a mixed phenotype","new"],
+["Myeloid sarcoma","Listed as an entity","Clinical presentation, not a subtype; characterize genetically to assign a category","chg"]
+]},
+{id:"immuno",t:"Immunophenotyping",p:"Marker panels in Table 5 (2022) and Table 3 (2027).",r:[
+["Precursor markers","CD34, CD117, HLA-DR","CD34, CD117, CD38","chg"],
+["Myeloid markers","cMPO, CD33, CD13","cMPO, CD33, CD13, CD117","chg"],
+["Maturation markers","CD11b, CD15, CD64, CD65","CD15, CD16","chg"],
+["Monocytic markers","CD14, CD36, CD64, CD4, CD38, CD11c","CD14, CD36, CD64, CD4, CD11b, CD11c, HLA-DR","chg"],
+["Megakaryocytic / erythroid","CD41, CD61, CD36 / CD235a, CD71, CD36","Adds CD42b / adds CD105","chg"],
+["MPAL myeloid lineage","MPO (flow, IHC or cytochemistry), or monocytic ≥2 of NSE, CD11c, CD14, CD64, lysozyme, or ≥2 myeloid markers","MPO by flow (cytochemistry and IHC supportive), or monocytic ≥2 of CD11c, CD64, CD36, CD14, lysozyme; framed for a single biphenotypic blast population","chg"],
+["MPAL T and B lineage","Strong cCD3 or sCD3; CD19 rules","Strong cCD3 or sCD3, often with CD7; CD19 rules unchanged","same"],
+["Core MRD markers row","CD34, CD117, CD45, CD33, CD13, CD56, CD7, HLA-DR (+CD64, CD11b, CD4 if monocytic)","Not in the table; refers to ELN-DAVID technical guidance","rem"]
+]},
+{id:"germline",t:"Germline predisposition",p:"",r:[
+["Who to test","All patients with a hematopoietic malignancy, regardless of age; features in Table 3 prompt testing","All MDS; AML under 50; a first- or second-degree relative with a myeloid malignancy; molecular results suggesting germline risk; age never excludes testing","chg"],
+["Specimen","Cultured skin fibroblasts","Cultured fibroblasts or hair bulbs (direct DNA, faster); buccal swabs and nails may be contaminated","chg"],
+["Gene table","Full table in the paper (Table 2)","Moved to Supplemental Tables 1 and 2; adds constitutional +21, +8 and RASopathy associations","chg"],
+["Donor selection","Avoid donors with deleterious RUNX1 and CEBPA variants","Adds increased donor-derived leukemia risk with DDX41 variants","chg"],
+["Testing caveats","Somatic reversion; germline CNVs missed by panels","Adds non-coding promoter and deep intronic variants; tumor panels can detect germline alleles","chg"]
+]},
+{id:"workup",t:"Diagnostic workup",p:"",r:[
+["TP53 screening","Results by end of cycle 1","Within the 3–5-day window","chg"],
+["3–5-day panel","FLT3, IDH1, IDH2, NPM1; PML::RARA, CBFB::MYH11, RUNX1::RUNX1T1, KMT2A, BCR::ABL1","Same plus TP53 and NUP98 rearrangements","chg"],
+["By end of cycle 1","CEBPA, DDX41, TP53, ASXL1, BCOR, EZH2, RUNX1, SF3B1, SRSF2, STAG2, U2AF1, ZRSR2","CEBPA, DDX41, RUNX1, UBTF, MR genes, NRAS, KRAS, PTPN11","chg"],
+["Additional genes","Includes ANKRD26, KRAS, NRAS, PTPN11","ANKRD26 dropped; RAS and PTPN11 moved up; KMT2A-PTD added","chg"],
+["FLT3 testing","ITD and TKD; keep capillary electrophoresis since NGS misses long ITDs","Combine CE and NGS; include non-canonical juxtamembrane mutations; report microclones; test for F691L after FLT3 inhibitor exposure","chg"],
+["KMT2A testing","FISH if karyotype fails","Break-apart FISH plus multiplex PCR or RNA fusion sequencing to detect cryptic rearrangements","new"],
+["Baseline molecular MRD","qPCR or dPCR baseline for NPM1 and CBF AML","Not restated; covered by ELN-DAVID","chg"],
+["Emerging techniques","Not addressed","RNA fusion sequencing, WGS, optical genome mapping (~15% actionable), nanopore; orthogonal confirmation advised","new"],
+["Labs and imaging","Biochemistry includes cholesterol, triglycerides, CPK; CT chest if pulmonary infection suspected","Adds fibrinogen; drops cholesterol, triglycerides, CPK; adds PET and biopsy of extramedullary lesions when indicated","chg"]
+]},
+{id:"risk-ic",t:"Genetic risk: intensive chemotherapy",p:"2022 Table 6 vs 2027 ELN-IC (Table 5).",r:[
+["Favorable","RUNX1::RUNX1T1; CBFB::MYH11; NPM1 without FLT3-ITD; bZIP in-frame CEBPA","Same, with CEBPA restricted to bZIP in-frame InDel (missense excluded)","chg"],
+["Intermediate","NPM1 with FLT3-ITD; wild-type NPM1 with FLT3-ITD; MLLT3::KMT2A; others","Same, plus BCR::ABL1 (with IC + TKI), DDX41 (provisional) and UBTF-TD (provisional)","chg"],
+["BCR::ABL1","Adverse","Intermediate when treated with IC plus a TKI","chg"],
+["DDX41","Not classified","Provisionally intermediate: high response rates, prolonged OS, late relapses","new"],
+["UBTF-TD","Not classified","Provisionally intermediate","new"],
+["Adverse","DEK::NUP214; KMT2A-r; BCR::ABL1; KAT6A::CREBBP; MECOM; −5/del(5q), −7, −17/abn(17p); complex or monosomal karyotype; MR genes; TP53","Same minus BCR::ABL1; RUNX1 listed separately; MECOM, complex or monosomal karyotype and TP53 flagged as especially adverse","chg"],
+["RUNX1","Adverse, as an MR gene","Still adverse, although no longer AML-MR defining","chg"],
+["MR genes with other subtypes","Not adverse if co-occurring with favorable subtypes","Also not adverse with NPM1-mutated, FLT3-ITD-positive (intermediate) AML","chg"],
+["NPM1 with TP53","Not addressed","Insufficient evidence to assign adverse risk","new"],
+["NPM1 with adverse cytogenetics","Adverse","Adverse","same"],
+["FLT3-ITD allelic ratio","Not used","Not used","same"]
+]},
+{id:"risk-li",t:"Genetic risk: less-intensive therapy",p:"ELN 2022 had no LI classifier and noted that one might be needed. ELN 2027 updates the 2024 ELN-LI classifier (Table 6).",r:[
+["Separate LI classifier","None","2027 ELN-LI; not for patients previously treated with an HMA; limited data in younger patients","new"],
+["Favorable","—","NPM1, IDH2 or DDX41 mutation; IDH1 only if treated with ivosidenib + azacitidine; each without FLT3-ITD, NRAS, KRAS, PTPN11 or adverse factors","new"],
+["Intermediate","—","NPM1 or IDH2 with FLT3-ITD, NRAS, KRAS or PTPN11; IDH1 with VEN/AZA; all others including CBF AML","new"],
+["PTPN11","—","Added to the signaling group","new"],
+["Adverse","—","MECOM (inv(3)/t(3;3) or t(3q26.2;v)); complex or monosomal karyotype; TP53 (VAF ≥10%); overrides favorable co-mutations","new"]
+]},
+{id:"mrd",t:"Measurable residual disease",p:"2022 used the 2021 ELN MRD update; 2027 uses the ELN-DAVID 2025 update.",r:[
+["Source guidance","ELN MRD Working Party 2021","ELN-DAVID 2025","chg"],
+["Result categories","Positive or negative; low-level (<2%) counted as negative for NPM1 and CBF AML","Positive or low-level positive (detectable, uncertain significance); landmark response graded optimal, warning or high risk of treatment failure","chg"],
+["NGS","Exploratory; provisional positivity ≥0.1% VAF","Ultrasensitive NGS for FLT3-ITD (LOD 10⁻⁴ to 10⁻⁵) endorsed after 2 cycles, before HCT and for monitoring","chg"],
+["Optimal response after 2 IC cycles","Not defined","CBF: ≥3-log reduction in BM; NPM1: <0.001% or undetectable in PB; FLT3-ITD: below LOD in BM; MFC: <0.01% in BM","new"],
+["MRD relapse","Conversion negative to positive, or ≥1-log rise in low-level positive cases","CBF: undetectable to detectable and ≥0.1%; NPM1: ≥0.01% PB or ≥0.1% BM; FLT3-ITD: ≥LOD; MFC: ≥0.1% BM; confirm on a second sample","chg"],
+["MFC requirements","Qualified rare-event assay; MFC positivity ≥0.1%","≥500,000 CD45+ cells; LOQ 0.01%, LOD 0.004%","chg"],
+["Leukemic stem cell MRD","Investigational, recommended in trials","Not discussed","rem"],
+["Other molecular targets","WT1 expression, KMT2A::MLLT3, DEK::NUP214, BCR::ABL1 less validated","KMT2A fusion MRD emerging; IDH1 clearance imperfect; CH and germline variants not MRD targets","chg"],
+["MRD with LI therapy","Timepoints not established","Still not established; ELN-DAVID roadmap","same"]
+]},
+{id:"response",t:"Response criteria",p:"",r:[
+["Count-recovery window","Best response before the next cycle; no G-CSF or platelet transfusion in prior 7 days","Within 14 days of the marrow assessment; G-CSF washout dropped (repeat marrow ≥7 days after G-CSF if excess blasts); platelet 7-day rule kept","chg"],
+["Partial remission","All hematologic CR criteria, BM blasts 5–25% and ≥50% decrease","No hematologic recovery required","chg"],
+["Refractory, intensive therapy","No CR/CRh/CRi after 2 courses","Same; one cycle may suffice in elderly patients or after high-dose cytarabine in cycle 1","chg"],
+["Refractory, less-intensive therapy","Landmark such as 180 days","3–4 cycles of HMA or LDAC with venetoclax; 6 cycles of HMA alone or with ivosidenib","chg"],
+["Relapse","\"Relapsed disease\"","\"Hematological relapse\", distinct from MRD relapse","chg"],
+["Response with MRD","CR, CRh or CRi without MRD (CR-MRD−, CRh-MRD−, CRi-MRD−)","Optimal MRD response after 2 cycles of IC","chg"],
+["Non-evaluable","Includes early death","Early death not related to progressive disease; inadequate marrow (trephine assessment encouraged)","chg"],
+["CR, CRh, CRi, MLFS definitions","As defined in 2022","Unchanged","same"]
+]},
+{id:"endpoints",t:"Outcome measures and trial design",p:"",r:[
+["EFS","Failure to reach CR/CRh/CRi by landmark, hematologic relapse or death","Can include failing an optimal MRD response by landmark; leaving study treatment for MRD relapse counts as an event","chg"],
+["Duration of response","Not defined","Time from first response to morphologic relapse or death","new"],
+["RFS","From achievement of remission","From study entry for patients already in remission (consolidation or maintenance)","chg"],
+["R/R novel therapy endpoints","Not defined","CR + CRh; transfusion independence (TD at baseline = any RBC or platelet transfusion within 28 days; prespecified minimum duration such as 8 weeks)","new"],
+["MRD endpoints","EFS-MRD, RFS-MRD, CIR-MRD, CID-MRD","MRD folded into EFS and DOR definitions","chg"],
+["Trial design","Pharmacodynamic endpoints, biomarker-stratified phase 2, external controls","BOIN dose escalation, FDA Project Optimus, master trials, RMST, landmark and multistate models, dual primary endpoints","chg"]
+]},
+{id:"tx-fit",t:"Treatment: fit for intensive chemotherapy",p:"",r:[
+["FLT3-mutated","7+3 + midostaurin; quizartinib under evaluation","Midostaurin, or quizartinib for FLT3-ITD (benefit limited to under 60); gilteritinib did not beat midostaurin on OS","chg"],
+["IDH1-mutated","No IC combination","Ivosidenib + IC (HOVON150: 3-year EFS 70.1% vs 32.9%)","new"],
+["Gemtuzumab ozogamicin","CD33+, favorable or intermediate cytogenetics","Same; particularly recommended for CBF AML","chg"],
+["CPX-351","Therapy-related AML or AML-MRC, age 60–75","Downgraded: no benefit vs FLAG-IDA (AML18, AML19), worse than 7+3 in COG; option for MR-AML over 60 who are HCT candidates","chg"],
+["VEN/HMA in fit patients","Not discussed","Promising (especially adverse risk) but not yet recommended as an alternative to IC","new"],
+["Induction cycles","1–2 cycles","One cycle equivalent to two if CR after cycle 1 (DaunoDouble); DAC listed as alternative","chg"],
+["Consolidation","IDAC 1000–1500 mg/m²; MRD guides choice","Same; autologous HCT remains option for intermediate risk","same"],
+["Maintenance","Oral azacitidine; midostaurin may continue","Oral azacitidine; midostaurin, quizartinib and ivosidenib maintenance listed but benefit unestablished","chg"]
+]},
+{id:"tx-unfit",t:"Treatment: not suitable for intensive chemotherapy",p:"",r:[
+["Standard","Azacitidine or decitabine + venetoclax","Same; OPTI-AML favors 28-day venetoclax, especially NPM1 and IDH2","chg"],
+["Oral decitabine-cedazuridine + venetoclax","Not available","Approved option (ASCERTAIN-V)","new"],
+["Treatment-free remission","Open-ended treatment usual","MRD-guided discontinuation investigational","new"],
+["Subgroups without VEN benefit","Not addressed","Complex karyotype, TP53, FLT3-ITD; prioritize trials","new"],
+["IDH1-mutated","Azacitidine + ivosidenib","Same; long-term AGILE follow-up confirms","same"],
+["Early marrow assessment","Day 14–21 of cycle 1","Day 21–28 of cycle 1","chg"],
+["Venetoclax with strong CYP3A4 inhibitor","100 mg (or less) from day 4","50 mg from day 4","chg"],
+["Monotherapy","Not tabulated","HMA, oral decitabine-cedazuridine or LDAC for frail patients","new"],
+["Glasdegib + LDAC","Not favored","Not listed","rem"]
+]},
+{id:"tx-rr",t:"Relapsed, refractory and MRD relapse",p:"",r:[
+["Menin inhibitors","In early development","Revumenib (KMT2A-r or NPM1) and ziftomenib (NPM1) approved; DS and QTc monitoring","new"],
+["IDH inhibitors","Ivosidenib, enasidenib","Adds olutasidenib","chg"],
+["FLT3","Gilteritinib","Gilteritinib, confirmed in COMMODORE","same"],
+["Intensive salvage","IDAC ± anthracycline, FLAG-IDA (cytarabine 1500–2000), MEC, CLAG-M (cytarabine 2000)","Venetoclax may be added; FLAG-IDA and CLAG-M cytarabine 1500 mg/m²","chg"],
+["Primary refractory","Refer for HCT or trial","Re-induct with an alternative regimen rather than repeat 7+3; ~20% salvaged by immediate HCT","chg"],
+["MRD relapse intervention","Not addressed","Pre-emptive therapy increasingly used (VALDAC, RELAZA2); no prospective proof it changes outcome","new"]
+]},
+{id:"hct",t:"Allogeneic HCT",p:"",r:[
+["Donors","MSD or well-matched URD preferred; PTCy widens haplo and MMUD options","PTCy permits haplo and MMUD; HLA typing and donor search at diagnosis","chg"],
+["Indication threshold","Relapse risk >35–40%","Same","same"],
+["Intermediate risk","HCT for most","HCT for most; selected optimal MRD responders (e.g., NPM1 + FLT3-ITD) may defer to CR2","chg"],
+["Age and TRM","Up to 80 at experienced centers","2-year TRM under 10%; up to 80","chg"],
+["Conditioning","MAC favored age 18–65 (BMT CTN 0901)","MAC under 50–55 with Flu/Bu4; MAC preferred if MRD persists pre-HCT","chg"],
+["Post-HCT maintenance","Sorafenib for FLT3-ITD; gilteritinib trial pending","Sorafenib or gilteritinib; MORPHO benefit limited to NGS-detectable FLT3-ITD MRD","chg"],
+["TP53","Not addressed","Curative in 20–25% in CR1; low utilization and high relapse","new"]
+]},
+{id:"ae",t:"Adverse events and supportive care",p:"",r:[
+["Differentiation syndrome","IDH inhibitors","IDH and menin inhibitors (~25%), rarely FLT3; dexamethasone 10 mg q12h ≥3 days; hydroxyurea for leukocytosis","chg"],
+["QTc","Midostaurin, gilteritinib, ivosidenib, glasdegib","Adds quizartinib, revumenib, ziftomenib; isavuconazole as QTc-shortening antifungal","chg"],
+["Supportive care section","Hyperleukocytosis, DIC, TLS, infection prophylaxis, vaccination, growth factors, transfusion thresholds (Hb >8 g/dL; platelets <10 × 10⁹/L)","Not repeated; refers back to 2017 and 2022","rem"]
+]}
+];
+const L={new:"New",chg:"Changed",rem:"Removed",same:"Unchanged"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const out=document.getElementById('out');
+out.innerHTML=D.map(s=>`<section id="${s.id}"><a class="top" href="#index">Back to contents</a><h2>${s.t}</h2>${s.p?`<p>${s.p}</p>`:''}<table class="stack"><thead><tr><th>Topic</th><th class="a">ELN 2022</th><th class="b">ELN 2027</th><th>Status</th></tr></thead><tbody>${s.r.map(r=>`<tr data-t="${r[3]}"><td>${esc(r[0])}</td><td data-o="${esc(r[1])}">${esc(r[1])}</td><td data-o="${esc(r[2])}">${esc(r[2])}</td><td><span class="tag t-${r[3]}">${L[r[3]]}</span></td></tr>`).join('')}</tbody></table><div class="empty">No matching rows in this section.</div></section>`).join('');
+const G=[
+["Diagnosis and classification",["classification","immuno","germline","workup"]],
+["Genetic risk",["risk-ic","risk-li"]],
+["MRD and response",["mrd","response","endpoints"]],
+["Treatment",["tx-fit","tx-unfit","tx-rr","hct","ae"]]
+];
+const by=Object.fromEntries(D.map(s=>[s.id,s]));
+const cnt=s=>s.r.filter(r=>r[3]==='new'||r[3]==='chg').length;
+document.getElementById('toc').innerHTML=G.map(([g,ids])=>`<div><h3>${g}</h3>${ids.map(id=>`<a href="#${id}"><span>${by[id].t}</span><small><b>${cnt(by[id])}</b> of ${by[id].r.length} changed</small></a>`).join('')}</div>`).join('')+`<div><h3>Before you use it</h3><a href="#caveats"><span>Caveats for sign-out</span><small>read first</small></a></div>`;
+const sel=document.getElementById('sel');
+sel.innerHTML+=G.map(([g,ids])=>`<optgroup label="${g}">${ids.map(id=>`<option value="${id}">${by[id].t}</option>`).join('')}</optgroup>`).join('')+'<option value="caveats">Caveats for sign-out</option>';
+sel.addEventListener('change',()=>{const el=document.getElementById(sel.value);if(el)el.scrollIntoView({behavior:'smooth'})});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&[...sel.options].some(o=>o.value===e.target.id))sel.value=e.target.id},{rootMargin:'-120px 0px -70% 0px'});
+for(const s of document.querySelectorAll('main section'))io.observe(s);
+let tag='all';
+const q=document.getElementById('q');
+function run(){
+ const v=q.value.trim().toLowerCase();
+ const rx=v?new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'):null;
+ for(const sec of out.querySelectorAll('section')){
+  let n=0;
+  for(const tr of sec.querySelectorAll('tbody tr')){
+   const ok=(tag==='all'||tr.dataset.t===tag)&&(!v||tr.textContent.toLowerCase().includes(v));
+   tr.classList.toggle('hide',!ok); if(ok)n++;
+   for(const td of tr.querySelectorAll('td[data-o]')){const o=esc(td.dataset.o);td.innerHTML=rx?o.replace(rx,m=>`<mark>${m}</mark>`):o}
+  }
+  sec.querySelector('.empty').style.display=n?'none':'block';
+  sec.style.display=(n||(!v&&tag==='all'))?'':'none';
+ }
+}
+q.addEventListener('input',run);
+for(const b of document.querySelectorAll('.tools button'))b.addEventListener('click',()=>{tag=b.dataset.t;for(const x of document.querySelectorAll('.tools button'))x.setAttribute('aria-pressed',x===b);run()});
+}
+</script>
+</body>
+</html>
