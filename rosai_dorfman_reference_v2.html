@@ -17,6 +17,17 @@ h2{font-size:18px;margin:0 0 14px;color:#0f172a;border-bottom:1px solid var(--li
 label{display:block;font-weight:700;font-size:13px;color:#374151;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:10px 11px;font-size:14px;background:white;color:var(--ink);outline:none}textarea{min-height:74px;resize:vertical;font-family:Arial,Helvetica,sans-serif}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 .checkrow{display:flex;align-items:center;gap:9px;margin:8px 0 0;font-weight:600;color:#374151;padding:0}.checkrow input{width:auto}.score-grid{display:grid;grid-template-columns:1fr 115px;gap:8px;align-items:center;margin-bottom:8px}.score-grid label{margin:0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px;background:var(--accent);color:white}button.secondary{background:#e5e7eb;color:#111827}button.danger{background:#fee2e2;color:#991b1b}pre{white-space:pre-wrap;word-wrap:break-word;margin:0;font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.5;background:#0b1220;color:#e5e7eb;border-radius:14px;border:0;padding:16px;min-height:520px}.highlight{border-left:4px solid var(--accent);padding:10px 12px;background:#f8fafc;border-radius:10px}
 @media(max-width:1100px){.grid3{grid-template-columns:1fr}.rightcol{position:static}}@media(max-width:760px){main,.grid2,.grid3{grid-template-columns:1fr}.rightcol{position:static}pre{min-height:360px}}@media print{body{background:white}header,nav,.actions{display:none}main{display:block;margin:0;padding:0}.panel{box-shadow:none;border:0;break-inside:avoid}pre{color:black;background:white;border:0;padding:0}.rightcol{position:static}}
+
+/* Accessible text contrast for the light reference cards; scoped to this page. */
+main .panel, main .card, main .highlight, main .table, main .checkrow {color:#172033;}
+main .card h3, main .card p, main .card li, main .highlight, main .panel h2, main .panel h3 {color:#172033;}
+main .card.blue, main .card.ok, main .card.warn, main .card.danger, main .card.purple, main .card.teal {color:#172033;}
+main .card.blue *, main .card.ok *, main .card.warn *, main .card.danger *, main .card.purple *, main .card.teal * {color:#172033;}
+main .muted {color:#4b5563;}
+main .table td {color:#172033;background:#fff;}
+main .table th {color:#263244;background:#edf1f7;}
+main label, main .checkrow {color:#263244;}
+main #output {background:#0b1220;color:#f1f5f9;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
