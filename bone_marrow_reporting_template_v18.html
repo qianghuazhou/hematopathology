@@ -1763,8 +1763,14 @@ function applyDraft(){
   if(v('dx1')!==line && v('dx1')&&!confirm('Replace diagnosis line 1? All other entries will be kept.'))return;
   set('dx1',line);
   closeDraft();
-  caseNotice.hidden=false;
-  caseNotice.textContent='Diagnosis line 1 updated. Review retained findings and comments, then regenerate before copying or downloading.';
+  // Applying a diagnosis template should immediately refresh the complete report.
+  // Existing patient-specific findings remain unchanged; missing findings are not invented.
+  generateReport();
+  const output=document.getElementById('reportOutput');
+  if(output && reportIsCurrent()){
+    output.scrollIntoView({block:'nearest',behavior:'smooth'});
+    output.focus({preventScroll:true});
+  }
 }
 function reportIsCurrent(){
   if(caseNotice.hidden)return true;
