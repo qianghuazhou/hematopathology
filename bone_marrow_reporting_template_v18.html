@@ -267,7 +267,14 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
   html.embedded #reportOutput{min-height:0}
 }
 </style>
-</head>
+<style>
+.dysEntry{min-width:0;grid-column:1/-1}
+.dysEntry input[type=text]{max-width:110px}
+.dysEntry .pillGrid{margin-top:6px}
+.dysEntry .clearDys{background:transparent;color:#62405c;text-decoration:underline;padding:4px 0;font-size:12px;border:none}
+.dysEntry small,#dysNotice{color:#9c3542;font-size:13px}
+.dysEntry [aria-invalid=true]{outline:2px solid #b43545}
+</style></head>
 <body>
 <header>
   <h1>Bone Marrow Report and Template <span class="pill">v17</span></h1>
@@ -345,10 +352,20 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
 <label class="pillOpt"><input type="checkbox" data-pill-group="aspMkMorph" value="multinucleated megakaryocytes with widely separated nuclei"><span>Separated nuclei</span></label>
 <input type="hidden" id="aspMkMorph">
           </div></div>
-          <div><label>Dysplasia %</label><input id="aspMkDysPct" placeholder="e.g. 12"></div>
-          <div><label>Dysplasia extent</label><div class="pillGrid" data-pill-wrap="aspMkDysExtent"><label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="&lt;10% of lineage"><span>&lt;10%</span></label>
-<label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="&gt;=10% of lineage"><span>&gt;=10%</span></label>
-<input type="hidden" id="aspMkDysExtent"></div></div>
+          <div class="dysEntry" data-dys="aspMkDys">
+            <label for="aspMkDysPct">Dysplasia · exact %</label>
+            <input id="aspMkDysPct" aria-label="Aspirate megakaryocytic dysplasia percentage" type="text" inputmode="decimal" placeholder="0–100" autocomplete="off">
+            <small role="alert" hidden>Enter a percentage from 0 to 100.</small>
+            <div class="pillGrid" role="group" aria-label="Aspirate megakaryocytic dysplasia extent" data-pill-wrap="aspMkDysExtent">
+<label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="no dysplasia identified"><span>Absent</span></label>
+<label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="dysplasia in &lt;10% of cells"><span>&lt;10%</span></label>
+<label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="dysplasia in 10% to &lt;30% of cells"><span>10–&lt;30%</span></label>
+<label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="dysplasia in &gt;=30% of cells"><span>≥30%</span></label>
+<label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="dysplasia present, extent uncertain"><span>Extent uncertain</span></label>
+<label class="pillOpt"><input type="radio" name="aspMkDysExtent__radio" data-pill-single="aspMkDysExtent" value="insufficient cells to assess dysplasia"><span>Insufficient cells</span></label>
+<input type="hidden" id="aspMkDysExtent"></div>
+            <button type="button" class="clearDys">Clear extent</button>
+          </div>
         </div>
         <div class="row"><label>Other Mk morphology</label><input id="aspMkMorphOther" placeholder="Free text megakaryocyte morphology"></div>
       </div>
@@ -379,10 +396,20 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
           </div></div>
         </div>
         <div class="grid2">
-          <div><label>Dysplasia %</label><input id="aspEryDysPct" placeholder="e.g. 12"></div>
-          <div><label>Dysplasia extent</label><div class="pillGrid" data-pill-wrap="aspEryDysExtent"><label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="&lt;10% of lineage"><span>&lt;10%</span></label>
-<label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="&gt;=10% of lineage"><span>&gt;=10%</span></label>
-<input type="hidden" id="aspEryDysExtent"></div></div>
+          <div class="dysEntry" data-dys="aspEryDys">
+            <label for="aspEryDysPct">Dysplasia · exact %</label>
+            <input id="aspEryDysPct" aria-label="Aspirate erythroid dysplasia percentage" type="text" inputmode="decimal" placeholder="0–100" autocomplete="off">
+            <small role="alert" hidden>Enter a percentage from 0 to 100.</small>
+            <div class="pillGrid" role="group" aria-label="Aspirate erythroid dysplasia extent" data-pill-wrap="aspEryDysExtent">
+<label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="no dysplasia identified"><span>Absent</span></label>
+<label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="dysplasia in &lt;10% of cells"><span>&lt;10%</span></label>
+<label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="dysplasia in 10% to &lt;30% of cells"><span>10–&lt;30%</span></label>
+<label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="dysplasia in &gt;=30% of cells"><span>≥30%</span></label>
+<label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="dysplasia present, extent uncertain"><span>Extent uncertain</span></label>
+<label class="pillOpt"><input type="radio" name="aspEryDysExtent__radio" data-pill-single="aspEryDysExtent" value="insufficient cells to assess dysplasia"><span>Insufficient cells</span></label>
+<input type="hidden" id="aspEryDysExtent"></div>
+            <button type="button" class="clearDys">Clear extent</button>
+          </div>
           <div><label>Other erythroid morphology</label><input id="aspEryMorphOther" placeholder="Free text erythroid morphology"></div>
         </div>
       </div>
@@ -412,10 +439,20 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
           </div></div>
         </div>
         <div class="grid2">
-          <div><label>Dysplasia %</label><input id="aspMyeDysPct" placeholder="e.g. 12"></div>
-          <div><label>Dysplasia extent</label><div class="pillGrid" data-pill-wrap="aspMyeDysExtent"><label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="&lt;10% of lineage"><span>&lt;10%</span></label>
-<label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="&gt;=10% of lineage"><span>&gt;=10%</span></label>
-<input type="hidden" id="aspMyeDysExtent"></div></div>
+          <div class="dysEntry" data-dys="aspMyeDys">
+            <label for="aspMyeDysPct">Dysplasia · exact %</label>
+            <input id="aspMyeDysPct" aria-label="Aspirate granulocytic dysplasia percentage" type="text" inputmode="decimal" placeholder="0–100" autocomplete="off">
+            <small role="alert" hidden>Enter a percentage from 0 to 100.</small>
+            <div class="pillGrid" role="group" aria-label="Aspirate granulocytic dysplasia extent" data-pill-wrap="aspMyeDysExtent">
+<label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="no dysplasia identified"><span>Absent</span></label>
+<label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="dysplasia in &lt;10% of cells"><span>&lt;10%</span></label>
+<label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="dysplasia in 10% to &lt;30% of cells"><span>10–&lt;30%</span></label>
+<label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="dysplasia in &gt;=30% of cells"><span>≥30%</span></label>
+<label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="dysplasia present, extent uncertain"><span>Extent uncertain</span></label>
+<label class="pillOpt"><input type="radio" name="aspMyeDysExtent__radio" data-pill-single="aspMyeDysExtent" value="insufficient cells to assess dysplasia"><span>Insufficient cells</span></label>
+<input type="hidden" id="aspMyeDysExtent"></div>
+            <button type="button" class="clearDys">Clear extent</button>
+          </div>
           <div><label>Other granulocyte morphology</label><input id="aspMyeMorphOther" placeholder="Free text granulocyte morphology"></div>
         </div>
       </div>
@@ -547,9 +584,20 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
 <label class="pillOpt"><input type="checkbox" data-pill-group="bxMkMorph" value="hypolobated megakaryocytes"><span>Hypolobated forms</span></label>
 <label class="pillOpt"><input type="checkbox" data-pill-group="bxMkMorph" value="multinucleated megakaryocytes with widely separated nuclei"><span>Separated nuclei</span></label>
 <input type="hidden" id="bxMkMorph"></div></div>
-          <div><label>Dysplasia extent</label><div class="pillGrid" data-pill-wrap="bxMkDysExtent"><label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="&lt;10% of lineage"><span>&lt;10%</span></label>
-<label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="&gt;=10% of lineage"><span>&gt;=10%</span></label>
-<input type="hidden" id="bxMkDysExtent"></div></div>
+          <div class="dysEntry" data-dys="bxMkDys">
+            <label for="bxMkDysPct">Dysplasia · exact %</label>
+            <input id="bxMkDysPct" aria-label="Biopsy megakaryocytic dysplasia percentage" type="text" inputmode="decimal" placeholder="0–100" autocomplete="off">
+            <small role="alert" hidden>Enter a percentage from 0 to 100.</small>
+            <div class="pillGrid" role="group" aria-label="Biopsy megakaryocytic dysplasia extent" data-pill-wrap="bxMkDysExtent">
+<label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="no dysplasia identified"><span>Absent</span></label>
+<label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="dysplasia in &lt;10% of cells"><span>&lt;10%</span></label>
+<label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="dysplasia in 10% to &lt;30% of cells"><span>10–&lt;30%</span></label>
+<label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="dysplasia in &gt;=30% of cells"><span>≥30%</span></label>
+<label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="dysplasia present, extent uncertain"><span>Extent uncertain</span></label>
+<label class="pillOpt"><input type="radio" name="bxMkDysExtent__radio" data-pill-single="bxMkDysExtent" value="insufficient cells to assess dysplasia"><span>Insufficient cells</span></label>
+<input type="hidden" id="bxMkDysExtent"></div>
+            <button type="button" class="clearDys">Clear extent</button>
+          </div>
         </div>
         <div class="row"><label>Other Mk morphology</label><input id="bxMkMorphOther" placeholder="Free text megakaryocyte morphology"></div>
       </div>
@@ -581,9 +629,20 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
 <input type="hidden" id="bxEryMorph"></div></div>
         </div>
         <div class="grid2">
-          <div><label>Dysplasia extent</label><div class="pillGrid" data-pill-wrap="bxEryDysExtent"><label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="&lt;10% of lineage"><span>&lt;10%</span></label>
-<label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="&gt;=10% of lineage"><span>&gt;=10%</span></label>
-<input type="hidden" id="bxEryDysExtent"></div></div>
+          <div class="dysEntry" data-dys="bxEryDys">
+            <label for="bxEryDysPct">Dysplasia · exact %</label>
+            <input id="bxEryDysPct" aria-label="Biopsy erythroid dysplasia percentage" type="text" inputmode="decimal" placeholder="0–100" autocomplete="off">
+            <small role="alert" hidden>Enter a percentage from 0 to 100.</small>
+            <div class="pillGrid" role="group" aria-label="Biopsy erythroid dysplasia extent" data-pill-wrap="bxEryDysExtent">
+<label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="no dysplasia identified"><span>Absent</span></label>
+<label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="dysplasia in &lt;10% of cells"><span>&lt;10%</span></label>
+<label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="dysplasia in 10% to &lt;30% of cells"><span>10–&lt;30%</span></label>
+<label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="dysplasia in &gt;=30% of cells"><span>≥30%</span></label>
+<label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="dysplasia present, extent uncertain"><span>Extent uncertain</span></label>
+<label class="pillOpt"><input type="radio" name="bxEryDysExtent__radio" data-pill-single="bxEryDysExtent" value="insufficient cells to assess dysplasia"><span>Insufficient cells</span></label>
+<input type="hidden" id="bxEryDysExtent"></div>
+            <button type="button" class="clearDys">Clear extent</button>
+          </div>
           <div><label>Other erythroid morphology</label><input id="bxEryMorphOther" placeholder="Free text erythroid morphology"></div>
         </div>
       </div>
@@ -613,9 +672,20 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
 <input type="hidden" id="bxMyeMorph"></div></div>
         </div>
         <div class="grid2">
-          <div><label>Dysplasia extent</label><div class="pillGrid" data-pill-wrap="bxMyeDysExtent"><label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="&lt;10% of lineage"><span>&lt;10%</span></label>
-<label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="&gt;=10% of lineage"><span>&gt;=10%</span></label>
-<input type="hidden" id="bxMyeDysExtent"></div></div>
+          <div class="dysEntry" data-dys="bxMyeDys">
+            <label for="bxMyeDysPct">Dysplasia · exact %</label>
+            <input id="bxMyeDysPct" aria-label="Biopsy granulocytic dysplasia percentage" type="text" inputmode="decimal" placeholder="0–100" autocomplete="off">
+            <small role="alert" hidden>Enter a percentage from 0 to 100.</small>
+            <div class="pillGrid" role="group" aria-label="Biopsy granulocytic dysplasia extent" data-pill-wrap="bxMyeDysExtent">
+<label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="no dysplasia identified"><span>Absent</span></label>
+<label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="dysplasia in &lt;10% of cells"><span>&lt;10%</span></label>
+<label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="dysplasia in 10% to &lt;30% of cells"><span>10–&lt;30%</span></label>
+<label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="dysplasia in &gt;=30% of cells"><span>≥30%</span></label>
+<label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="dysplasia present, extent uncertain"><span>Extent uncertain</span></label>
+<label class="pillOpt"><input type="radio" name="bxMyeDysExtent__radio" data-pill-single="bxMyeDysExtent" value="insufficient cells to assess dysplasia"><span>Insufficient cells</span></label>
+<input type="hidden" id="bxMyeDysExtent"></div>
+            <button type="button" class="clearDys">Clear extent</button>
+          </div>
           <div><label>Other granulocyte morphology</label><input id="bxMyeMorphOther" placeholder="Free text granulocyte morphology"></div>
         </div>
       </div>
@@ -846,7 +916,7 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
       <button class="secondary" onclick="copyReport()">Copy</button>
       <button class="light" onclick="downloadTxt()">Download TXT</button>
     </div>
-    <textarea id="reportOutput" spellcheck="false"></textarea>
+    <div id="dysNotice" role="status" hidden></div><textarea id="reportOutput" spellcheck="false"></textarea>
   </div>
 </section>
 </main>
@@ -1206,16 +1276,8 @@ function updateCellularityHelper(){
   }
   if(interp && !v('bxCellPhrase')) set('bxCellPhrase', interp);
 }
-function syncDysplasiaExtentFromPct(pctId, extentId){
-  const raw=v(pctId).replace('%','');
-  if(!raw) return;
-  const pct=parseFloat(raw);
-  if(!Number.isFinite(pct)) return;
-  set(extentId, pct >= 10 ? '>=10% of lineage' : '<10% of lineage');
-}
 function updateSmartLogic(){
   updateCellularityHelper();
-  [['aspMkDysPct','aspMkDysExtent'],['aspEryDysPct','aspEryDysExtent'],['aspMyeDysPct','aspMyeDysExtent']].forEach(x=>syncDysplasiaExtentFromPct(x[0],x[1]));
   const hint=document.getElementById('aspAdequacyHint');
   if(hint){
     const t=aspirateLimitationText();
@@ -1224,7 +1286,7 @@ function updateSmartLogic(){
   }
 }
 function initSmartLogic(){
-  ['patientAge','bxCell','aspQuality','dBlast','dPro','dMyeloMeta','dSeg','dMono','dEry','dEos','dBaso','aspMkDysPct','aspEryDysPct','aspMyeDysPct'].forEach(id=>{
+  ['patientAge','bxCell','aspQuality','dBlast','dPro','dMyeloMeta','dSeg','dMono','dEry','dEos','dBaso'].forEach(id=>{
     const el=document.getElementById(id);
     if(el){el.addEventListener('input', updateSmartLogic); el.addEventListener('change', updateSmartLogic);}
   });
@@ -1324,9 +1386,6 @@ function finalizePresetInputs(){
   }
 
   if(isMds){
-    if(/dysplastic|nuclear budding|multinuclear|megaloblastoid/.test(v('aspEryMat')+' '+v('aspEryMorph'))){ setIfBlank('aspEryDysExtent','>=10% of lineage'); setIfBlank('bxEryDysExtent','>=10% of lineage'); }
-    if(/hypogran|pelger|dysplastic/.test(v('aspMyeMat')+' '+v('aspMyeMorph'))){ setIfBlank('aspMyeDysExtent','>=10% of lineage'); setIfBlank('bxMyeDysExtent','>=10% of lineage'); }
-    if(/small mononuclear|hypolobated|micromegakaryocyte/.test(v('aspMkMorph')+' '+v('bxMkMorph'))){ setIfBlank('aspMkDysExtent','>=10% of lineage'); setIfBlank('bxMkDysExtent','>=10% of lineage'); }
     setIfBlank('ironStore','adequate');
     setIfBlank('ringSid','not increased');
     setIfBlank('pendingCyto','');
@@ -1394,7 +1453,64 @@ function applySelectedComment(){
   else { field.value=generateComment(); }
   generateReport();
 }
+
+// Report the recorded observation only. Each specimen and lineage is independent.
+const dysEntries = Array.from(document.querySelectorAll('.dysEntry'));
+const dysNotice = document.getElementById('dysNotice');
+function dysFinding(root){
+  const raw=v(root+'Pct').replace(/\s*%$/,'');
+  return raw ? 'dysplasia in '+raw+'% of cells' : v(root+'Extent');
+}
+function validateDys(entry){
+  const input=entry.querySelector('input[type=text]');
+  const raw=input.value.trim();
+  const valid=!raw || (/^(?:\d+(?:\.\d+)?|\.\d+)\s*%?$/.test(raw) && parseFloat(raw)<=100);
+  input.setAttribute('aria-invalid',String(!valid));
+  entry.querySelector('small').hidden=valid;
+  return valid;
+}
+function dysEdited(){
+  dysNotice.hidden=!v('reportOutput');
+  dysNotice.textContent='Dysplasia entries changed. Regenerate the report before copying or downloading.';
+}
+function checkDys(){
+  const invalid=dysEntries.find(entry=>!validateDys(entry));
+  if(!invalid)return true;
+  const input=invalid.querySelector('input[type=text]');
+  dysNotice.hidden=false;
+  dysNotice.textContent=input.getAttribute('aria-label')+' must be between 0 and 100. Report not updated.';
+  input.focus();
+  return false;
+}
+function dysExportReady(){
+  if(!checkDys())return false;
+  if(!dysNotice.hidden){dysNotice.scrollIntoView({block:'center'});return false;}
+  return true;
+}
+for(const entry of dysEntries){
+  const id=entry.dataset.dys+'Extent';
+  const input=entry.querySelector('input[type=text]');
+  input.addEventListener('input',()=>{
+    updatePillSingle(id,'');
+    validateDys(entry);
+    dysEdited();
+  });
+  entry.addEventListener('change',e=>{
+    if(e.target.type!=='radio')return;
+    input.value='';
+    validateDys(entry);
+    dysEdited();
+  });
+  entry.querySelector('button').addEventListener('click',()=>{
+    input.value='';
+    updatePillSingle(id,'');
+    validateDys(entry);
+    dysEdited();
+  });
+}
 function generateReport(){
+  if(!checkDys())return;
+  dysNotice.hidden=true;
   if(window.__loadingTemplate){ finalizePresetInputs(); window.__loadingTemplate=false; } else { updateSmartLogic(); syncAllPillGroups(); }
   let r='';
   r += section('DIAGNOSIS');
@@ -1441,9 +1557,9 @@ function generateReport(){
   else if(/adequate|spicules|particles/i.test(v('aspQuality'))) r += 'Spicules: Present.\n';
   if(aspirateLimitationText()) r += 'Limitation: '+aspirateLimitationText()+'\n';
   if(v('aspCell') && !aspirateIsLimited()) r += 'Cellularity: '+sent(normPart(v('aspCell')))+'\n';
-  r += cellLineageFinding('Megakaryopoiesis', v('aspMkNum'), '', v('aspMkMorph'), v('aspMkMorphOther'), v('aspMkDysExtent'));
-  r += cellLineageFinding('Erythropoiesis', v('aspEryNum'), v('aspEryMat'), v('aspEryMorph'), v('aspEryMorphOther'), v('aspEryDysExtent'));
-  r += cellLineageFinding('Granulopoiesis', v('aspMyeNum'), v('aspMyeMat'), v('aspMyeMorph'), v('aspMyeMorphOther'), v('aspMyeDysExtent'));
+  r += cellLineageFinding('Megakaryopoiesis', v('aspMkNum'), '', v('aspMkMorph'), v('aspMkMorphOther'), dysFinding('aspMkDys'));
+  r += cellLineageFinding('Erythropoiesis', v('aspEryNum'), v('aspEryMat'), v('aspEryMorph'), v('aspEryMorphOther'), dysFinding('aspEryDys'));
+  r += cellLineageFinding('Granulopoiesis', v('aspMyeNum'), v('aspMyeMat'), v('aspMyeMorph'), v('aspMyeMorphOther'), dysFinding('aspMyeDys'));
   if(v('aspBlasts')) r += 'Blasts: '+sent(normPart(v('aspBlasts')))+'\n';
   const mer = calcAspirateMERatio();
   // M:E ratio is reported with the differential count below.
@@ -1466,9 +1582,9 @@ function generateReport(){
   if(v('bxLength')) r += 'Length: '+addCM(v('bxLength'))+'.\n';
   if(v('bxCellPhrase') || v('bxCell')) r += 'Cellularity: '+sent((normPart(v('bxCellPhrase'))||'***')+(v('bxCell')?' (~'+addPercent(v('bxCell'))+')':''))+'\n';
   if(v('bxArch')) r += 'Architecture: '+sent(v('bxArch'))+'\n';
-  r += cellLineageFinding('Megakaryopoiesis', v('bxMkNum'), '', v('bxMkMorph'), v('bxMkMorphOther'), v('bxMkDysExtent'));
-  r += cellLineageFinding('Erythropoiesis', v('bxEryNum'), v('bxEryMat'), v('bxEryMorph'), v('bxEryMorphOther'), v('bxEryDysExtent'));
-  r += cellLineageFinding('Granulopoiesis', v('bxMyeNum'), v('bxMyeMat'), v('bxMyeMorph'), v('bxMyeMorphOther'), v('bxMyeDysExtent'));
+  r += cellLineageFinding('Megakaryopoiesis', v('bxMkNum'), '', v('bxMkMorph'), v('bxMkMorphOther'), dysFinding('bxMkDys'));
+  r += cellLineageFinding('Erythropoiesis', v('bxEryNum'), v('bxEryMat'), v('bxEryMorph'), v('bxEryMorphOther'), dysFinding('bxEryDys'));
+  r += cellLineageFinding('Granulopoiesis', v('bxMyeNum'), v('bxMyeMat'), v('bxMyeMorph'), v('bxMyeMorphOther'), dysFinding('bxMyeDys'));
   if(v('bxBlasts')) r += 'Blasts: '+sent(normPart(v('bxBlasts')))+'\n';
   if(v('bxLymph')) r += 'Lymphoid cells: '+sent(normPart(v('bxLymph')))+'\n';
   if(v('bxPlasma')) r += 'Plasma cells: '+sent(normPart(v('bxPlasma')))+'\n';
@@ -1494,6 +1610,7 @@ function generateReport(){
   document.getElementById('reportOutput').value = sanitizeReport(r.replace(/\n{3,}/g,'\n\n').trim()+"\n");
 }
 async function copyReport(){
+  if(!dysExportReady())return;
   const out=document.getElementById('reportOutput');
   if(!out.value.trim()) generateReport();
   out.value = sanitizeReport(out.value);
@@ -1502,11 +1619,14 @@ async function copyReport(){
   catch(e){ document.execCommand('copy'); alert('Report copied.'); }
 }
 function downloadTxt(){
+  if(!dysExportReady())return;
   if(!v('reportOutput')) generateReport();
   const blob=new Blob([sanitizeReport(document.getElementById('reportOutput').value)],{type:'text/plain'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bone_marrow_report.txt'; a.click(); URL.revokeObjectURL(a.href);
 }
 function clearAll(){
+  dysNotice.hidden=true;
+  dysEntries.forEach(entry=>{entry.querySelector('input[type=text]').value='';validateDys(entry);});
   document.querySelectorAll('input, textarea, select').forEach(el=>{ if(el.type==='checkbox'||el.type==='radio') el.checked=false; else el.value=''; }); syncAllPillGroups();
 }
 function applyCommonNormalPb(){set('pbRbc','Normocytic normochromic red blood cells.');set('pbWbc','No significant morphologic abnormality.');set('pbPlt','Normal in number and morphology.');}
