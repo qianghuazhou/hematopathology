@@ -287,6 +287,12 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
 #draftHint,#caseNotice{font-size:13px;line-height:1.45;margin:6px 0}
 #caseNotice{color:#943b25;background:#fff1de;padding:8px}
 .presetBtns button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #765185}
+</style><style>
+#assessmentPanel [hidden]{display:none!important}
+#assessmentPanel .row,#assessmentFields>div{min-width:0}
+#assessmentPanel select,#assessmentPanel input:not([type=checkbox]){min-width:0;width:100%;box-sizing:border-box}
+#assessmentFields{margin:8px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+#assessmentPanel small{display:block;color:#526071;line-height:1.4;margin-top:5px}
 </style></head>
 <body>
 <header>
@@ -295,6 +301,21 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
 
 <main>
 <section>
+<details class="card" open id="assessmentPanel">
+  <summary>Clinical assessment</summary>
+  <div class="inner">
+    <div class="row"><label for="assessment">Context</label>
+      <select id="assessment"><option value="">Choose if relevant</option></select>
+    </div>
+    <div id="assessmentBody" hidden>
+      <div id="assessmentHint" class="smartNote" role="status"></div>
+      <div id="assessmentFields" class="grid2"></div>
+      <div class="checkboxRow"><label><input id="assessmentInclude" type="checkbox"> Include visible history in the report</label></div>
+      <small>Context only. Changing pathways keeps your entries for this case. Review retained findings and comments separately. Clear resets the case.</small>
+    </div>
+  </div>
+</details>
+
 
 <details class="card" open>
   <summary>CBC / Peripheral Blood</summary>
@@ -935,7 +956,7 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
         <option value="etSuspected">Suspected ET / MPN - molecular confirmation pending</option>
         <option value="lymphoma">Lymphoma involvement</option>
         <option value="plasma">Plasma cell neoplasm</option>
-        <option value="posttx">Post-treatment marrow</option>
+        <option value="posttx">Post-treatment marrow · no residual disease (confirmed)</option>
       </select></div>
 
       <div class="row"><label>Selected comment preview (editable)</label><textarea id="customComment" style="min-height:160px" placeholder="Choose a comment type above to populate this field, or write your own comment."></textarea></div>
@@ -1467,6 +1488,84 @@ for(const entry of dysEntries){
     dysEdited();
   });
 }
+// History is explicitly included per context. Keep it independent of diagnostic fields.
+const assessment=document.getElementById('assessment');
+const historyOptIn=document.getElementById('assessmentInclude');
+const contextFields={
+  reason:['Indication','Clinical question'],
+  prior:['Prior diagnosis','Disease and subtype'],
+  comparison:['Prior assessment','Date or key findings'],
+  exposures:['Relevant exposures','Prior therapy or medication'],
+  regimen:['Treatment regimen','Regimen or agents'],
+  timing:['Cycle / day','Cycle and assessment day'],
+  support:['Recent supportive care','Growth factors or transfusions'],
+  marker:['Baseline disease marker','Prior phenotype or molecular target'],
+  transplant:['Transplant history','Type and date'],
+  interval:['Time after transplant','Day or interval'],
+  chimerism:['Prior chimerism','Date, lineage and result'],
+  trigger:['Reason for reassessment','Clinical or laboratory change']
+};
+const assessments={
+  initial:['Initial diagnosis','Record the referral question and relevant history.','reason exposures'],
+  myeloid:['Suspected myeloid neoplasm','Review the duration of cytopenias, prior marrow findings and exposures.','reason comparison exposures'],
+  induction:['Post-induction','Review specimen quality, counts, blast assessment and any dedicated MRD results.','prior regimen timing support marker'],
+  consolidation:['Post-consolidation','Review the treatment landmark and comparable prior disease measurements.','prior regimen timing marker comparison'],
+  less:['During less-intensive therapy','Record the regimen and cycle before interpreting changes from baseline.','prior regimen timing support marker comparison'],
+  transplant:['Post-transplant','Keep chimerism and disease-specific monitoring separate.','prior transplant interval chimerism marker'],
+  surveillance:['Surveillance','Compare with the previous assessment using the available disease markers.','prior comparison marker reason'],
+  relapse:['Suspected relapse','Record the reason for concern. This selection does not establish relapse.','prior trigger comparison marker regimen']
+};
+for(const [key,[title]] of Object.entries(assessments))assessment.add(new Option(title,key));
+const contextNodes={};
+for(const [key,[label,hint]] of Object.entries(contextFields)){
+  const group=document.createElement('div');
+  const input=document.createElement('input'),caption=document.createElement('label');
+  caption.textContent=label;
+  caption.htmlFor=input.id='context_'+key;
+  input.type='text';input.placeholder=hint;input.autocomplete='off';
+  group.append(caption,input);
+  contextNodes[key]=group;
+}
+function renderContext(){
+  const config=assessments[assessment.value];
+  const fields=document.getElementById('assessmentFields');
+  historyOptIn.checked=false;
+  document.getElementById('assessmentBody').hidden=!config;
+  document.getElementById('assessmentHint').textContent=config?config[1]:'';
+  fields.replaceChildren();
+  if(config)for(const key of config[2].split(' '))fields.append(contextNodes[key]);
+}
+function clinicalHistory(){
+  const config=assessments[assessment.value];
+  if(!config||!historyOptIn.checked)return '';
+  const lines=['Assessment: '+config[0]];
+  for(const key of config[2].split(' ')){
+    const text=v('context_'+key);
+    if(text)lines.push(contextFields[key][0]+': '+text);
+  }
+  return section('CLINICAL HISTORY')+lines.join('\n')+'\n';
+}
+function contextChanged(){
+  if(!v('reportOutput'))return;
+  caseNotice.hidden=false;
+  caseNotice.textContent='Case details changed. Review retained findings and regenerate before copying or downloading.';
+}
+assessment.addEventListener('change',()=>{
+  const previouslyIncluded=historyOptIn.checked;
+  renderContext();
+  if(previouslyIncluded)contextChanged();
+});
+historyOptIn.addEventListener('change',contextChanged);
+document.getElementById('assessmentFields').addEventListener('input',()=>{
+  if(historyOptIn.checked)contextChanged();
+});
+function resetContext(){
+  for(const node of Object.values(contextNodes))node.querySelector('input').value='';
+  assessment.value='';
+  renderContext();
+}
+renderContext();
+
 function generateReport(){
   if(!checkDys())return;
   const previous=document.getElementById('reportOutput').value;
@@ -1488,6 +1587,7 @@ function generateReport(){
   r += bullet(v('dx2'));
   if(checked('pendingCyto') || checked('pendingMol')){let p=[]; if(checked('pendingCyto')) p.push('cytogenetic'); if(checked('pendingMol')) p.push('molecular'); r += '- Pending '+p.join(' and ')+' studies.\n';}
   if(hasAbnormalPbDx) r += '\nPeripheral blood:\n'+bullet(pbdx);
+  r+=clinicalHistory();
   let cmt=v('customComment') || generateComment();
   if(cmt || checked('reviewedQA')){r += section('COMMENT'); if(cmt) r += cmt.trim()+'\n'; if(checked('reviewedQA')) r += 'Selected slides reviewed with a second hematopathologist as part of quality assurance activities.\n';}
   r += section('MICROSCOPIC DESCRIPTION');
@@ -1589,6 +1689,7 @@ function downloadTxt(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bone_marrow_report.txt'; a.click(); URL.revokeObjectURL(a.href);
 }
 function clearAll(){
+  resetContext();
   closeDraft();generatedText='';caseNotice.hidden=true;
   dysNotice.hidden=true;
   dysEntries.forEach(entry=>{entry.querySelector('input[type=text]').value='';validateDys(entry);});
