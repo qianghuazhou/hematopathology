@@ -274,6 +274,13 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
 .dysEntry .clearDys{background:transparent;color:#62405c;text-decoration:underline;padding:4px 0;font-size:12px;border:none}
 .dysEntry small,#dysNotice{color:#9c3542;font-size:13px}
 .dysEntry [aria-invalid=true]{outline:2px solid #b43545}
+</style><style>
+#dysPanel{font-size:13px;line-height:1.45}
+#dysPanel select{max-width:260px}
+#dysRule{font-weight:600;margin:7px 0 3px}
+#dysPanel .grid2{margin:8px 0}
+#dysPanel .grid2>div,.dysReadout{background:#eef5f6;color:#164d55;padding:7px 10px;border-radius:7px;overflow-wrap:anywhere}
+.dysReadout{font-size:12px;line-height:1.45}
 </style></head>
 <body>
 <header>
@@ -312,6 +319,24 @@ html.embedded main{margin:8px auto;gap:12px;padding:0 8px 12px}
   </div>
 </details>
 
+  <details class="card" open>
+    <summary>Dysplasia review</summary>
+    <div class="inner" id="dysPanel">
+      <label for="dysFramework">Morphology framework · guidance only</label>
+      <select id="dysFramework">
+        <option value="who">WHO-HAEM5</option>
+        <option value="icc">ICC 2022</option>
+        <option value="cam">CAM 2026 · proposed</option>
+      </select>
+      <div id="dysRule"></div>
+      <div id="dysCaveat"></div>
+      <div class="grid2" aria-live="polite">
+        <div><b>Aspirate</b><div id="aspDysSummary"></div></div>
+        <div><b>Biopsy</b><div id="bxDysSummary"></div></div>
+      </div>
+      <small>Blank, uncertain, insufficient and flagged limited entries are excluded. This selector applies only to this report tab. It does not classify MDS or change the report.</small>
+    </div>
+  </details>
   <details class="card" open>
     <summary>Bone Marrow Aspirate</summary>
     <div class="inner">
@@ -1469,7 +1494,62 @@ function validateDys(entry){
   entry.querySelector('small').hidden=valid;
   return valid;
 }
+// Numerical morphology review only. Never modify observations or report text.
+const dysFramework=document.getElementById('dysFramework');
+const dysLineages={Mk:'Megakaryocytic',Ery:'Erythroid',Mye:'Granulocytic'};
+const dysRanges=new Map([
+  ['no dysplasia identified',0],['dysplasia in <10% of cells',0],
+  ['dysplasia in 10% to <30% of cells',10],['dysplasia in >=30% of cells',30]
+]);
+for(const entry of dysEntries){
+  const note=document.createElement('div');
+  note.className='dysReadout';
+  entry.append(note);
+}
+function reviewDysplasia(){
+  const fw=dysFramework.value||'who';
+  const label={who:'WHO-HAEM5',icc:'ICC 2022',cam:'CAM 2026 proposed'}[fw];
+  const limit=fw==='cam'?30:10;
+  document.getElementById('dysRule').textContent='Erythroid and granulocytic ≥10% · Megakaryocytic ≥'+limit+'%';
+  document.getElementById('dysCaveat').textContent=fw==='icc'?
+    'ICC emphasizes micromegakaryocytes. Other forms of megakaryocytic atypia may warrant a higher threshold.':
+    'Review specimen adequacy and exclude mimics. These numerical comparisons alone cannot establish MDS.';
+  const results={asp:[],bx:[]};
+  for(const entry of dysEntries){
+    const root=entry.dataset.dys,sp=root.startsWith('asp')?'asp':'bx',lin=root.slice(sp.length,-3);
+    const cutoff=lin==='Mk'?limit:10;
+    const raw=v(root+'Pct'),range=v(root+'Extent');
+    const limited=sp==='asp'?aspirateIsLimited()||/crush|paucicellular/i.test(v('aspQuality')):/limited|suboptimal/i.test(v('bxQuality'));
+    const note=entry.querySelector('.dysReadout');
+    const n=raw?parseFloat(raw):dysRanges.get(range);
+    let result='';
+    if(raw&&!validateDys(entry))result='Invalid percentage';
+    else if(!raw&&!range)result='Not entered';
+    else if(range==='insufficient cells to assess dysplasia')result='Insufficient cells';
+    else if(n===undefined)result='Extent uncertain';
+    else if(limited)result='Limited specimen · review manually';
+    else{
+      const met=n>=cutoff;
+      results[sp].push({name:dysLineages[lin],met});
+      result=met?'Meets numerical threshold':'Below numerical threshold';
+      if(fw==='icc'&&lin==='Mk'&&met)result+=' · review morphology and specificity';
+    }
+    note.textContent=label+' · ≥'+cutoff+'% · '+result;
+  }
+  for(const sp of ['asp','bx']){
+    const items=results[sp],met=items.filter(x=>x.met);
+    const summary=items.length?met.length+' of '+items.length+' assessed meet threshold'+(met.length?' · '+met.map(x=>x.name.toLowerCase()).join(', '):''):'No assessable entries';
+    document.getElementById(sp+'DysSummary').textContent=summary;
+  }
+}
+dysFramework.addEventListener('change',reviewDysplasia);
+document.addEventListener('change',e=>{
+  if(e.target.matches('[data-pill-single="aspQuality"],[data-pill-single="bxQuality"],[data-pill-single="aspSpicules"]'))reviewDysplasia();
+});
+reviewDysplasia();
+
 function dysEdited(){
+  reviewDysplasia();
   dysNotice.hidden=!v('reportOutput');
   dysNotice.textContent='Dysplasia entries changed. Regenerate the report before copying or downloading.';
 }
@@ -1512,6 +1592,7 @@ function generateReport(){
   if(!checkDys())return;
   dysNotice.hidden=true;
   if(window.__loadingTemplate){ finalizePresetInputs(); window.__loadingTemplate=false; } else { updateSmartLogic(); syncAllPillGroups(); }
+  reviewDysplasia();
   let r='';
   r += section('DIAGNOSIS');
   const site = v('specimenSite');
@@ -1628,6 +1709,8 @@ function clearAll(){
   dysNotice.hidden=true;
   dysEntries.forEach(entry=>{entry.querySelector('input[type=text]').value='';validateDys(entry);});
   document.querySelectorAll('input, textarea, select').forEach(el=>{ if(el.type==='checkbox'||el.type==='radio') el.checked=false; else el.value=''; }); syncAllPillGroups();
+  dysFramework.value='who';
+  reviewDysplasia();
 }
 function applyCommonNormalPb(){set('pbRbc','Normocytic normochromic red blood cells.');set('pbWbc','No significant morphologic abnormality.');set('pbPlt','Normal in number and morphology.');}
 function applyNormalAspirate(){set('touchPrep','contains marrow elements');set('clotDescription','contains marrow fragments');set('aspQuality','contain adequate cellular marrow particles');set('aspSpicules','present');set('aspCell','normocellular for age');set('aspEryNum','proportionately normal in number');set('aspEryMat','');set('aspEryMorph','mainly normoblastic maturation');set('aspMyeNum','proportionately normal in number');set('aspMyeMat','');set('aspMyeMorph','orderly maturation through all stages');set('aspMkNum','adequate in number');set('aspMkMorph','normal morphology');set('aspBlasts','are not increased (<5%)');set('aspLymph','not increased');set('aspPlasma','not increased');set('aspMast','not increased');set('ironStore','adequate');set('ringSid','not identified');}
