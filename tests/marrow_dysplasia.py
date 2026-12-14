@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  t.goto(Path(sys.argv[1]).resolve().as_uri())
  assert not errors,errors
  js=t.evaluate
- js("loadMdsLowGrade()")
+ t.locator("[data-template=MdsLowGrade]").click()
  assert js("dysEntries.every(e=>!v(e.dataset.dys+'Extent')&&!v(e.dataset.dys+'Pct'))")
  js("clearAll();set('aspMkMorph','hypolobated megakaryocytes');generateReport()")
  assert '10% of lineage' not in js("v('reportOutput')")
@@ -77,4 +77,39 @@ with sync_playwright() as pw:
   t.set_viewport_size(dict(width=width,height=850))
   assert js("document.getElementById('dysPanel').scrollWidth<=document.getElementById('dysPanel').clientWidth")
  assert not errors,errors
- print('passed')
+ js("clearAll();set('pbdx','Anemia.');set('dx2','Additional finding.');set('aspMkDysPct','21');set('customComment','Existing comment.');generateReport()")
+ buttons=t.locator('.presetBtns button')
+ assert buttons.count()==27
+ def snapshot():
+  return js("""Array.from(document.querySelectorAll('input,select,textarea')).filter(x=>!['dx1','draftLine','reportOutput'].includes(x.id)).map(x=>[x.id,x.value,x.checked])""")
+ before=snapshot()
+ for i in range(buttons.count()):
+  js("set('dx1','')")
+  old=readout=js("v('reportOutput')")
+  buttons.nth(i).click()
+  line=js("v('draftLine')")
+  assert line and not js("v('dx1')") and js("v('reportOutput')")==old
+  assert snapshot()==before
+  t.locator('#presetReview button').first.click()
+  assert js("v('dx1')")==line and snapshot()==before and js("!caseNotice.hidden")
+  assert line in report() and snapshot()==before
+ t.locator('[data-template=Aml]').click()
+ prev=js("v('dx1')")
+ t.once('dialog',lambda d:d.dismiss())
+ js('applyDraft()')
+ assert js("v('dx1')")==prev
+ js("closeDraft();set('reportOutput','Manual edit');previewDiagnosis('Aml')")
+ t.once('dialog',lambda d:d.accept())
+ js('applyDraft()')
+ t.once('dialog',lambda d:d.dismiss())
+ js('generateReport()')
+ assert js("v('reportOutput')")=='Manual edit' and js('!caseNotice.hidden')
+ js("clearAll();set('pcCategory','clonal');set('pcPercent','12');applyPlasmaCategory()")
+ assert '12%' in js("v('dx1')") and not js("v('dx2')")
+ js("clearAll();set('pcCategory','myeloma');set('pcLevel','ge60');updatePlasmaLevel();applyPlasmaCategory()")
+ assert '>=60%' in js("v('dx1')")
+ js("clearAll();set('aspQuality','yielded no spicules (dry tap)');set('addendum','Revised diagnosis.')")
+ r=report()
+ assert 'Spicules: Present' not in r and 'Diagnosis remains unchanged' not in r
+ assert not errors,errors
+ print('Passed 27 presets, plasma cell and dysplasia tests')
