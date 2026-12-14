@@ -112,4 +112,34 @@ with sync_playwright() as pw:
  r=report()
  assert 'Spicules: Present' not in r and 'Diagnosis remains unchanged' not in r
  assert not errors,errors
- print('Passed 27 presets, plasma cell and dysplasia tests')
+ js("clearAll();set('dx1','Existing diagnosis');set('aspMkDysPct','17');set('customComment','Existing comment.');set('pbdx','Anemia.')")
+ baseline=report()
+ for key in ['initial','myeloid','induction','consolidation','less','transplant','surveillance','relapse']:
+  t.select_option('#assessment',key)
+  assert not t.is_checked('#assessmentInclude')
+  assert report()==baseline
+  fields=t.locator('#assessmentFields input')
+  assert fields.count()>=2
+  fields.first.fill('History for '+key)
+  t.check('#assessmentInclude')
+  assert not js('reportIsCurrent()')
+  result=report()
+  assert 'CLINICAL HISTORY' in result and 'History for '+key in result
+  assert 'Existing diagnosis' in result and 'Existing comment.' in result
+  assert 'no residual' not in result.lower() and 'remission' not in result.lower()
+  if key=='transplant':t.fill('#context_chimerism','Transplant only')
+ t.select_option('#assessment','initial')
+ assert not js('reportIsCurrent()')
+ t.check('#assessmentInclude')
+ assert 'Transplant only' not in report()
+ t.select_option('#assessment','transplant')
+ assert t.input_value('#context_chimerism')=='Transplant only'
+ assert report()==baseline
+ for width in [375,1440]:
+  t.set_viewport_size(dict(width=width,height=850))
+  assert js("document.getElementById('assessmentPanel').scrollWidth<=document.getElementById('assessmentPanel').clientWidth")
+ js('clearAll()')
+ assert not t.input_value('#assessment')
+ assert js("Object.values(contextNodes).every(x=>!x.querySelector('input').value)")
+ assert not errors,errors
+ print('Passed eight context pathways and prior regression suite')
