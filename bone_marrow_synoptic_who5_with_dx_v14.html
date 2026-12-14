@@ -133,7 +133,7 @@ html.embedded .rightcol .card.sticky{top:8px}
 </style>
 </head>
 <body>
-  <h1>Bone Marrow Synoptic Case Summary - WHO 5th ed.</h1>
+  <h1>Bone Marrow Synoptic Case Summary · Classification review</h1>
   <p class="sub">Select elements -> click <b>Generate</b> to produce a synoptic block you can paste into your report.</p>
 
   <div class="grid">
@@ -194,7 +194,59 @@ html.embedded .rightcol .card.sticky{top:8px}
       <div class="card">
         <h2>Histologic type <span class="pill"><span class="req">*</span> choose one</span></h2>
 
-        <div class="hist-search">
+        <style>
+#review [hidden],#classic[hidden]{display:none!important}
+#review{border:1px solid #d8cddd;border-radius:12px;padding:13px;background:#fbf9fc;margin-bottom:12px;color:#352944}
+#review .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:9px;margin:9px 0}
+#review label{display:block;font-size:13px;padding:0;min-width:0;background:none;border:0;font-weight:550}
+#review input:not([type=checkbox]),#review select{display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:4px;padding:8px;border:1px solid #ccc1d3;border-radius:7px;color:#302440;background:white;font:inherit}
+#review input:invalid{border-color:#aa3652}
+#review details{background:white;margin:8px 0;padding:9px;border:1px solid #e4dce7;border-radius:8px}
+#review summary{font-weight:bold;cursor:pointer}
+#review p,#review small{display:block;font-size:13px;line-height:1.45;margin:7px 0}
+#review .result{background:#e2f2ef;border-left:4px solid #187069;padding:10px;white-space:pre-line;overflow-wrap:anywhere}
+#review .hold{background:#fff1de;border-color:#aa641a}
+#review a{color:#64385f;text-decoration:underline}
+#review .confirm{padding-top:10px;line-height:1.5}
+</style>
+<div id="review">
+<label>Classification framework
+<select id="fw"><option value="classic">WHO-HAEM5 · full catalogue</option><option value="who">WHO-HAEM5 · guided myeloid</option><option value="icc">ICC 2022 · guided myeloid</option><option value="cam">CAM 2026 · proposed myeloid</option></select></label>
+<div id="guided" hidden>
+<p><b>Adult myeloid review · development version</b><br>Use after establishing the disease family. Check morphology, exclusions and competing diagnoses before accepting. Blank fields are unknown. Changing frameworks preserves observations.</p>
+<label>Clinical context<select id="family"><option value="">Choose a pathway</option><option value="ma">MDS or AML · primary classification</option><option value="other">MPN, MDS/MPN or clonal hematopoiesis</option></select></label>
+<div id="ma" hidden>
+<div class="fields" id="counts"></div>
+<p id="rule"></p>
+<label>Recurrent AML lesion after integrated review<select id="lesion"></select></label>
+<details><summary>TP53 · allelic evidence</summary>
+<p>Enter pathogenic somatic variants only, highest VAF first. Assess deletion and copy-neutral LOH separately. Negative FISH cannot exclude CN-LOH.</p>
+<div class="fields" id="tp"></div><p id="state"></p></details>
+<details><summary>UBTF, DDX41 and myelodysplasia-related genes</summary>
+<div class="fields" id="rare"></div>
+<p>Pathogenic variants · enter VAF (%) for each detected MR gene. Leave untested genes blank. Confirm complete testing separately.</p>
+<div class="fields" id="genes"></div></details>
+<details><summary>Cytogenetics and antecedent disease</summary>
+<div id="cyto"></div>
+<div class="fields" id="history"></div>
+<p id="cyhint"></p></details>
+<details><summary>Morphology and qualifiers</summary>
+<div class="fields" id="morph"></div>
+<p id="dys"></p>
+<p>Qualifying validated marrow flow at an expert centre may support CAM MDS in unexplained cytopenia. Exclude mimics and check entity-specific morphology requirements.</p>
+</details>
+<div id="extra"></div>
+</div>
+<div id="other" hidden>
+<label>Independently established entity<select id="entity"></select></label>
+<div id="sub"></div><p id="guide"></p></div>
+<div id="preview" class="result" aria-live="polite"></div>
+<label class="confirm"><input type="checkbox" id="accept"> I reviewed the classification, required tests, exclusions, specimen adequacy and qualifiers. Include this designation.</label>
+<details><summary>Scope and primary references</summary><small>Selected adult pathways only. No automated ELN risk or response assignment. Use manual review for prior MPN, mixed phenotype, pure erythroid leukemia, rare fusions or discordant findings. Suspected APL warrants urgent evaluation at any blast count.</small>
+<a href="https://doi.org/10.1038/s41375-022-01613-1" target="_blank" rel="noopener">WHO</a> · <a href="https://doi.org/10.1182/blood.2022015850" target="_blank" rel="noopener">ICC</a> · <a href="https://doi.org/10.1182/blood.2026036595" target="_blank" rel="noopener">CAM Tables 5, 11, 13, 18</a> · <a href="https://doi.org/10.1182/blood.2026036780" target="_blank" rel="noopener">ELN Table 1</a></details>
+</div></div>
+<div id="classic">
+<div class="hist-search">
           <input id="histFilter" type="text" placeholder="Filter (e.g., AML, myelofibrosis, CMML, DLBCL, PTLD)..." />
           <div class="hint">Filtering only hides options visually; it doesn't change selections.</div>
         </div>
@@ -316,8 +368,9 @@ html.embedded .rightcol .card.sticky{top:8px}
   <label class="hist"><input type="radio" name="histType" value="AML with inv(3)(q21.3q26.2) or t(3;3)(q21.3;q26.2); MECOM rearrangement"><span class="lbltxt">AML with inv(3)/t(3;3); MECOM rearrangement</span></label>
   <label class="hist"><input type="radio" name="histType" value="AML (megakaryoblastic) with t(1;22)(p13.3;q13.1); RBM15::MKL1"><span class="lbltxt">AML (megakaryoblastic) with t(1;22); RBM15::MKL1</span></label>
 
+  <label class="hist"><input type="radio" name="histType" value="AML with NUP98 rearrangement"><span class="lbltxt">AML with NUP98 rearrangement</span></label>
   <label class="hist"><input type="radio" name="histType" value="AML with NPM1 mutation"><span class="lbltxt">AML with NPM1 mutation</span></label>
-  <label class="hist"><input type="radio" name="histType" value="AML with in-frame bZIP CEBPA mutation"><span class="lbltxt">AML with in-frame bZIP CEBPA mutation</span></label>
+  <label class="hist"><input type="radio" name="histType" value="AML with CEBPA mutation"><span class="lbltxt">AML with CEBPA mutation (biallelic or single bZIP)</span></label>
 
   <label class="hist"><input type="radio" name="histType" value="AML with BCR::ABL1"><span class="lbltxt">AML with BCR::ABL1</span></label>
 
@@ -557,7 +610,7 @@ html.embedded .rightcol .card.sticky{top:8px}
               <div class="mini">Only used if "Other (PTLD)" is selected.</div>
             </div>
           </div>
-        </details>
+        </details></div>
       </div>
 
       <div class="card">
@@ -694,7 +747,312 @@ function updateSmAhnBox(){
       return ref ? `${label}: Performed (see separate report: ${ref}).` : `${label}: Performed (see separate report).`;
     }
 
+const myeloid = (() => {
+  const el = id => document.getElementById(id);
+  const val = id => el(id)?.value || '';
+  const pct = id => val(id)==='' ? null : Number(val(id));
+  const yes = id => !!el(id)?.checked;
+  const names = {who:'WHO-HAEM5',icc:'ICC 2022',cam:'CAM 2026 proposed'};
+  const genes = 'ASXL1 BCOR EZH2 SF3B1 SRSF2 STAG2 U2AF1 ZRSR2 RUNX1'.split(' ');
+  const opts = a => a.map(x=>'<option>'+x+'</option>').join('');
+  function field(group,id,label,choices){
+    const item = document.createElement('label');
+    item.innerHTML = choices===true ? '<input type="checkbox" id="'+id+'"> '+label :
+      label+(choices ? '<select id="'+id+'"><option value="">Unknown / pending</option>'+opts(choices)+'</select>' :
+      '<input type="number" min="0" max="100" step="any" placeholder="%" id="'+id+'">');
+    el(group).append(item);
+  }
+  const yn=['Yes','No'];
+  field('counts','mar','BM blasts %');
+  field('counts','per','PB blasts %');
+  field('counts','rods','Auer rods',yn);
+  field('counts','repeat','PB ≥1% twice',yn);
+  const ceb='CEBPA in-frame bZIP',otherC='CEBPA biallelic outside bZIP';
+  el('lesion').innerHTML='<option value="">Unresolved / pending</option>'+opts(['None qualifying','PML::RARA','RUNX1::RUNX1T1','CBFB::MYH11','DEK::NUP214','KMT2A rearrangement','MECOM rearrangement','NUP98 rearrangement','NPM1 mutation',ceb+' indel',ceb+' missense',otherC,'BCR::ABL1','Other / competing lesions']);
+  field('tp','p1','TP53 VAF 1');
+  field('tp','p2','TP53 VAF 2');
+  field('tp','del','17p deletion',yn);
+  field('tp','loh','17p CN-LOH',yn);
+  field('tp','integrated','Reviewed TP53 status for WHO / ICC',['Meets WHO biallelic criteria','Meets ICC multi-hit or equivalent criteria','Neither']);
+  field('rare','ub','UBTF-TD',yn);
+  field('rare','dd','Pathogenic DDX41',yn);
+  field('rare','dv','DDX41 VAF');
+  genes.forEach(g=>field('genes',g,g));
+  const cy=[
+    ['Complex karyotype (check framework definition)','wic'],
+    ['del(5q)','wic'],['−5','c'],['add(5q)','ic'],['t(5q)','i'],
+    ['−7 or del(7q)','wic'],['add(7q)','c'],['i(17q)','wic'],['del(17p)','wic'],
+    ['−17 or add(17p)','ic'],['+8','i'],['del(12p)','wi'],['t(12p) or add(12p)','i'],
+    ['del(20q)','i'],['idic(X)(q13)','wi'],['del(11q) or −13/del(13q)','w'],
+    ['Other qualifying unbalanced loss of 5q, 7q, 12p or 17p','w']
+  ];
+  const key = j => 'k'+j;
+  const has = label => yes(key(cy.findIndex(x=>x[0]===label)));
+  cy.forEach(([label],j)=>field('cyto',key(j),label,true));
+  field('cyto','five','del(5q) isolated or with only one additional abnormality other than −7/del(7q)',true);
+  field('history','prior','Pathology-confirmed history',['No','MDS','MDS/MPN']);
+  field('history','old','Confirmed >3 months earlier',yn);
+  field('history','tx','Prior qualifying cytotoxic exposure',yn);
+  field('history','pred','Confirmed genetic predisposition',yn);
+  ['Erythroid','Granulocytic','Megakaryocytic'].forEach((x,j)=>field('morph','d'+j,x+' dysplasia %'));
+  field('morph','hypo','Hypoplastic for age',true);
+  field('morph','fib','Fibrosis',['MF-0','MF-1','MF-2','MF-3']);
+  field('morph','ddm','Unexplained cytopenia and MDS morphology confirmed',true);
+  field('morph','rs','Ring sideroblasts %');
+  field('morph','flow','MDS flow review',['Validated supportive pattern','Nonspecific findings','No supportive pattern','Limited sample']);
+  field('extra','mdsEvidence','Unexplained cytopenia and independent MDS criteria confirmed',true);
+  field('extra','alt','Use MDS/AML terminology at 10–19% blasts',true);
+  field('extra','resolved','All relevant investigations and higher-priority entities reviewed. No unentered defining findings.',true);
+  const entities=['Chronic myeloid leukemia, BCR::ABL1-positive','Primary myelofibrosis','Chronic myelomonocytic leukemia','MDS/MPN with neutrophilia','Atypical chronic myeloid leukemia','MDS/MPN, NOS','Clonal hematopoiesis of indeterminate potential (CHIP)','Clonal cytopenia of undetermined significance (CCUS)','Micro CH'];
+  function menu(){
+    const f=val('fw'),cam=f==='cam';
+    el('entity').innerHTML='<option value="">Choose entity</option>'+opts(entities.filter((_,j)=>j===3?f!=='icc':j===4?f!=='who':j!==8||cam));
+    el('sub').replaceChildren();
+    el('integrated').parentElement.hidden=cam;
+    el('repeat').parentElement.hidden=f!=='icc';
+    el('rule').textContent=cam?'CAM proposal · most defining lesions require ≥5% blasts. BCR::ABL1, UBTF-TD, DDX41, TP53-associated AML, AML-MR and AML, NOS generally require ≥20%.':
+      f==='icc'?'ICC · most listed recurrent lesions require ≥10%. Review prior MDS/MPN separately.':'WHO · assess genetic and morphologic concordance. CEBPA and BCR::ABL1 require ≥20%.';
+    el('cyhint').textContent='Check structural losses separately. Complex karyotype requires ≥3 qualifying abnormalities.'+(cam?' Exclude pure hyperdiploidy with multiple gains and no structural abnormality for AML-MR. Prior MDS is a qualifier only.':'');
+  }
+  function otherFields(){
+    const i=entities.indexOf(val('entity')),cam=val('fw')==='cam';
+    el('sub').replaceChildren();
+    el('guide').textContent='';
+    if(i===0){
+      field('sub','phase','Reviewed phase',val('fw')==='who'?['Chronic phase','Blast phase']:['Chronic phase','Accelerated phase','Blast phase']);
+      if(cam)el('guide').textContent='CAM AP · 10–19% blasts or a qualifying high-risk additional abnormality in Ph+ cells. BP · ≥20% myeloid blasts, extramedullary blast proliferation or ≥5% confirmed aberrant lymphoblasts in blood or marrow.';
+    }
+    if(i===1){
+      field('sub','stage','Stage',['Prefibrotic / early','Overt fibrotic']);
+      field('sub','grade','Fibrosis',['MF-0','MF-1','MF-2','MF-3']);
+    }
+    if(i===2){
+      field('sub','cm','Blast group',['CMML-1','CMML-2']);
+      field('sub','count','WBC group',['MD-CMML','MP-CMML']);
+      if(cam){
+        field('sub','infl','Active inflammatory state',yn);
+        field('sub','mo','Classical monocytes %');
+        field('sub','slan','slan+ nonclassical % of total monocytes');
+      }
+    }
+    if(i>=6)el('guide').textContent='Review cytopenia, clone size, prior neoplasia and alternative causes. Under CAM, micro CH (VAF <2%) is distinct from CHIP and CCUS.';
+  }
+  function other(){
+    const i=entities.indexOf(val('entity'));
+    if(i<0)return '';
+    if(i===2 && val('fw')==='cam'){
+      const support=val('infl')==='Yes'?pct('slan')!==null&&pct('slan')<=1.7:val('infl')==='No'&&pct('mo')>=94;
+      el('guide').textContent='CAM · MO1 ≥94% without inflammation or slan+ ≤1.7% with inflammation. '+(support?'Supportive pattern.':'Support not established by these inputs.')+' Confirm all independent diagnostic criteria.';
+    }
+    if(i===1&&val('stage')&&val('grade')&&val('stage').startsWith('Overt')!==(Number(val('grade').slice(-1))>=2))return '';
+    const fields=Array.from(el('sub').querySelectorAll('select')).filter(x=>x.id!=='infl');
+    if(fields.some(x=>!x.value))return '';
+    return [val('entity'),...fields.map(x=>x.value)].join(', ');
+  }
+  function alleles(){
+    const a=pct('p1'),b=pct('p2'),del=val('del'),loh=val('loh');
+    if(a===null)return 'Not assessed';
+    if(a<10)return 'Below CAM VAF threshold';
+    if(b>=10||del==='Yes'||loh==='Yes')return 'Confirmed biallelic';
+    if(del==='No'&&loh==='No')return 'Monoallelic';
+    if(a>50)return 'Probable biallelic';
+    return 'Indeterminate';
+  }
+  function assess(){
+    const f=val('fw'),cam=f==='cam',icc=f==='icc',who=f==='who';
+    const m=pct('mar'),p=pct('per'),b=Math.max(m,p),r=val('lesion'),a=pct('p1'),state=alleles();
+    const info=[],hold=reason=>({reason,info});
+    const ib=m>=5||p>=2||val('rods')==='Yes';
+    const alt=cam&&b>=10&&b<20;
+    el('mdsEvidence').parentElement.hidden=b>=20||r!=='None qualifying';
+    el('alt').parentElement.hidden=!alt||r!=='None qualifying';
+    el('state').hidden=!cam;
+    el('state').textContent='CAM genetic state · '+state+'. Review cytogenetic context before assigning integrated status.';
+    const d=['Erythroid','Granulocytic','Megakaryocytic'].map((x,j)=>{
+      const n=pct('d'+j),limit=j===2&&cam?30:10;
+      return x+' ≥'+limit+'% · '+(n===null?'unrecorded':n>=limit?'met':'below');
+    });
+    el('dys').textContent=d.join(' / ')+'. Morphology alone does not establish MDS.';
+    if(!val('family'))return hold('Select a clinical context.');
+    if(el(val('family')).querySelector('input:invalid'))return hold('Check percentages. Use 0 to 100.');
+    if(val('family')==='other'){
+      const dx=other();
+      return dx?{dx,info}:hold('Select an entity and consistent phase, stage or subgroup.');
+    }
+    if(val('dd')==='Yes'||pct('dv')!==null)info.push('Review DDX41 germline predisposition. VAF alone cannot establish germline origin.');
+    if(pct('dv')!==null&&val('dd')!=='Yes')return hold('Resolve DDX41 pathogenicity and testing status.');
+    if(pct('p2')!==null&&(a===null||pct('p2')>a))return hold('Enter the highest TP53 VAF first.');
+    if(m===null||p===null||!r)return hold('Enter marrow and blood blast counts and review recurrent lesions. Do not substitute zero for unavailable counts.');
+    if(r.startsWith('Other'))return hold('Review rare or competing lesions manually.');
+    if(r==='PML::RARA')info.push('Urgent APL evaluation regardless of blast count.');
+    if(r==='BCR::ABL1')info.push('Exclude blast-phase CML and mixed phenotype acute leukemia.');
+    if(r.endsWith('missense'))info.push('CEBPA missense alone does not confer ELN 2027-IC favorable risk.');
+    if(pct('RUNX1')>0&&!icc)info.push('RUNX1 is not MR-defining in this framework. Assess ELN-IC risk separately.');
+    const prior=['MDS','MDS/MPN'].includes(val('prior'));
+    const qual=[];
+    if(val('tx')==='Yes')qual.push(who?'post cytotoxic therapy':'therapy-related');
+    if(val('pred')==='Yes')qual.push('genetic predisposition');
+    if(prior&&b>=20&&!who){
+      if(val('old')==='Yes')qual.push('progressed from '+val('prior'));
+      else info.push('Antecedent disease qualifier withheld. Verify pathology confirmation >3 months earlier.');
+    }
+    const done=dx=>({dx:[dx,...qual].join(', '),info});
+    if(!yes('resolved'))return hold('Complete the integrated review below before generating a designation.');
+    if(r!=='None qualifying'){
+      if(r===otherC&&!who)return hold('This CEBPA pattern does not qualify by itself. Review other categories.');
+      if(icc&&r.startsWith('NUP98'))return hold('Verify the specific ICC rare recurring fusion and partner manually.');
+      const threshold=r==='BCR::ABL1'?20:who?(r.startsWith('CEBPA')?20:0):icc?10:5;
+      if(b<threshold)return hold('Below the '+threshold+'% threshold for this lesion. Review the underlying neoplasm manually.');
+      if(who&&!threshold){
+        info.push('Confirm increased blasts and concordance of the genetic lesion with the disease phenotype.');
+        if(!b)return hold('No blasts recorded. Manual review required.');
+      }
+      const lesion=who&&r.startsWith('CEBPA')?'CEBPA mutation':r;
+      return done(r==='PML::RARA'?'Acute promyelocytic leukemia with PML::RARA':'AML with '+lesion);
+    }
+    if(b<20&&!yes('mdsEvidence'))return hold('Confirm unexplained cytopenia and independent disease criteria. Blast count alone is insufficient.');
+    if(icc&&prior&&val('prior')==='MDS/MPN'&&b<20)return hold('Review antecedent MDS/MPN and progression manually.');
+    if(cam&&a>=10&&state==='Indeterminate'&&has('Complex karyotype (check framework definition)'))return hold('Review complex karyotype and TP53 allelic evidence together before assigning integrated status.');
+    const mr=genes.filter(g=>(icc||g!=='RUNX1')&&(cam?pct(g)>=10:pct(g)>0));
+    const k=cy.filter(([_,mask],j)=>yes('k'+j)&&mask.includes(f[0])).map(x=>x[0]);
+    if(yes('five')&&(!has('del(5q)')||has('Complex karyotype (check framework definition)')||has('−7 or del(7q)')))return hold('Reconcile del(5q) eligibility with the karyotype.');
+    if(has('del(17p)')&&val('del')!=='Yes'&&a!==null)return hold('Reconcile conflicting 17p deletion entries.');
+    if(val('del')==='Yes'&&!has('del(17p)'))return hold('Document the 17p deletion in cytogenetics or review focal findings manually.');
+    if(mr.length)info.push('MR genes meeting this framework’s rule · '+mr.join(', '));
+    if(k.length)info.push('MR cytogenetics for AML review · '+k.join(', '));
+    if(a!==null&&cam)info.push('TP53 · '+state+'. Check allelic context and any competing lesion.');
+    if(cam){
+      const special=[];
+      if(state.includes('biallelic'))special.push('biallelic TP53 inactivation');
+      else if(a>=10&&b>=20)special.push(state==='Monoallelic'?'monoallelic TP53 mutation':'TP53 mutation, allelic state indeterminate');
+      if(val('ub')==='Yes')special.push('UBTF tandem duplication');
+      if(val('dd')==='Yes')special.push('DDX41 mutation');
+      if(special.length){
+        if(b<5&&val('dd')==='Yes'&&!yes('ddm'))return hold('DDX41 below 5% blasts requires unexplained cytopenia and MDS morphology.');
+        if(b<20&&a>=10&&!state.includes('biallelic'))special.push('TP53 mutation ('+state.toLowerCase()+')');
+        return done((b>=20?'AML':state.includes('biallelic')?'Myeloid neoplasm':'MDS')+' with '+special.join(' and '));
+      }
+    }
+    const overlap=icc&&b>=10&&b<20;
+    if(b>=20||overlap){
+      const prefix=overlap?'MDS/AML':'AML';
+      if(icc&&a>10)return done(prefix+' with mutated TP53');
+      if(who&&(prior||mr.length||k.length))return done('AML, myelodysplasia-related'+(mr.length?' ('+mr.join(', ')+')':''));
+      if(mr.length)return done(prefix+' with myelodysplasia-related gene mutations ('+mr.join(', ')+')');
+      if(k.length)return done(prefix+' with myelodysplasia-related cytogenetic abnormalities');
+      if(who)return hold('Select the differentiation-defined AML type in the WHO catalogue.');
+      return done(prefix+', NOS');
+    }
+    if(!val('rods'))return hold('Record Auer rod status before MDS subclassification.');
+    if(icc&&p>=1&&p<2&&!ib&&!val('repeat'))return hold('Review repeat blood blast counts before assigning the ICC subgroup.');
+    if(!cam&&a!==null){
+      if(who&&val('integrated').startsWith('Meets WHO'))return done('MDS with biallelic TP53 inactivation');
+      if(icc&&val('integrated').startsWith('Meets ICC'))return done('MDS with mutated TP53');
+      if(val('integrated')!=='Neither')return hold('Review framework-specific TP53 criteria.');
+    }
+    if(cam){
+      if(yes('hypo'))qual.push('hypoplastic');
+      if(['MF-2','MF-3'].includes(val('fib')))qual.push('fibrotic ('+val('fib')+')');
+    }
+    if(who&&ib){
+      if(['MF-2','MF-3'].includes(val('fib')))return hold('Review MDS with fibrosis in the WHO catalogue.');
+      return done('MDS with increased blasts-'+(m>=10||p>=5||val('rods')==='Yes'?2:1));
+    }
+    if(icc&&(ib||(p>=1&&val('repeat')==='Yes')))return val('rods')==='Yes'&&m<5&&p<2?hold('Review isolated Auer rods manually.'):done('MDS with excess blasts');
+    const base=alt&&yes('alt')?'MDS/AML':ib?'MDS with increased blasts':'MDS with low blasts';
+    if(yes('five'))return done(cam?base+' and del(5q)':icc?'MDS with del(5q)':'MDS with low blasts and isolated del(5q)');
+    if(cam&&yes('der')&&!has('Complex karyotype (check framework definition)'))return done(base+' and der(1;7)(q10;p10)');
+    if(has('del(5q)')&&!yes('five'))return hold('Review del(5q) eligibility and competing subtypes manually.');
+    if(pct('SF3B1')>0&&!has('Complex karyotype (check framework definition)')&&!has('−7 or del(7q)')&&(who||pct('SF3B1')>=10&&(ib||!pct('RUNX1')))){
+      if(who&&pct('SF3B1')<5)return hold('Review SF3B1 eligibility manually.');
+      return done(cam?base+' and SF3B1 mutation':icc?'MDS with mutated SF3B1':'MDS with low blasts and SF3B1 mutation');
+    }
+    if(cam&&a>=10)return done(base+(state==='Monoallelic'?' and monoallelic TP53 mutation':' and TP53 mutation, allelic state indeterminate'));
+    if(who&&yes('hypo'))return done('Hypoplastic MDS');
+    if(icc)return hold('Review MDS, NOS morphology and cytogenetic exclusions manually.');
+    if(who&&pct('rs')>=15)return hold('Review ring sideroblasts and the WHO low-blast designation manually.');
+    return done(cam?base+', NOS':base);
+  }
+  field('cyto','der','der(1;7)(q10;p10)',true);
+  function active(){return val('fw')!=='classic'}
+  function refresh(){
+    el('classic').hidden=active();
+    el('guided').hidden=!active();
+    for(const id of ['ma','other'])el(id).hidden=val('family')!==id;
+    if(!active())return;
+    const result=assess();
+    el('accept').disabled=!result.dx;
+    if(!result.dx)el('accept').checked=false;
+    el('preview').classList.toggle('hold',!result.dx);
+    el('preview').textContent=[names[val('fw')],result.dx||result.reason,...result.info].join('\n');
+  }
+  function findings(){
+    if(!active()||!line()||val('family')!=='ma')return [];
+    const result=['Blast percentage: BM '+val('mar')+'%, PB '+val('per')+'%'];
+    if(val('rods'))result.push('Auer rods: '+val('rods'));
+    const parts=['Erythroid','Granulocytic','Megakaryocytic'].flatMap((name,i)=>val('d'+i)?[name+' '+val('d'+i)+'%']:[]);
+    if(parts.length)result.push('Dysplasia: '+parts.join(', '));
+    if(val('rs'))result.push('Ring sideroblasts: '+val('rs')+'%');
+    if(val('flow'))result.push('MDS flow assessment: '+val('flow'));
+    const variants=genes.filter(g=>pct(g)>0).map(g=>g+' '+val(g)+'%');
+    for(const id of ['p1','p2'])if(pct(id)>0)variants.push('TP53 '+val(id)+'%');
+    if(pct('dv')>0)variants.push('DDX41 '+val('dv')+'%');
+    if(variants.length)result.push('Reported VAFs: '+variants.join(', '));
+    if(pct('p1')>0){
+      result.push('17p deletion: '+(val('del')||'unknown')+', CN-LOH: '+(val('loh')||'unknown'));
+      if(val('fw')==='cam')result.push('TP53 genetic evidence (CAM): '+alleles());
+    }
+    return result;
+  }
+  function invalidate(){
+    for(const id of ['output','dxOutput'])el(id).value='';
+    for(const id of ['status','dxStatus'])el(id).textContent='';
+  }
+  function change(e){
+    if(e.target.id!=='accept')el('accept').checked=false;
+    if(!['resolved','accept'].includes(e.target.id))el('resolved').checked=false;
+    if(e.target.id==='fw'){menu();otherFields()}
+    if(e.target.id==='entity')otherFields();
+    invalidate();refresh();
+  }
+  el('review').addEventListener('input',change);
+  el('review').addEventListener('change',change);
+  el('classic').addEventListener('input',e=>{
+    if(e.target.id==='histFilter')return;
+    if(e.target.name==='histType'&&!e.target.value.includes('(AML-MR)'))
+      document.querySelectorAll('[name=amlMr]').forEach(x=>x.checked=false);
+    invalidate();
+  });
+  function reset(){
+    el('review').querySelectorAll('input').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});
+    el('review').querySelectorAll('select').forEach(x=>x.selectedIndex=0);
+    el('review').querySelectorAll('details').forEach(x=>x.open=false);
+    menu();otherFields();refresh();invalidate();
+    el('histFilter').value='';
+    el('histFilter').dispatchEvent(new Event('input'));
+  }
+  function line(){
+    if(!active()||!yes('accept'))return '';
+    const {dx}=assess();
+    return dx?dx+' ['+names[val('fw')]+']':'';
+  }
+  function ready(){
+    if(!active()||line())return true;
+    invalidate();refresh();
+    el('status').textContent=el('dxStatus').textContent='Review and confirm the guided designation before generation.';
+    el('preview').scrollIntoView({block:'center'});
+    return false;
+  }
+  menu();refresh();
+  return {line,ready,reset,active,findings};
+})();
+
     function buildHistologicType(){
+      if(myeloid.active())return myeloid.line();
+      const label=classicType();
+      return label?label+' [WHO-HAEM5]':'';
+    }
+    function classicType(){
       const base = selectedRadio("histType");
       if (!base) return "";
       // SM-AHN: optional associated neoplasm specifier
@@ -961,7 +1319,7 @@ function buildOutput(){
       const bxSite  = checkedValues("bxSite");
 
       const hist = buildHistologicType();
-      const amlMr = checkedValues("amlMr");
+      const amlMr = !myeloid.active() && hist.includes("(AML-MR)") ? checkedValues("amlMr") : [];
 
       const lines = [];
       lines.push("Bone Marrow Synoptic Case Summary");
@@ -996,6 +1354,7 @@ function buildOutput(){
         }
         lines.push("Histologic type:");
         lines.push(`- ${histLine}`);
+        myeloid.findings().forEach(item=>lines.push("- "+item));
         lines.push("");
       } else {
         lines.push("Histologic type:");
@@ -1032,6 +1391,7 @@ function buildOutput(){
     }
 
     function clearAll(){
+      myeloid.reset();
       $$('input[type="checkbox"]').forEach(i => i.checked = false);
       $$('input[type="radio"]').forEach(i => i.checked = false);
       $$('input[type="text"]').forEach(i => i.value = "");
@@ -1070,6 +1430,7 @@ function buildOutput(){
     });
 
     $("#btnGenDx").addEventListener("click", () => {
+      if(!myeloid.ready())return;
   const { text, missing } = buildDiagnosis();
   $("#dxOutput").value = sanitizeReport(text);
   if (missing.length){
@@ -1153,6 +1514,7 @@ $("#btnClearDx")?.addEventListener("click", () => {
 
 
 $("#btnGen").addEventListener("click", () => {
+      if(!myeloid.ready())return;
       const { text, missing } = buildOutput();
       $("#output").value = sanitizeReport(text);
 
@@ -1185,3 +1547,4 @@ $("#btnGen").addEventListener("click", () => {
 <footer class="pathsuite-footer"> 2026 Dr. Qianghua Zhou. All rights reserved.</footer>
 </body>
 </html>
+
