@@ -44,4 +44,37 @@ with sync_playwright() as pw:
  js('clearAll()')
  assert js("dysEntries.every(e=>!v(e.dataset.dys+'Extent')&&!v(e.dataset.dys+'Pct'))")
  assert not errors,errors
+ js('clearAll()')
+ for root,n in zip(roots,[20,10,9.9,30,0,10]):enter(root,str(n))
+ initial=report()
+ assert js("dysFramework.value")=='who'
+ assert '2 of 3' in t.inner_text('#aspDysSummary')
+ t.select_option('#dysFramework','cam')
+ assert '1 of 3' in t.inner_text('#aspDysSummary')
+ assert '2 of 3' in t.inner_text('#bxDysSummary')
+ assert report()==initial
+ t.select_option('#dysFramework','icc')
+ assert 'micromegakaryocytes' in t.inner_text('#dysCaveat')
+ assert '2 of 3' in t.inner_text('#aspDysSummary')
+ assert report()==initial
+ t.select_option('#dysFramework','cam')
+ for n in [0,9.9,10,29.99,30,100]:
+  enter('aspMkDys',str(n))
+  assert ('Meets numerical' in t.inner_text('[data-dys=aspMkDys] .dysReadout'))==(n>=30)
+ def pick(root,i):t.locator('[data-dys="'+root+'"] input[type=radio]').nth(i).evaluate('e=>e.click()')
+ pick('aspMkDys',2)
+ assert '1 of 3' in t.inner_text('#aspDysSummary')
+ pick('aspMkDys',4)
+ pick('aspMyeDys',5)
+ assert '1 of 1' in t.inner_text('#aspDysSummary')
+ t.locator('[data-pill-single=aspQuality][value="are hemodilute"]').evaluate('e=>e.click()')
+ assert 'No assessable' in t.inner_text('#aspDysSummary')
+ assert '2 of 3' in t.inner_text('#bxDysSummary')
+ js('clearAll()')
+ assert js("dysFramework.value")=='who'
+ assert 'No assessable' in t.inner_text('#bxDysSummary')
+ for width in [375,1440]:
+  t.set_viewport_size(dict(width=width,height=850))
+  assert js("document.getElementById('dysPanel').scrollWidth<=document.getElementById('dysPanel').clientWidth")
+ assert not errors,errors
  print('passed')
