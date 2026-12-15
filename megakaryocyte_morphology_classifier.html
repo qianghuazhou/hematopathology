@@ -161,13 +161,13 @@ function suggestFromText(){
   if(has(t,['sheets'])) setv('distribution','sheets');
   if(has(t,['large','giant'])) setv('size','large / giant mature');
   if(has(t,['small dwarf','dwarf'])) setv('size','small / dwarf');
-  if(has(t,['micromegakaryocyte','micromegakaryocytes'])) {setv('size','micromegakaryocytes'); setv('micro','yes');}
+  if(has(t,['micromegakaryocyte','micromegakaryocytes']) && !/\b(no|without|absent)\s+micromegakaryocytes?\b/.test(t)) {setv('size','micromegakaryocytes'); setv('micro','yes');}
   if(has(t,['multilobated'])) setv('nuclei','multilobated mature');
   if(has(t,['staghorn','hyperlobulated'])) setv('nuclei','staghorn / hyperlobulated');
   if(has(t,['cloud-like','cloud like','bulbous'])) setv('nuclei','bulbous / cloud-like');
   if(has(t,['hypolobated','hypolobation'])) setv('nuclei','hypolobated');
-  if(has(t,['separated nuclear lobes','widely separated lobes'])) {setv('nuclei','separated nuclear lobes'); setv('seplobes','yes');}
-  if(has(t,['hyperchromatic'])) {setv('nuclei','hyperchromatic irregular'); setv('hyperchrom','yes');}
+  if(has(t,['separated nuclear lobes','widely separated lobes']) && !/\b(no|without|absent)\s+separated nuclear lobes\b/.test(t)) {setv('nuclei','separated nuclear lobes'); setv('seplobes','yes');}
+  if(has(t,['hyperchromatic']) && !/\b(no|without|absent)\s+hyperchromatic/.test(t)) {setv('nuclei','hyperchromatic irregular'); setv('hyperchrom','yes');}
   if(has(t,['abundant granular','platelet-like cytoplasm','platelet like cytoplasm'])) setv('cyto','abundant granular platelet-like');
   if(has(t,['hypogranular'])) setv('cyto','hypogranular');
   if(has(t,['no micromegakaryocytes','without micromegakaryocytes'])) setv('micro','no');
@@ -248,22 +248,35 @@ function classify(){
   if(trigger==='thrombocytosis') {add(scores,'ET',1,'thrombocytosis context'); add(scores,'prePMF',1,'thrombocytosis may occur in pre-PMF');}
 
   const labels={Normal:'Normal megakaryocyte morphology',Reactive:'Reactive / compensatory megakaryocytic change',MDS:'Abnormal: MDS-type megakaryocytic dysplasia',ET:'Abnormal: essential thrombocythemia-like megakaryocyte pattern',prePMF:'Abnormal: pre-fibrotic primary myelofibrosis-like pattern',fibPMF:'Abnormal: fibrotic-stage PMF / post-MPN myelofibrosis-like pattern',PV:'Abnormal: polycythemia vera-like megakaryocyte pattern',CML:'Abnormal: CML-like dwarf megakaryocyte pattern',MPNU:'Abnormal: MPN-unclassifiable / advanced atypical pattern'};
-  const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
-  const top=sorted[0], second=sorted[1];
-  let confidence='Low'; if(top[1]>=8 && top[1]-second[1]>=3) confidence='High'; else if(top[1]>=5) confidence='Moderate';
+  const eligible={
+    Normal: mkcount==='normal' && (nuclei==='multilobated mature'||maturation==='predominantly mature'||maturation==='full maturation spectrum') && micro!=='yes' && seplobes!=='yes' && hyperchrom!=='yes' && distribution!=='dense tight clusters',
+    Reactive: (mkcount==='increased'||mkcount==='markedly increased') && (nuclei==='multilobated mature'||nuclei==='pleomorphic mature'||maturation==='predominantly mature') && micro!=='yes' && distribution!=='dense tight clusters',
+    MDS: micro==='yes'||size==='micromegakaryocytes'||seplobes==='yes'||nuclei==='separated nuclear lobes'||maturation==='dysplastic'||(nuclei==='hypolobated'&&cyto==='hypogranular'),
+    ET: (size==='large / giant mature'||nuclei==='staghorn / hyperlobulated') && distribution!=='dense tight clusters' && (fibrosis===null||fibrosis<=1),
+    prePMF: (nuclei==='bulbous / cloud-like'||nuclei==='hyperchromatic irregular'||hyperchrom==='yes') && distribution==='dense tight clusters' && (fibrosis===0||fibrosis===1),
+    fibPMF: fibrosis!==null && fibrosis>=2 && (distribution==='dense tight clusters'||nuclei==='bulbous / cloud-like'||nuclei==='hyperchromatic irregular'||hyperchrom==='yes'),
+    PV: cellularity==='panmyelosis' && (nuclei==='pleomorphic mature'||size==='variable'||nuclei==='multilobated mature'),
+    CML: size==='small / dwarf'||nuclei==='dwarf hyposegmented',
+    MPNU: (nuclei==='hyperchromatic irregular'||hyperchrom==='yes'||distribution==='sheets') && fibrosis!==null&&fibrosis>=2
+  };
+  const observed=['mkcount','maturation','distribution','size','nuclei','cyto','micro','seplobes','hyperchrom','cellularity','gran','ery','fibrosis'].filter(id=>v(id)!=='').length;
+  const sorted=Object.entries(scores).filter(([key])=>eligible[key]).sort((a,b)=>b[1]-a[1]);
+  const top=sorted[0]||['Indeterminate',0], second=sorted[1]||['Indeterminate',0];
+  const evidence=observed<3?'Insufficient structured morphology':(top[0]==='Indeterminate'?'No specific pattern established':(second[1]>=top[1]-2?'Overlapping patterns':'Morphologic pattern suggested')); const confidence='Unvalidated heuristic'; labels.Indeterminate='Indeterminate megakaryocyte morphology';
   let gate='Indeterminate';
   if(top[0]==='Normal') gate='Normal'; else if(top[0]==='Reactive') gate='Probably reactive / non-neoplastic'; else gate='Abnormal myeloid-pattern morphology';
   const caution=(v('adequacy')==='limited'?'Limited specimen; interpret cautiously. ':'')+(v('driver')==='BCR::ABL1 fusion'?'BCR::ABL1-positive disease requires integrated CML assessment. ':'')+(fibrosis===null?'Fibrosis grade not assessed. ':'');
   const cls=top[0]==='Normal'?'good':top[0]==='Reactive'?'warn':'bad';
   const reasonText=(reasons[top[0]]||[]).map(x=>`<span class="pill">${x}</span>`).join('');
   el('result').className='result '+cls;
-  el('result').innerHTML=`<div class="dx">${labels[top[0]]}</div><div class="score">First decision: ${gate} | Confidence: ${confidence}</div><div class="score">Scores: ${sorted.map(x=>x[0]+': '+x[1]).join(' · ')}</div><div style="margin-top:10px">${reasonText || '<span class="small">No strong morphology pattern selected.</span>'}</div>`;
+  el('result').innerHTML=`<div class="dx">${labels[top[0]]}</div><div class="score">First decision: ${gate} | ${evidence}</div><div class="score">Heuristic scores: ${sorted.map(x=>x[0]+': '+x[1]).join(' · ')}</div><div style="margin-top:10px">${reasonText || '<span class="small">No strong morphology pattern selected.</span>'}</div>`;
   const abnormalLine=(top[0]==='Normal')?'No specific myeloid neoplasm-type megakaryocyte pattern is identified by the selected morphology.':(top[0]==='Reactive')?'Findings are more suggestive of reactive/compensatory thrombopoiesis than a specific myeloid neoplasm pattern by morphology alone.':'The abnormal megakaryocyte morphology most closely matches: '+labels[top[0]].replace('Abnormal: ','')+'.';
-  const report=`MEGAKARYOCYTE MORPHOLOGY ASSESSMENT\n\nFree-text description:\n${v('freeText').trim() || '[No free-text description entered.]'}\n\nClassification:\n${labels[top[0]]}\nFirst decision: ${gate}\nConfidence: ${confidence}\n\nInterpretation:\n${abnormalLine}\n\nKey supportive features:\n${(reasons[top[0]]||[]).map(x=>'– '+x).join('\n') || '– No dominant feature selected.'}\n\nScore summary:\n${sorted.map(x=>x[0]+': '+x[1]).join('; ')}\n\nSuggested report wording:\n${suggestedWording(top[0])}\n\nNote: This tool supports morphology pattern recognition only. Final classification requires integration with CBC, peripheral smear, marrow cellularity, fibrosis grade, iron stain as relevant, BCR::ABL1, JAK2/CALR/MPL, cytogenetics, NGS and clinical context.`;
+  const report=`MEGAKARYOCYTE MORPHOLOGY ASSESSMENT\n\nFree-text description:\n${v('freeText').trim() || '[No free-text description entered.]'}\n\nFramework: ${v('framework')}\nMolecular context: ${v('driver')||'Not provided'}\nSpecimen adequacy: ${v('adequacy')}\nClassification:\n${labels[top[0]]}\nFirst decision: ${gate}\nEvidence: ${evidence}\n\nInterpretation:\n${abnormalLine}\n\nKey supportive features:\n${(reasons[top[0]]||[]).map(x=>'– '+x).join('\n') || '– No dominant feature selected.'}\n\nScore summary:\n${sorted.map(x=>x[0]+': '+x[1]).join('; ')}\n\nSuggested report wording:\n${suggestedWording(top[0])}\n\nLimitations:\n${caution||'Morphology alone is not diagnostic.'}\n\nNote: This tool supports morphology pattern recognition only. Final classification requires integration with CBC, peripheral smear, marrow cellularity, fibrosis grade, iron stain as relevant, BCR::ABL1, JAK2/CALR/MPL, cytogenetics, NGS and clinical context.`;
   el('report').textContent=report;
 }
 function suggestedWording(key){
   const map={
+    Indeterminate:'The selected findings are insufficient to establish a specific megakaryocytic morphologic pattern. Correlation with the complete marrow assessment and ancillary studies is required.',
     Normal:'Megakaryocytes are present in normal numbers and show appropriate maturation with predominantly mature multilobated forms. No significant clustering, micromegakaryocytes, hypolobated forms, separated nuclear lobes, hyperchromatic atypia or overt dysplastic features are identified.',
     Reactive:'Megakaryocytes are increased and show predominantly mature morphology without significant cytologic atypia or abnormal tight clustering. The findings favour reactive/compensatory thrombopoiesis in the appropriate clinical context.',
     MDS:'Megakaryocytes show dysplastic features, including micromegakaryocytic and/or hypolobated forms and/or separated nuclear lobes. Correlation with other lineage dysplasia, cytopenias, cytogenetic and molecular findings is required for classification.',
