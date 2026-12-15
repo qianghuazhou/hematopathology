@@ -57,8 +57,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
   </div>
 
   <div class="card">
-    <h2>2. Structured morphology</h2>
+    <h2>2. Structured morphology</h2><p class="sub"><strong>Framework:</strong> WHO-HAEM5 / ICC 2022 (current diagnostic standards); CAM 2026 (proposed recommendations). Morphology is descriptive and supportive, not a standalone disease diagnosis.</p>
     <p class="sub">Describe number, maturation, cytology, clustering and marrow context. Classification is based on these features.</p>
+    <div class="row3">
+      <div><label>Interpretive framework</label><select id="framework"><option value="WHO-HAEM5">WHO-HAEM5</option><option value="ICC 2022">ICC 2022</option><option value="CAM 2026 (proposed)">CAM 2026 (proposed)</option></select></div>
+      <div><label>Driver mutation / molecular context</label><select id="driver"><option value="">Not provided</option><option>JAK2 mutation</option><option>CALR mutation</option><option>MPL mutation</option><option>BCR::ABL1 fusion</option><option>Other clonal myeloid finding</option><option>No driver identified</option></select></div>
+      <div><label>Specimen adequacy</label><select id="adequacy"><option value="adequate">Adequate</option><option value="limited">Limited / suboptimal</option></select></div>
+    </div>
     <div class="row3">
       <div><label>Megakaryocyte number</label><select id="mkcount"><option value="">Not specified</option><option>normal</option><option>increased</option><option>markedly increased</option><option>decreased</option></select></div>
       <div><label>Maturation pattern</label><select id="maturation"><option value="">Not specified</option><option>predominantly mature</option><option>full maturation spectrum</option><option>left shifted / immature</option><option>dysplastic</option></select></div>
@@ -81,7 +86,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
       <div><label>Erythroid proliferation</label><select id="ery"><option value="">Not specified</option><option value="yes">Present</option><option value="no">Absent/decreased</option></select></div>
     </div>
     <div class="row3">
-      <div><label>Reticulin fibrosis</label><select id="fibrosis"><option value="0">MF-0 / none</option><option value="1">MF-1</option><option value="2">MF-2</option><option value="3">MF-3</option></select></div>
+      <div><label>Reticulin fibrosis</label><select id="fibrosis"><option value="">Not assessed</option><option value="0">MF-0 / none</option><option value="1">MF-1</option><option value="2">MF-2</option><option value="3">MF-3</option></select></div>
       <div><label>Osteosclerosis</label><select id="osteo"><option value="">Not specified</option><option value="no">Absent</option><option value="yes">Present</option></select></div>
       <div><label>Intrasinusoidal hematopoiesis / MKs</label><select id="intra"><option value="">Not specified</option><option value="no">Absent</option><option value="yes">Present</option></select></div>
     </div>
@@ -108,7 +113,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <aside>
   <div class="card"><h2>Classification Result</h2><div id="result" class="result"><div class="dx">Awaiting input</div><div class="score">Describe morphology, select structured features, then classify.</div></div></div>
   <div class="card"><h2>Generated Report Text</h2><div id="report" class="mono">Report text will appear here.</div></div>
-  <div class="card"><h2>Decision Categories</h2>
+  <div class="card"><h2>Decision Categories</h2><p class="ref">CAM 2026 is a proposed classification framework, not a replacement for current WHO-HAEM5/ICC diagnostic criteria. Scores are heuristic pattern matches, not validated probabilities or diagnostic confidence.</p>
     <table><thead><tr><th>First decision</th><th>Second decision if abnormal</th></tr></thead><tbody>
       <tr><td>Normal morphology</td><td>No specific myeloid disorder pattern identified</td></tr>
       <tr><td>Reactive / compensatory change</td><td>Correlate with platelet count, bleeding, inflammation, infection, splenomegaly, ITP</td></tr>
@@ -117,7 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
     </tbody></table>
     <p class="ref">Final diagnosis requires CBC, smear, marrow cellularity, fibrosis grade, iron stain as relevant, BCR::ABL1, JAK2/CALR/MPL, cytogenetics, NGS and clinical context.</p>
   </div>
-  <div class="card"><h2>Quick Pattern Cheat Sheet</h2>
+  <div class="card"><h2>Quick Pattern Cheat Sheet</h2><p class="ref">Patterns overlap. MF-2/3 alone does not distinguish primary from post-ET/post-PV myelofibrosis; clinical history and molecular findings are essential.</p>
     <table><thead><tr><th>Pattern</th><th>Favours</th></tr></thead><tbody>
       <tr><td>Normal number; mature multilobated forms; scattered singly; abundant granular cytoplasm; no atypia</td><td>Normal</td></tr>
       <tr><td>Increased mature MKs without significant atypia; appropriate/increased thrombocytogenic forms; no tight clusters</td><td>Reactive thrombopoiesis / ITP-type response</td></tr>
@@ -131,7 +136,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
   </div>
 </aside>
 </div>
-</main>
+<div class="card"><h2>Classification reference and safeguards</h2><p>CAM 2026: Arber et al., <em>Blood</em>, published December 11, 2026. <a href="https://doi.org/10.1182/blood.2026036595" target="_blank" rel="noopener">DOI: 10.1182/blood.2026036595</a>. The CAM framework is proposed; confirm entity-specific criteria against the full publication. Morphologic patterns are non-specific and must be integrated with CBC, peripheral smear, fibrosis, cytogenetics and molecular results. Do not use this tool alone to diagnose MDS, ET, PV, pre-PMF, overt PMF or CML.</p></div></main>
 <script>
 function el(id){return document.getElementById(id)}
 function v(id){return el(id).value}
@@ -186,7 +191,7 @@ function classify(){
   const scores={Normal:0,Reactive:0,MDS:0,ET:0,prePMF:0,fibPMF:0,PV:0,CML:0,MPNU:0};
   const mkcount=v('mkcount'), maturation=v('maturation'), distribution=v('distribution'), size=v('size'), nuclei=v('nuclei'), cyto=v('cyto');
   const micro=v('micro'), seplobes=v('seplobes'), hyperchrom=v('hyperchrom'), emper=v('emper'), thromboforms=v('thromboforms'), trigger=v('trigger');
-  const cellularity=v('cellularity'), gran=v('gran'), ery=v('ery'), fibrosis=parseInt(v('fibrosis')), osteo=v('osteo'), intra=v('intra'), vascular=v('vascular');
+  const cellularity=v('cellularity'), gran=v('gran'), ery=v('ery'), fibrosis=v('fibrosis')===''?null:Number(v('fibrosis')), osteo=v('osteo'), intra=v('intra'), vascular=v('vascular');
 
   // Normal/reactive/dysplastic gate
   if(mkcount==='normal') add(scores,'Normal',2,'normal megakaryocyte number');
@@ -233,7 +238,7 @@ function classify(){
   if(gran==='no' && fibrosis===0) add(scores,'ET',1,'absence of granulocytic proliferation');
   if(ery==='yes') add(scores,'PV',2,'erythroid proliferation');
   if(ery==='no') add(scores,'prePMF',1,'decreased erythropoiesis');
-  if(fibrosis>=2) {add(scores,'fibPMF',4,'MF-2/3 fibrosis'); add(scores,'MPNU',1,'advanced fibrosis may obscure precise MPN subtype');}
+  if(fibrosis!==null && fibrosis>=2) {add(scores,'fibPMF',4,'MF-2/3 fibrosis'); add(scores,'MPNU',1,'advanced fibrosis may obscure precise MPN subtype');}
   if(fibrosis===1) add(scores,'prePMF',1,'MF-1 fibrosis supports pre-PMF if other features fit');
   if(osteo==='yes') add(scores,'fibPMF',2,'osteosclerosis');
   if(intra==='yes') add(scores,'fibPMF',2,'intrasinusoidal hematopoiesis/megakaryocytes');
@@ -248,6 +253,7 @@ function classify(){
   let confidence='Low'; if(top[1]>=8 && top[1]-second[1]>=3) confidence='High'; else if(top[1]>=5) confidence='Moderate';
   let gate='Indeterminate';
   if(top[0]==='Normal') gate='Normal'; else if(top[0]==='Reactive') gate='Probably reactive / non-neoplastic'; else gate='Abnormal myeloid-pattern morphology';
+  const caution=(v('adequacy')==='limited'?'Limited specimen; interpret cautiously. ':'')+(v('driver')==='BCR::ABL1 fusion'?'BCR::ABL1-positive disease requires integrated CML assessment. ':'')+(fibrosis===null?'Fibrosis grade not assessed. ':'');
   const cls=top[0]==='Normal'?'good':top[0]==='Reactive'?'warn':'bad';
   const reasonText=(reasons[top[0]]||[]).map(x=>`<span class="pill">${x}</span>`).join('');
   el('result').className='result '+cls;
