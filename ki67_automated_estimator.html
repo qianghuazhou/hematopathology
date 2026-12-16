@@ -194,7 +194,7 @@
       <div class="big" id="bigBracket">—</div>
       <button class="green" onclick="copyReport()">Copy report</button>
       <button class="blue" onclick="downloadOverlay()">Download overlay image</button>
-      <button onclick="downloadCSV()">Export CSV</button>
+      
     </div>
 
     <div class="card">
@@ -224,7 +224,7 @@
 <p class="small">Independent from the pixel estimator. Mark tumor nuclei individually; use the wheel to zoom, drag in Pan mode, and use rectangle selection to remove groups of markers. Counts are not saved to a server.</p>
 <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
 <button type="button" id="mcPositive">Positive nucleus (P)</button><button type="button" id="mcNegative">Negative nucleus (N)</button><button type="button" id="mcErase">Erase (E)</button><button type="button" id="mcPan">Pan (H)</button><button type="button" id="mcSelect">Rectangle select (S)</button>
-<button type="button" id="mcUndo">Undo</button><button type="button" id="mcRedo">Redo</button><button type="button" id="mcDelete">Delete selected</button><button type="button" id="mcFit">Fit view</button><button type="button" id="mcCsv">Export cell counts CSV</button>
+<button type="button" id="mcUndo">Undo</button><button type="button" id="mcRedo">Redo</button><button type="button" id="mcDelete">Delete selected</button><button type="button" id="mcFit">Fit view</button>
 </div>
 <p id="mcStatus" role="status" aria-live="polite">Mode: Positive</p>
 <div class="stat"><span>Positive tumor nuclei</span><b id="mcPos">0</b></div>
