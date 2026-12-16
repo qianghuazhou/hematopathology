@@ -219,6 +219,22 @@
       </div>
     </div>
   </section>
+<section class="card" id="manualCounter" style="grid-column:1/-1">
+<h2>4. Manual cell-based Ki-67 counting (review mode)</h2>
+<p class="small">Independent from the pixel estimator. Mark tumor nuclei individually; use the wheel to zoom, drag in Pan mode, and use rectangle selection to remove groups of markers. Counts are not saved to a server.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<button type="button" id="mcPositive">Positive nucleus (P)</button><button type="button" id="mcNegative">Negative nucleus (N)</button><button type="button" id="mcErase">Erase (E)</button><button type="button" id="mcPan">Pan (H)</button><button type="button" id="mcSelect">Rectangle select (S)</button>
+<button type="button" id="mcUndo">Undo</button><button type="button" id="mcRedo">Redo</button><button type="button" id="mcDelete">Delete selected</button><button type="button" id="mcFit">Fit view</button><button type="button" id="mcCsv">Export cell counts CSV</button>
+</div>
+<p id="mcStatus" role="status" aria-live="polite">Mode: Positive</p>
+<div class="stat"><span>Positive tumor nuclei</span><b id="mcPos">0</b></div>
+<div class="stat"><span>Negative tumor nuclei</span><b id="mcNeg">0</b></div>
+<div class="stat"><span>Manually counted Ki-67 index</span><b id="mcPercent">—</b></div>
+<div style="position:relative;overflow:hidden;border:1px solid #d1d5db;border-radius:8px;background:#eee;touch-action:none;height:520px" id="mcViewport">
+<canvas id="mcCanvas" style="display:block;width:100%;height:100%;max-height:none;object-fit:fill;border:0;touch-action:none" aria-label="Manual nucleus annotation image"></canvas>
+</div>
+<p class="small">Shortcuts P/N/E/H/S, Ctrl/Cmd+Z undo, Ctrl/Cmd+Y redo, Delete removes selected. For clinical use, annotate only evaluable tumor nuclei; review remains essential.</p>
+</section>
 </main>
 
 <script>
@@ -426,5 +442,6 @@ syncLabels();
 updateReport();
 </script>
 <div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
+<script src="js/ki67-manual-counter.js"></script>
 </body>
 </html>
