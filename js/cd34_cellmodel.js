@@ -349,10 +349,26 @@
       for (let i = 0; i < N; i++) bm[i] = dmask[i] && !rm0.own[i] && !vesselPix[i] ? 1 : 0;
       const open = morph(morph(bm, w, h, 1, false), w, h, 1, true);
       const cc = components(open, w, h);
-      const A = new Float64Array(cc.n + 1);
-      for (let i = 0; i < N; i++) if (cc.lab[i]) A[cc.lab[i]]++;
+      const vNear = p.vesselAuto ? morph(vesselPix, w, h, 6, true) : new Uint8Array(N);
+      const M = new Float64Array((cc.n + 1) * 6), bb = new Int32Array((cc.n + 1) * 4).fill(-1), dsum = new Float64Array(cc.n + 1), nearV = new Float64Array(cc.n + 1);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x, l = cc.lab[i]; if (!l) continue;
+        const o = l * 6; M[o]++; M[o + 1] += y; M[o + 2] += x; M[o + 3] += y * y; M[o + 4] += x * x; M[o + 5] += x * y;
+        dsum[l] += dab[i]; if (vNear[i]) nearV[l]++;
+        const q = l * 4; if (bb[q] < 0) { bb[q] = y; bb[q + 1] = y; bb[q + 2] = x; bb[q + 3] = x; } else { if (y > bb[q + 1]) bb[q + 1] = y; if (x < bb[q + 2]) bb[q + 2] = x; if (x > bb[q + 3]) bb[q + 3] = x; }
+      }
       const idmap = new Int32Array(cc.n + 1);
-      for (let k = 1; k <= cc.n; k++) if (A[k] >= 0.5 * medArea && A[k] <= 6 * medArea) { idmap[k] = ++nTot; rescued.push({ id: nTot, est: Math.max(1, Math.round(A[k] / (1.6 * medArea))) }); }
+      for (let k = 1; k <= cc.n; k++) {
+        const o = k * 6, A = M[o];
+        // a DAB-obscured cell is a compact, cell-sized, strongly stained blob that is not part of a vessel wall
+        if (A < 0.8 * medArea || A > 4 * medArea) continue;
+        const st = shapeStats(A, M[o + 1], M[o + 2], M[o + 3], M[o + 4], M[o + 5]);
+        const q = k * 4, fill = A / ((bb[q + 1] - bb[q] + 1) * (bb[q + 3] - bb[q + 2] + 1));
+        if (st.elong > 2.2 || fill < 0.55) continue;            // fragments, strands, irregular blobs
+        if (nearV[k] / A > 0.05) continue;                      // touches / lies on a vessel wall
+        if (dsum[k] / A < 1.5 * p.dabThresh) continue;          // not strongly stained
+        idmap[k] = ++nTot; rescued.push({ id: nTot, est: Math.max(1, Math.round(A / (1.6 * medArea))) });
+      }
       for (let i = 0; i < N; i++) { const k = cc.lab[i]; if (k && idmap[k]) lab2[i] = idmap[k]; }
       if (rescued.length) {
         const acc = new Float64Array((nTot + 1) * 6);
