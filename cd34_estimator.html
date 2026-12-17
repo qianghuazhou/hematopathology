@@ -10,6 +10,9 @@
   --accent:#1f2937; --blue:#2563eb; --amber:#f59e0b; --green:#22c55e; --red:#ef4444;
 }
 *{box-sizing:border-box}
+:root{color-scheme:light}
+input[type=text],select,option,textarea{color:var(--ink,#111827)!important;background-color:#fff!important}
+select{text-overflow:ellipsis}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--accent);color:#fff;padding:18px 24px}
 header h1{margin:0;font-size:22px} header p{margin:6px 0 0;color:#d1d5db;font-size:14px}
@@ -61,8 +64,8 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
   <div class="card">
     <h2>Model</h2>
     <select id="modelSel" onchange="switchModel()">
-      <option value="cell">Cell-based: StarDist nuclei + membrane ring (beta)</option>
-      <option value="pixel">Pixel color threshold (original)</option>
+      <option value="cell">Cell-based (StarDist) – beta</option>
+      <option value="pixel">Pixel color threshold – original</option>
     </select>
     <p class="small" id="modelNote">Counts CD34+ cells over all segmented nucleated cells. Runs in your browser with TensorFlow.js; the image never leaves your computer.</p>
     <div id="cellStatus" class="status">Model not loaded</div>
