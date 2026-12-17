@@ -27,7 +27,7 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
 .btnrow{display:flex;flex-wrap:wrap;gap:4px}.small{font-size:12px;color:var(--muted);line-height:1.35}.warn{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:10px;font-size:13px;line-height:1.35}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#eef2f7;border-radius:10px;padding:10px}.metric .lab{font-size:12px;color:var(--muted)}.metric .val{font-size:20px;font-weight:700;margin-top:3px}
 .canvases{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}canvas{width:100%;max-height:72vh;object-fit:contain;background:#eee;border:1px solid #ddd;border-radius:8px;cursor:crosshair}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.amber{background:var(--amber)}.purple{background:#9333ea}.grey{background:#999}.blue{background:var(--blue)}.green{background:var(--green)}.red{background:var(--red)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.amber{background:var(--amber)}.purple{background:#9333ea}.poscell{background:#ff1744}.grey{background:#999}.blue{background:var(--blue)}.green{background:var(--green)}.red{background:var(--red)}
 .brackets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.brackets button{width:100%;margin:0}
 .status{font-size:12px;color:var(--muted);margin-top:8px}.bar{height:6px;background:#eef2f7;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}input[type=checkbox]{margin-right:6px;vertical-align:-2px}
 @media(max-width:1050px){main{grid-template-columns:1fr}.canvases{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
@@ -85,7 +85,7 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
     <div class="btnrow"><button id="modeRoi" class="active" onclick="setMode('roi')">Draw ROI</button><button id="modeExclude" onclick="setMode('exclude')">Draw exclude</button><button id="modeVessel" onclick="setMode('vessel')" class="cellonly">Draw vessel</button><button id="modeInspect" onclick="setMode('inspect')">Inspect / correct</button></div>
     <p class="small">Drag rectangles on the image. Exclude bone, crush, edge artifact and non-representative areas. <span class="cellonly">"Draw vessel" marks every cell inside as endothelial/vessel (left out of numerator and denominator). In "Inspect / correct", click a cell to cycle: CD34+ → negative → vessel → ignore → automatic.</span></p>
     <div class="btnrow"><button onclick="clearRoi()">Clear ROI</button><button onclick="clearExclusions()">Clear exclusions</button><button class="cellonly" onclick="clearOverrides()">Clear corrections</button><button class="danger" onclick="resetAll()">Reset all</button></div>
-    <div class="legend"><span><i class="dot green"></i>ROI</span><span><i class="dot red"></i>Exclude</span><span><i class="dot amber"></i>CD34/DAB+</span><span><i class="dot blue"></i>negative</span><span class="cellonly"><i class="dot purple"></i>vessel / endothelial</span><span class="cellonly"><i class="dot grey"></i>ignored / outside ROI</span></div>
+    <div class="legend"><span><i class="dot green"></i>ROI</span><span><i class="dot red"></i>Exclude</span><span class="pixelonly"><i class="dot amber"></i>CD34/DAB+</span><span class="cellonly"><i class="dot poscell"></i>CD34+ cell</span><span><i class="dot blue"></i>negative</span><span class="cellonly"><i class="dot purple"></i>vessel / endothelial</span><span class="cellonly"><i class="dot grey"></i>ignored / outside ROI</span></div>
   </div>
 
   <div class="card cellonly" id="cellCard">
@@ -310,11 +310,15 @@ function cellDraw(){
   if(overlay&&cell.meas&&cell.cls){
     const m=cell.meas,aw=cell.aw,ah=cell.ah,lab=m.labels,cls=cell.cls,op=$('copT').value/100,fill=$('ovStyle').value==='fill';
     const oc=document.createElement('canvas');oc.width=aw;oc.height=ah;const c=oc.getContext('2d');const im=c.createImageData(aw,ah),d=im.data;
-    const col=[null,[37,99,235],[245,158,11],[147,51,234],[150,150,150]];
+    const col=[null,[37,99,235],[255,23,68],[147,51,234],[150,150,150]];
+    const isPos=l=>l&&cls[l]===2;
     for(let y=0;y<ah;y++)for(let x=0;x<aw;x++){const i=y*aw+x,l=lab[i];
       if(l){const k=cls[l];if(!k)continue;const edge=x===0||y===0||x===aw-1||y===ah-1||lab[i-1]!==l||lab[i+1]!==l||lab[i-aw]!==l||lab[i+aw]!==l;
-        if(edge||fill){const cc=col[k],j=i*4;d[j]=cc[0];d[j+1]=cc[1];d[j+2]=cc[2];d[j+3]=Math.round(255*op*(edge?1:(k===4?0.25:k===2?0.6:0.45)))}}
-      else if(m.vesselPix[i]&&$('vesselChk').checked){const j=i*4;d[j]=147;d[j+1]=51;d[j+2]=234;d[j+3]=Math.round(90*op)}}
+        if(edge||fill){const cc=col[k],j=i*4;d[j]=cc[0];d[j+1]=cc[1];d[j+2]=cc[2];d[j+3]=Math.round(255*op*(edge?1:(k===4?0.25:k===2?0.7:0.45)))}}
+      else{
+        // positive cells get a 2 px outline (outer pixel too) so they stand out on brown tissue
+        if(x>0&&x<aw-1&&y>0&&y<ah-1&&(isPos(lab[i-1])||isPos(lab[i+1])||isPos(lab[i-aw])||isPos(lab[i+aw]))){const j=i*4;d[j]=255;d[j+1]=23;d[j+2]=68;d[j+3]=Math.round(255*op);continue}
+        if(m.vesselPix[i]&&$('vesselChk').checked){const j=i*4;d[j]=147;d[j+1]=51;d[j+2]=234;d[j+3]=Math.round(90*op)}}}
     c.putImageData(im,0,0);actx.imageSmoothingEnabled=false;actx.drawImage(oc,0,0,w,h);actx.imageSmoothingEnabled=true;
   }
   drawRects();
