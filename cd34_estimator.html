@@ -24,8 +24,9 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
 .btnrow{display:flex;flex-wrap:wrap;gap:4px}.small{font-size:12px;color:var(--muted);line-height:1.35}.warn{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:10px;font-size:13px;line-height:1.35}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#eef2f7;border-radius:10px;padding:10px}.metric .lab{font-size:12px;color:var(--muted)}.metric .val{font-size:20px;font-weight:700;margin-top:3px}
 .canvases{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}canvas{width:100%;max-height:72vh;object-fit:contain;background:#eee;border:1px solid #ddd;border-radius:8px;cursor:crosshair}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.amber{background:var(--amber)}.blue{background:var(--blue)}.green{background:var(--green)}.red{background:var(--red)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.amber{background:var(--amber)}.purple{background:#9333ea}.grey{background:#999}.blue{background:var(--blue)}.green{background:var(--green)}.red{background:var(--red)}
 .brackets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.brackets button{width:100%;margin:0}
+.status{font-size:12px;color:var(--muted);margin-top:8px}.bar{height:6px;background:#eef2f7;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}input[type=checkbox]{margin-right:6px;vertical-align:-2px}
 @media(max-width:1050px){main{grid-template-columns:1fr}.canvases{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,10 +54,21 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
 
 <header>
   <h1>CD34 Blast / Membrane Stain Estimator</h1>
-  <p>Two-panel ROI tool. Amber marks CD34/DAB-positive pixels; blue marks hematoxylin-rich negative cellular/nuclear pixels. Empty fat/background is left transparent.</p>
+  <p>Two models: a cell-based model (StarDist nuclear segmentation + membrane-ring DAB rule + vessel exclusion) and the original pixel color-threshold model.</p>
 </header>
 <main>
 <aside>
+  <div class="card">
+    <h2>Model</h2>
+    <select id="modelSel" onchange="switchModel()">
+      <option value="cell">Cell-based: StarDist nuclei + membrane ring (beta)</option>
+      <option value="pixel">Pixel color threshold (original)</option>
+    </select>
+    <p class="small" id="modelNote">Counts CD34+ cells over all segmented nucleated cells. Runs in your browser with TensorFlow.js; the image never leaves your computer.</p>
+    <div id="cellStatus" class="status">Model not loaded</div>
+    <div class="bar"><i id="cellProg"></i></div>
+  </div>
+
   <div class="card">
     <h2>Case / image</h2>
     <label>Upload IHC image</label><input type="file" id="upload" accept="image/*">
@@ -67,13 +79,41 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
 
   <div class="card">
     <h2>ROI / exclusion</h2>
-    <div class="btnrow"><button id="modeRoi" class="active" onclick="setMode('roi')">Draw ROI</button><button id="modeExclude" onclick="setMode('exclude')">Draw exclude</button><button id="modeInspect" onclick="setMode('inspect')">Inspect</button></div>
-    <p class="small">Drag rectangles on the image. Exclude bone, crush, vessels if desired, edge artifact, and non-representative areas. The default ROI is the central image.</p>
-    <div class="btnrow"><button onclick="clearRoi()">Clear ROI</button><button onclick="clearExclusions()">Clear exclusions</button><button class="danger" onclick="resetAll()">Reset all</button></div>
-    <div class="legend"><span><i class="dot green"></i>ROI</span><span><i class="dot red"></i>Exclude</span><span><i class="dot amber"></i>CD34/DAB+</span><span><i class="dot blue"></i>negative cellular/nuclear</span></div>
+    <div class="btnrow"><button id="modeRoi" class="active" onclick="setMode('roi')">Draw ROI</button><button id="modeExclude" onclick="setMode('exclude')">Draw exclude</button><button id="modeVessel" onclick="setMode('vessel')" class="cellonly">Draw vessel</button><button id="modeInspect" onclick="setMode('inspect')">Inspect / correct</button></div>
+    <p class="small">Drag rectangles on the image. Exclude bone, crush, edge artifact and non-representative areas. <span class="cellonly">"Draw vessel" marks every cell inside as endothelial/vessel (left out of numerator and denominator). In "Inspect / correct", click a cell to cycle: CD34+ → negative → vessel → ignore → automatic.</span></p>
+    <div class="btnrow"><button onclick="clearRoi()">Clear ROI</button><button onclick="clearExclusions()">Clear exclusions</button><button class="cellonly" onclick="clearOverrides()">Clear corrections</button><button class="danger" onclick="resetAll()">Reset all</button></div>
+    <div class="legend"><span><i class="dot green"></i>ROI</span><span><i class="dot red"></i>Exclude</span><span><i class="dot amber"></i>CD34/DAB+</span><span><i class="dot blue"></i>negative</span><span class="cellonly"><i class="dot purple"></i>vessel / endothelial</span><span class="cellonly"><i class="dot grey"></i>ignored / outside ROI</span></div>
   </div>
 
-  <div class="card">
+  <div class="card cellonly" id="cellCard">
+    <h2>Cell model settings</h2>
+    <label>Image scale for nuclei</label>
+    <select id="scaleSel" onchange="cellStage('seg')">
+      <option value="0.5">0.5× (high-res 60–80× images)</option>
+      <option value="1" selected>1× (40× scan, nuclei ~15–25 px)</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2× (20× scan / small nuclei)</option>
+    </select>
+    <p class="small" id="nucSizeNote">The model expects nuclei about 15–25 px across. Check the median nucleus size after a run.</p>
+    <label>Nucleus probability threshold: <span id="probVal">0.50</span></label><input type="range" id="probT" min="0.30" max="0.90" step="0.01" value="0.50" oninput="syncCell(); cellStage('nms')">
+    <label>Nucleus overlap (NMS): <span id="nmsVal">0.30</span></label><input type="range" id="nmsT" min="0.10" max="0.60" step="0.01" value="0.30" oninput="syncCell(); cellStage('nms')">
+    <label><input type="checkbox" id="ringAuto" checked onchange="syncCell(); cellStage('measure')"> Auto ring width (0.45 × median nuclear radius)</label>
+    <label>Membrane ring width: <span id="ringVal">4</span> px</label><input type="range" id="ringT" min="1" max="12" step="1" value="4" oninput="syncCell(); cellStage('measure')">
+    <label>DAB optical density threshold: <span id="dabOdVal">0.18</span></label><input type="range" id="dabOdT" min="0.05" max="0.60" step="0.01" value="0.18" oninput="syncCell(); cellStage('measure')">
+    <label>Ring DAB-positive fraction: <span id="ringFracVal">25</span>%</label><input type="range" id="ringFracT" min="5" max="80" step="1" value="25" oninput="syncCell(); cellStage('classify')">
+    <label>Circumferential coverage: <span id="covVal">50</span>%</label><input type="range" id="covT" min="10" max="100" step="5" value="50" oninput="syncCell(); cellStage('classify')">
+    <label><input type="checkbox" id="rescueChk" checked onchange="cellStage('measure')"> Count DAB-obscured cells (cell-sized DAB blobs with no visible nucleus)</label>
+    <h3 style="margin-top:12px">Vessel / endothelial exclusion</h3>
+    <label><input type="checkbox" id="vesselChk" checked onchange="cellStage('measure')"> Auto-detect vessels (elongated or lumen-forming DAB structures)</label>
+    <label>Minimum vessel size: <span id="vMinVal">4</span> × nucleus area</label><input type="range" id="vMinT" min="2" max="20" step="1" value="4" oninput="syncCell(); cellStage('measure')">
+    <label>Vessel elongation (length:width): <span id="vElVal">3.0</span></label><input type="range" id="vElT" min="2" max="8" step="0.1" value="3" oninput="syncCell(); cellStage('measure')">
+    <label>Endothelial nuclear elongation: <span id="endoVal">2.2</span></label><input type="range" id="endoT" min="1.5" max="4" step="0.1" value="2.2" oninput="syncCell(); cellStage('classify')">
+    <label>Overlay</label><select id="ovStyle" onchange="drawOverlay()"><option value="contour">Nuclear contours</option><option value="fill">Filled nuclei</option></select>
+    <label>Overlay opacity: <span id="copVal">75</span>%</label><input type="range" id="copT" min="10" max="100" step="5" value="75" oninput="syncCell(); drawOverlay()">
+    <div class="btnrow"><button class="primary" onclick="cellStage('seg')">Re-run segmentation</button><button onclick="toggleOverlay()" class="active ovBtn">Overlay on</button><button onclick="resetCellSettings()">Reset settings</button></div>
+  </div>
+
+  <div class="card pixelonly">
     <h2>Detection settings</h2>
     <label>DAB sensitivity: <span id="dabVal">34</span></label><input type="range" id="dabT" min="5" max="100" value="34" oninput="sync(); analyze()">
     <label>Minimum DAB strength: <span id="strengthVal">38</span></label><input type="range" id="strengthT" min="5" max="130" value="38" oninput="sync(); analyze()">
@@ -81,7 +121,7 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
     <label>Minimum cellular saturation: <span id="satVal">18</span></label><input type="range" id="satT" min="0" max="80" value="18" oninput="sync(); analyze()">
     <label>Background exclusion brightness: <span id="bgVal">218</span></label><input type="range" id="bgT" min="160" max="250" value="218" oninput="sync(); analyze()">
     <label>Overlay opacity: <span id="opVal">65</span>%</label><input type="range" id="opT" min="0" max="90" step="5" value="65" oninput="sync(); drawOverlay()">
-    <div class="btnrow"><button class="primary" onclick="analyze()">Analyze</button><button onclick="toggleOverlay()" id="overlayBtn" class="active">Overlay on</button><button onclick="resetThresholds()">Reset thresholds</button></div>
+    <div class="btnrow"><button class="primary" onclick="analyze()">Analyze</button><button onclick="toggleOverlay()" class="active ovBtn">Overlay on</button><button onclick="resetThresholds()">Reset thresholds</button></div>
     <p class="small">Important: negative denominator is restricted to hematoxylin-rich cellular/nuclear pixels. Pale empty marrow/fat spaces should not be counted.</p>
   </div>
 
@@ -95,57 +135,197 @@ button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;bor
 <section>
   <div class="card">
     <div class="metrics">
-      <div class="metric"><div class="lab">CD34/DAB positive</div><div class="val" id="rawPct">0%</div></div>
+      <div class="metric"><div class="lab" id="m1lab">CD34+ cells</div><div class="val" id="rawPct">0%</div></div>
       <div class="metric"><div class="lab">Algorithm bracket</div><div class="val" id="algoBracket">Not run</div></div>
       <div class="metric"><div class="lab">Final estimate</div><div class="val" id="finalEstimate">Not set</div></div>
-      <div class="metric"><div class="lab">Cellular pixels</div><div class="val" id="cellPix">0</div></div>
+      <div class="metric"><div class="lab" id="m4lab">CD34+ / counted cells</div><div class="val" id="cellPix">0</div></div>
     </div>
+    <div class="small" id="cellDetail" style="margin-top:8px"></div>
   </div>
   <div class="canvases">
     <div class="box"><h3>Original image</h3><canvas id="origCanvas"></canvas></div>
-    <div class="box"><h3>Annotated image: CD34/DAB-positive vs negative cells</h3><canvas id="annCanvas"></canvas></div>
+    <div class="box"><h3 id="annTitle">Annotated image: segmented cells</h3><canvas id="annCanvas"></canvas><div class="small" id="hoverInfo">&nbsp;</div></div>
   </div>
   <div class="card">
     <h2>Report text</h2><textarea id="report"></textarea>
-    <div class="btnrow"><button class="primary" onclick="copyReport()">Copy report</button><button onclick="downloadCSV()">Export CSV</button><button onclick="downloadAnnotated()">Download annotated image</button></div>
+    <div class="btnrow"><button class="primary" onclick="copyReport()">Copy report</button><button onclick="downloadCSV()">Export CSV</button><button class="cellonly" onclick="downloadCellCSV()">Export per-cell table</button><button onclick="downloadAnnotated()">Download annotated image</button></div>
   </div>
-  <div class="warn"><b>Use note:</b> This is a browser-only color-threshold support tool, not validated diagnostic AI. CD34 highlights blasts but also endothelial cells and some progenitors; final blast estimate requires morphologic correlation and pathologist adjustment.</div>
+  <div class="warn"><b>Use note:</b> Decision-support only, not validated diagnostic AI. The cell model uses StarDist nuclear segmentation weights trained on H&amp;E (2D_versatile_he) and simple rules for membrane DAB and vessels; it has not been validated on bone marrow CD34 IHC. CD34 also stains endothelial cells and some non-blast progenitors. The final blast estimate needs morphologic correlation and pathologist adjustment. Check the overlay and correct cells before using the number.</div>
+  <div class="card" style="margin-top:14px">
+    <h2>How the cell-based model works</h2>
+    <ol class="small" style="padding-left:18px;margin:0">
+      <li><b>Nuclear segmentation.</b> StarDist (star-convex polygons, 32 rays) runs on 320 px tiles in TensorFlow.js using the published 2D_versatile_he weights. Overlapping candidates are removed by non-maximum suppression.</li>
+      <li><b>Colour deconvolution.</b> The image is split into hematoxylin and DAB optical density (Ruifrok &amp; Johnston H-DAB vectors).</li>
+      <li><b>Membrane ring.</b> For each nucleus, a band of pixels just outside the nuclear contour plus a 2 px inner rim is collected, split between neighbouring cells (Voronoi-limited) so that adjacent membranes are not double counted. A cell is CD34+ when the DAB-positive fraction of the ring and the circumferential coverage (16 sectors) both pass their thresholds. One-sided staining from a neighbour does not pass.</li>
+      <li><b>DAB-obscured cells.</b> Cell-sized DAB blobs with no detected nucleus are counted as positive cells.</li>
+      <li><b>Vessel class.</b> DAB structures larger than the set multiple of a nucleus that are elongated or lumen-forming (low fill) are marked as vessel. Elongated nuclei on them are classed endothelial and left out of numerator and denominator. Vessel pixels are also removed from the rings of neighbouring cells. Rectangles drawn in "Draw vessel" mode do the same by hand.</li>
+      <li><b>Result.</b> % CD34+ = positive cells / (positive + negative cells) in the ROI after exclusions and manual corrections.</li>
+    </ol>
+    <p class="small">References: Schmidt U, Weigert M, et al. Cell detection with star-convex polygons. MICCAI 2018. Weigert M, et al. Star-convex polyhedra for 3D object detection and segmentation in microscopy. WACV 2020. Ruifrok AC, Johnston DA. Quantification of histochemical staining by color deconvolution. Anal Quant Cytol Histol 2001;23:291–9. ICSH guidelines for bone marrow CD34 IHC: Int J Lab Hematol 2025;47:387–97.</p>
+  </div>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+<script src="js/cd34_cellmodel.js"></script>
 <script>
+/* ========== shared state ========== */
 const orig=document.getElementById('origCanvas'), ann=document.getElementById('annCanvas');
 const octx=orig.getContext('2d',{willReadFrequently:true}), actx=ann.getContext('2d',{willReadFrequently:true});
-let img=new Image(), loaded=false, roi=null, exclusions=[], mode='roi', dragging=false, sx=0, sy=0, temp=null, overlay=true, mask=null;
+let img=new Image(), loaded=false, roi=null, exclusions=[], vesselRects=[], mode='roi', dragging=false, sx=0, sy=0, temp=null, overlay=true, mask=null;
 let stats={raw:0, bracket:'Not run', pos:0, neg:0, cellular:0, excluded:0}; let finalEstimate='';
+let model='cell';
+const cell={net:null,loading:null,busy:false,cand:null,seg:null,meas:null,counts:null,overrides:{},cls:null,aw:0,ah:0,scale:1,rgba:null,deconv:null,pending:null,timer:null};
 const brackets=['<1%','1-2%','2-5%','5-10%','10-20%','20-30%','30-40%','40-50%','50-60%','60-70%','70-80%','80-90%','>90%'];
-(function init(){const g=document.getElementById('bracketGrid');brackets.forEach(b=>{const bt=document.createElement('button');bt.textContent=b;bt.onclick=()=>setManual(b);g.appendChild(bt)});sync();updateReport();})();
-function sync(){['dab','strength','dark','sat','bg','op'].forEach(k=>{const id=k+'T', val=document.getElementById(id).value; document.getElementById(k+'Val').textContent=val;});}
-function setMode(m){mode=m;['Roi','Exclude','Inspect'].forEach(n=>document.getElementById('mode'+n).classList.remove('active'));document.getElementById('mode'+(m==='roi'?'Roi':m==='exclude'?'Exclude':'Inspect')).classList.add('active');}
+const $=id=>document.getElementById(id);
+window.addEventListener('DOMContentLoaded',function init(){const g=$('bracketGrid');brackets.forEach(b=>{const bt=document.createElement('button');bt.textContent=b;bt.onclick=()=>setManual(b);g.appendChild(bt)});sync();syncCell();switchModel();updateReport();});
+function sync(){['dab','strength','dark','sat','bg','op'].forEach(k=>{$(k+'Val').textContent=$(k+'T').value;});}
+function setMode(m){mode=m;['Roi','Exclude','Vessel','Inspect'].forEach(n=>$('mode'+n).classList.remove('active'));$('mode'+{roi:'Roi',exclude:'Exclude',vessel:'Vessel',inspect:'Inspect'}[m]).classList.add('active');}
 function point(e){const r=ann.getBoundingClientRect();return{x:Math.max(0,Math.min(ann.width,(e.clientX-r.left)*ann.width/r.width)),y:Math.max(0,Math.min(ann.height,(e.clientY-r.top)*ann.height/r.height))};}
 function norm(x,y,w,h){if(w<0){x+=w;w=-w} if(h<0){y+=h;h=-h} return{x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h)}}
 function inRect(x,y,r){return r&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h} function isExc(x,y){return exclusions.some(r=>inRect(x,y,r))}
-[orig,ann].forEach(c=>{c.addEventListener('mousedown',e=>{if(!loaded||mode==='inspect')return;dragging=true;const p=point(e);sx=p.x;sy=p.y;temp={x:sx,y:sy,w:0,h:0}});c.addEventListener('mousemove',e=>{if(!dragging)return;const p=point(e);temp=norm(sx,sy,p.x-sx,p.y-sy);drawOverlay()});c.addEventListener('mouseup',e=>{if(!dragging)return;dragging=false;const p=point(e);const r=norm(sx,sy,p.x-sx,p.y-sy);if(r.w<5||r.h<5){temp=null;drawOverlay();return} if(mode==='roi')roi=r; else if(mode==='exclude')exclusions.push(r);temp=null;analyze()})});
-document.getElementById('upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=ev=>{img.onload=()=>{let w=img.width,h=img.height,max=1800;if(Math.max(w,h)>max){const s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}orig.width=ann.width=w;orig.height=ann.height=h;octx.clearRect(0,0,w,h);octx.drawImage(img,0,0,w,h);loaded=true;roi={x:Math.round(w*.08),y:Math.round(h*.08),w:Math.round(w*.84),h:Math.round(h*.84)};exclusions=[];finalEstimate='';document.getElementById('finalEstimate').textContent='Not set';document.getElementById('manualVal').textContent='Not set';analyze()};img.src=ev.target.result};rd.readAsDataURL(f)});
+function rectColor(m){return m==='exclude'?['rgba(239,68,68,.12)','rgba(239,68,68,.95)']:m==='vessel'?['rgba(147,51,234,.12)','rgba(147,51,234,.95)']:['rgba(34,197,94,.12)','rgba(34,197,94,.95)']}
+[orig,ann].forEach(c=>{
+  c.addEventListener('mousedown',e=>{if(!loaded)return;const p=point(e);if(mode==='inspect'){if(model==='cell')cellClick(p);return}dragging=true;sx=p.x;sy=p.y;temp={x:sx,y:sy,w:0,h:0}});
+  c.addEventListener('mousemove',e=>{const p=point(e);if(!dragging){if(model==='cell')cellHover(p);return}temp=norm(sx,sy,p.x-sx,p.y-sy);drawOverlay()});
+  c.addEventListener('mouseup',e=>{if(!dragging)return;dragging=false;const p=point(e);const r=norm(sx,sy,p.x-sx,p.y-sy);temp=null;if(r.w<5||r.h<5){drawOverlay();return} if(mode==='roi')roi=r; else if(mode==='exclude')exclusions.push(r); else if(mode==='vessel')vesselRects.push(r);analyze()});
+});
+$('upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=ev=>{img.onload=()=>{let w=img.width,h=img.height,max=1800;if(Math.max(w,h)>max){const s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}orig.width=ann.width=w;orig.height=ann.height=h;octx.clearRect(0,0,w,h);octx.drawImage(img,0,0,w,h);loaded=true;roi={x:Math.round(w*.08),y:Math.round(h*.08),w:Math.round(w*.84),h:Math.round(h*.84)};exclusions=[];vesselRects=[];finalEstimate='';$('finalEstimate').textContent='Not set';$('manualVal').textContent='Not set';cell.cand=null;cell.seg=null;cell.meas=null;cell.overrides={};if(model==='cell')cellStage('seg');else analyze()};img.src=ev.target.result};rd.readAsDataURL(f)});
+function switchModel(){model=$('modelSel').value;document.querySelectorAll('.cellonly').forEach(el=>el.style.display=model==='cell'?'':'none');document.querySelectorAll('.pixelonly').forEach(el=>el.style.display=model==='pixel'?'':'none');
+  $('modelNote').textContent=model==='cell'?'Counts CD34+ cells over all segmented nucleated cells. Runs in your browser with TensorFlow.js; the image never leaves your computer.':'Original model: ratio of DAB-positive pixels to hematoxylin-rich cellular pixels.';
+  $('m1lab').textContent=model==='cell'?'CD34+ cells':'CD34/DAB positive';$('m4lab').textContent=model==='cell'?'CD34+ / counted cells':'Cellular pixels';$('annTitle').textContent=model==='cell'?'Annotated image: segmented cells':'Annotated image: CD34/DAB-positive vs negative pixels';
+  $('cellStatus').style.display=$('cellProg').parentNode.style.display=model==='cell'?'':'none';
+  if(model==='pixel'&&mode==='vessel')setMode('roi');
+  stats.bracket='Not run';$('cellDetail').textContent='';
+  if(loaded){if(model==='cell'){if(cell.meas)cellCount();else cellStage(cell.cand?'nms':'seg')}else analyze()}else{updateFields();updateReport()}}
+function analyze(){if(model==='cell')cellCount();else analyzePixel()}
+function drawOverlay(){if(model==='cell')cellDraw();else drawPixelOverlay()}
+
+/* ========== original pixel model ========== */
 function rgbToHsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=(g-b)/d+(g<b?6:0);else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}return[h,d/(mx||1)*100,mx*255]}
-function analyze(){if(!loaded)return;sync();octx.drawImage(img,0,0,orig.width,orig.height);const w=orig.width,h=orig.height,dat=octx.getImageData(0,0,w,h).data;const cls=new Uint8ClampedArray(w*h);const dabT=+document.getElementById('dabT').value,strT=+document.getElementById('strengthT').value,darkT=+document.getElementById('darkT').value,satT=+document.getElementById('satT').value,bgT=+document.getElementById('bgT').value;let pos=0,neg=0,cell=0,excluded=0;const ar=roi||{x:0,y:0,w,h};
+function analyzePixel(){if(!loaded)return;sync();octx.drawImage(img,0,0,orig.width,orig.height);const w=orig.width,h=orig.height,dat=octx.getImageData(0,0,w,h).data;const cls=new Uint8ClampedArray(w*h);const dabT=+$('dabT').value,strT=+$('strengthT').value,darkT=+$('darkT').value,satT=+$('satT').value,bgT=+$('bgT').value;let pos=0,neg=0,cell=0,excluded=0;const ar=roi||{x:0,y:0,w,h};
  for(let y=ar.y;y<ar.y+ar.h;y++){for(let x=ar.x;x<ar.x+ar.w;x++){if(x<0||y<0||x>=w||y>=h)continue;if(isExc(x,y)){excluded++;continue}const i=(y*w+x)*4,r=dat[i],g=dat[i+1],b=dat[i+2];const br=(r+g+b)/3,dark=255-br,sat=Math.max(r,g,b)-Math.min(r,g,b);const [hue,sv]=rgbToHsv(r,g,b);const paleEmpty=br>bgT||sat<6; if(paleEmpty){excluded++;continue}
   const brownScore=(r-b)+0.55*(g-b)-0.20*Math.abs(r-g)+dark*0.18; const isBrownHue=((hue>=8&&hue<=60)||(r>g*0.86&&g>b*0.86)); const isDab=isBrownHue&&brownScore>strT&&r>b+dabT&&b<205&&br<bgT;
   const bluePurple=((hue>=190&&hue<=285)||(b>r+8&&b>=g-5)); const isNuclear=(dark>darkT&&br<bgT&&sv>=satT&&bluePurple);
   const isCellular=isDab||isNuclear; if(!isCellular){excluded++;continue} cell++; if(isDab){pos++;cls[y*w+x]=2}else{neg++;cls[y*w+x]=1}
  }}
- stats.pos=pos;stats.neg=neg;stats.cellular=cell;stats.excluded=excluded;stats.raw=cell?pos/cell*100:0;stats.bracket=bracket(stats.raw);mask=cls;updateFields();updateReport();drawOverlay();}
+ stats.pos=pos;stats.neg=neg;stats.cellular=cell;stats.excluded=excluded;stats.raw=cell?pos/cell*100:0;stats.bracket=bracket(stats.raw);mask=cls;updateFields();updateReport();drawPixelOverlay();}
 function bracket(p){if(p<1)return'<1%';if(p<2)return'1-2%';if(p<5)return'2-5%';if(p<10)return'5-10%';if(p<20)return'10-20%';if(p<30)return'20-30%';if(p<40)return'30-40%';if(p<50)return'40-50%';if(p<60)return'50-60%';if(p<70)return'60-70%';if(p<80)return'70-80%';if(p<90)return'80-90%';return'>90%'}
-function drawOverlay(){if(!loaded)return;const w=ann.width,h=ann.height;actx.clearRect(0,0,w,h);actx.drawImage(orig,0,0);if(overlay&&mask){const im=actx.getImageData(0,0,w,h),d=im.data,op=+document.getElementById('opT').value/100;for(let i=0;i<mask.length;i++){if(!mask[i])continue;const j=i*4;if(mask[i]===2){d[j]=Math.round(d[j]*(1-op)+245*op);d[j+1]=Math.round(d[j+1]*(1-op)+158*op);d[j+2]=Math.round(d[j+2]*(1-op)+11*op)}else{d[j]=Math.round(d[j]*(1-op)+37*op);d[j+1]=Math.round(d[j+1]*(1-op)+99*op);d[j+2]=Math.round(d[j+2]*(1-op)+235*op)}d[j+3]=255}actx.putImageData(im,0,0)}drawRect(actx,roi,'rgba(34,197,94,.12)','rgba(34,197,94,.95)',3);exclusions.forEach(r=>drawRect(actx,r,'rgba(239,68,68,.14)','rgba(239,68,68,.95)',3));if(temp){drawRect(actx,temp,mode==='exclude'?'rgba(239,68,68,.12)':'rgba(34,197,94,.12)',mode==='exclude'?'rgba(239,68,68,.95)':'rgba(34,197,94,.95)',2)}}
+function drawPixelOverlay(){if(!loaded)return;const w=ann.width,h=ann.height;actx.clearRect(0,0,w,h);actx.drawImage(orig,0,0);if(overlay&&mask){const im=actx.getImageData(0,0,w,h),d=im.data,op=+$('opT').value/100;for(let i=0;i<mask.length;i++){if(!mask[i])continue;const j=i*4;if(mask[i]===2){d[j]=Math.round(d[j]*(1-op)+245*op);d[j+1]=Math.round(d[j+1]*(1-op)+158*op);d[j+2]=Math.round(d[j+2]*(1-op)+11*op)}else{d[j]=Math.round(d[j]*(1-op)+37*op);d[j+1]=Math.round(d[j+1]*(1-op)+99*op);d[j+2]=Math.round(d[j+2]*(1-op)+235*op)}d[j+3]=255}actx.putImageData(im,0,0)}drawRects()}
 function drawRect(c,r,fill,stroke,lw){if(!r)return;c.save();c.fillStyle=fill;c.strokeStyle=stroke;c.lineWidth=lw;c.fillRect(r.x,r.y,r.w,r.h);c.strokeRect(r.x,r.y,r.w,r.h);c.restore()}
-function updateFields(){document.getElementById('rawPct').textContent=stats.raw.toFixed(1)+'%';document.getElementById('algoBracket').textContent=stats.bracket;document.getElementById('cellPix').textContent=stats.cellular.toLocaleString();}
-function setManual(v){finalEstimate=v;document.getElementById('finalEstimate').textContent=v;document.getElementById('manualVal').textContent=v;const n=parseInt(v.replace(/[^0-9]/g,''));if(!Number.isNaN(n))document.getElementById('manualSlider').value=Math.min(n,100);updateReport()}
-function updateReport(){const stain=document.getElementById('stainName').value, ctxv=document.getElementById('context').value, caseId=document.getElementById('caseId').value.trim();const est=finalEstimate||stats.bracket||'not determined';const raw=stats.bracket==='Not run'?'':` Algorithm-assisted cellular pixel estimate: ${stats.raw.toFixed(1)}% (${stats.bracket}); CD34/DAB-positive pixels ${stats.pos.toLocaleString()}, negative cellular/nuclear pixels ${stats.neg.toLocaleString()}.`;let text=ctxv==='blast'?`${stain} highlights scattered positive cells comprising approximately ${est} of cellular elements in the selected representative marrow area.`:`${stain} shows approximately ${est} positive staining among analyzable cellular elements in the selected region of interest.`;text+=raw+' Empty marrow/fat spaces and pale background are excluded from the automated denominator. Endothelial/vessel staining should be excluded or discounted by pathologist review.';if(caseId)text='Case/block: '+caseId+'\n'+text;document.getElementById('report').value=text}
-function toggleOverlay(){overlay=!overlay;const b=document.getElementById('overlayBtn');b.textContent=overlay?'Overlay on':'Overlay off';b.classList.toggle('active',overlay);drawOverlay()}
-function resetThresholds(){document.getElementById('dabT').value=34;document.getElementById('strengthT').value=38;document.getElementById('darkT').value=58;document.getElementById('satT').value=18;document.getElementById('bgT').value=218;document.getElementById('opT').value=65;sync();analyze()}
-function clearRoi(){roi=null;analyze()} function clearExclusions(){exclusions=[];analyze()} function resetAll(){if(loaded)roi={x:Math.round(orig.width*.08),y:Math.round(orig.height*.08),w:Math.round(orig.width*.84),h:Math.round(orig.height*.84)};exclusions=[];finalEstimate='';document.getElementById('finalEstimate').textContent='Not set';document.getElementById('manualVal').textContent='Not set';analyze()}
-function copyReport(){const t=document.getElementById('report');t.select();document.execCommand('copy')}
+function drawRects(){drawRect(actx,roi,'rgba(34,197,94,.06)','rgba(34,197,94,.95)',3);exclusions.forEach(r=>drawRect(actx,r,'rgba(239,68,68,.14)','rgba(239,68,68,.95)',3));if(model==='cell')vesselRects.forEach(r=>drawRect(actx,r,'rgba(147,51,234,.12)','rgba(147,51,234,.95)',3));if(temp){const [f,s]=rectColor(mode);drawRect(actx,temp,f,s,2)}}
+function updateFields(){
+  if(model==='cell'){const c=cell.counts;$('rawPct').textContent=c?stats.raw.toFixed(1)+'%':'0%';$('cellPix').textContent=c?`${c.pos.toLocaleString()} / ${(c.pos+c.neg).toLocaleString()}`:'0';}
+  else{$('rawPct').textContent=stats.raw.toFixed(1)+'%';$('cellPix').textContent=stats.cellular.toLocaleString();}
+  $('algoBracket').textContent=stats.bracket;}
+function setManual(v){finalEstimate=v;$('finalEstimate').textContent=v;$('manualVal').textContent=v;const n=parseInt(v.replace(/[^0-9]/g,''));if(!Number.isNaN(n))$('manualSlider').value=Math.min(n,100);updateReport()}
+function updateReport(){const stain=$('stainName').value, ctxv=$('context').value, caseId=$('caseId').value.trim();const est=finalEstimate||(stats.bracket!=='Not run'?stats.bracket:'')||'not determined';let raw='';
+  if(model==='cell'&&cell.counts&&stats.bracket!=='Not run'){const c=cell.counts;raw=` Algorithm-assisted cell count (StarDist nuclear segmentation, membrane-ring DAB rule): ${c.pos} of ${c.pos+c.neg} nucleated cells ${stain}-positive (${stats.raw.toFixed(1)}%; ${stats.bracket}).${c.vessel?` ${c.vessel} endothelial/vessel-associated cells excluded.`:''}${c.corr?` ${c.corr} cells manually reclassified.`:''}`;}
+  else if(model==='pixel'&&stats.bracket!=='Not run'){raw=` Algorithm-assisted cellular pixel estimate: ${stats.raw.toFixed(1)}% (${stats.bracket}); CD34/DAB-positive pixels ${stats.pos.toLocaleString()}, negative cellular/nuclear pixels ${stats.neg.toLocaleString()}.`;}
+  let text=ctxv==='blast'?`${stain} highlights scattered positive cells comprising approximately ${est} of cellular elements in the selected representative marrow area.`:`${stain} shows approximately ${est} positive staining among analyzable cellular elements in the selected region of interest.`;
+  text+=raw+(model==='pixel'?' Empty marrow/fat spaces and pale background are excluded from the automated denominator. Endothelial/vessel staining should be excluded or discounted by pathologist review.':'');if(caseId)text='Case/block: '+caseId+'\n'+text;$('report').value=text}
+function toggleOverlay(){overlay=!overlay;document.querySelectorAll('.ovBtn').forEach(b=>{b.textContent=overlay?'Overlay on':'Overlay off';b.classList.toggle('active',overlay)});drawOverlay()}
+function resetThresholds(){$('dabT').value=34;$('strengthT').value=38;$('darkT').value=58;$('satT').value=18;$('bgT').value=218;$('opT').value=65;sync();analyze()}
+function clearRoi(){roi=null;analyze()} function clearExclusions(){exclusions=[];vesselRects=[];analyze()}
+function resetAll(){if(loaded)roi={x:Math.round(orig.width*.08),y:Math.round(orig.height*.08),w:Math.round(orig.width*.84),h:Math.round(orig.height*.84)};exclusions=[];vesselRects=[];cell.overrides={};finalEstimate='';$('finalEstimate').textContent='Not set';$('manualVal').textContent='Not set';analyze()}
+function copyReport(){const t=$('report');t.select();document.execCommand('copy')}
 function downloadAnnotated(){if(!ann.width)return;drawOverlay();const a=document.createElement('a');a.download='cd34_annotated.png';a.href=ann.toDataURL('image/png');a.click()}
-function downloadCSV(){const rows=[['case_block','stain','algorithm_pct','algorithm_bracket','final_estimate','positive_pixels','negative_cellular_pixels','cellular_denominator_pixels','excluded_pixels','roi','exclusions'],[document.getElementById('caseId').value,document.getElementById('stainName').value,stats.raw.toFixed(2),stats.bracket,finalEstimate,stats.pos,stats.neg,stats.cellular,stats.excluded,roi?JSON.stringify(roi):'',JSON.stringify(exclusions)]];const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cd34_estimate.csv';a.click();URL.revokeObjectURL(url)}
+function csvDownload(rows,name){const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function downloadCSV(){
+  if(model==='cell'){const c=cell.counts||{pos:0,neg:0,vessel:0,ignored:0,corr:0};csvDownload([['case_block','stain','model','algorithm_pct','algorithm_bracket','final_estimate','positive_cells','negative_cells','vessel_endothelial_cells','ignored_cells','manual_corrections','dab_obscured_cells_counted','median_nucleus_area_px','ring_width_px','image_scale','prob_thresh','dab_od_thresh','ring_fraction','ring_coverage','roi','exclusions','vessel_rects'],[$('caseId').value,$('stainName').value,'StarDist 2D_versatile_he + membrane ring',stats.raw.toFixed(2),stats.bracket,finalEstimate,c.pos,c.neg,c.vessel,c.ignored,c.corr,c.rescued||0,cell.meas?cell.meas.medArea:'',cell.meas?cell.meas.ringW:'',$('scaleSel').value,$('probT').value,$('dabOdT').value,$('ringFracT').value/100,$('covT').value/100,roi?JSON.stringify(roi):'',JSON.stringify(exclusions),JSON.stringify(vesselRects)]],'cd34_cell_estimate.csv');return}
+  csvDownload([['case_block','stain','algorithm_pct','algorithm_bracket','final_estimate','positive_pixels','negative_cellular_pixels','cellular_denominator_pixels','excluded_pixels','roi','exclusions'],[$('caseId').value,$('stainName').value,stats.raw.toFixed(2),stats.bracket,finalEstimate,stats.pos,stats.neg,stats.cellular,stats.excluded,roi?JSON.stringify(roi):'',JSON.stringify(exclusions)]],'cd34_estimate.csv')}
+
+/* ========== cell-based model ========== */
+const CLS_CODE={neg:1,pos:2,vessel:3,ignore:4};
+function syncCell(){$('probVal').textContent=(+$('probT').value).toFixed(2);$('nmsVal').textContent=(+$('nmsT').value).toFixed(2);$('ringVal').textContent=$('ringT').value;$('dabOdVal').textContent=(+$('dabOdT').value).toFixed(2);$('ringFracVal').textContent=$('ringFracT').value;$('covVal').textContent=$('covT').value;$('vMinVal').textContent=$('vMinT').value;$('vElVal').textContent=(+$('vElT').value).toFixed(1);$('endoVal').textContent=(+$('endoT').value).toFixed(1);$('copVal').textContent=$('copT').value;$('ringT').disabled=$('ringAuto').checked;}
+function resetCellSettings(){$('probT').value=0.5;$('nmsT').value=0.3;$('ringAuto').checked=true;$('ringT').value=4;$('dabOdT').value=0.18;$('ringFracT').value=25;$('covT').value=50;$('rescueChk').checked=true;$('vesselChk').checked=true;$('vMinT').value=4;$('vElT').value=3;$('endoT').value=2.2;$('copT').value=75;syncCell();cellStage('nms')}
+function status(t){$('cellStatus').textContent=t} function prog(f){$('cellProg').style.width=Math.round(f*100)+'%'}
+function cellParams(){return{ringAuto:$('ringAuto').checked,ringWidth:+$('ringT').value,dabThresh:+$('dabOdT').value,ringFrac:$('ringFracT').value/100,ringCoverage:$('covT').value/100,rescue:$('rescueChk').checked,vesselAuto:$('vesselChk').checked,vesselMinSize:+$('vMinT').value,vesselElong:+$('vElT').value,endoElong:+$('endoT').value}}
+async function ensureNet(){
+  if(cell.net)return cell.net; if(cell.loading)return cell.loading;
+  cell.loading=(async()=>{
+    status('Loading TensorFlow.js…');
+    for(let i=0;i<100&&!window.tf;i++)await new Promise(r=>setTimeout(r,100));
+    if(!window.tf)throw new Error('TensorFlow.js could not be loaded (check the internet connection).');
+    try{await tf.setBackend('webgl')}catch(e){} if(tf.getBackend()!=='webgl'){await tf.setBackend('cpu')} await tf.ready();
+    status('Loading StarDist weights (5.7 MB)…');
+    const man=await (await fetch('models/stardist_he/manifest.json')).json();
+    const buf=await (await fetch('models/stardist_he/weights.bin')).arrayBuffer();
+    cell.net=await CD34Cell.loadNet(tf,man,buf);
+    status('Model ready ('+tf.getBackend()+(tf.getBackend()==='cpu'?' backend: slow; WebGL is not available':' backend')+')');
+    return cell.net;})();
+  try{return await cell.loading}catch(e){cell.loading=null;throw e}
+}
+// stage: 'seg' (re-run network) > 'nms' > 'measure' > 'classify' > count
+function cellStage(stage){
+  const order={seg:0,nms:1,measure:2,classify:3};
+  if(cell.pending==null||order[stage]<order[cell.pending])cell.pending=stage;
+  clearTimeout(cell.timer); cell.timer=setTimeout(runPending, stage==='seg'?10:180);
+}
+async function runPending(){
+  if(!loaded||model!=='cell')return; if(cell.busy){cell.timer=setTimeout(runPending,150);return}
+  let st=cell.pending; cell.pending=null; if(st==null)return;
+  cell.busy=true;
+  try{
+    if(st==='seg'||!cell.cand){
+      const net=await ensureNet();
+      const s=+$('scaleSel').value; let aw=Math.round(orig.width*s),ah=Math.round(orig.height*s);
+      const cap=3000/Math.max(aw,ah); if(cap<1){aw=Math.round(aw*cap);ah=Math.round(ah*cap)}
+      const oc=document.createElement('canvas');oc.width=aw;oc.height=ah;const c=oc.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';c.drawImage(img,0,0,aw,ah);
+      cell.rgba=c.getImageData(0,0,aw,ah).data;cell.aw=aw;cell.ah=ah;cell.scale=aw/orig.width;
+      status('Segmenting nuclei…');prog(0);const t0=performance.now();
+      cell.cand=await CD34Cell.predict(net,cell.rgba,aw,ah,{minProb:0.3,onProgress:f=>{prog(f);status('Segmenting nuclei… '+Math.round(f*100)+'%')},yieldFn:()=>new Promise(r=>setTimeout(r,0))});
+      cell.deconv=CD34Cell.deconvolveHDAB(cell.rgba,aw*ah);cell.overrides={};
+      status(`Segmentation done in ${((performance.now()-t0)/1000).toFixed(1)} s (${tf.getBackend()})`);st='nms';
+    }
+    if(st==='nms'){cell.seg=CD34Cell.nms(cell.cand,+$('probT').value,+$('nmsT').value);cell.overrides={};st='measure'}
+    if(st==='measure'){cell.meas=CD34Cell.measure(cell.seg,cell.deconv,cellParams());if($('ringAuto').checked){$('ringT').value=cell.meas.ringW;syncCell()}st='classify'}
+    if(st==='classify'){CD34Cell.classify(cell.meas,cellParams())}
+    cellCount();
+  }catch(e){console.error(e);status('Error: '+e.message);prog(0)}
+  finally{cell.busy=false}
+}
+function cellCount(){
+  if(!cell.meas){drawOverlay();return}
+  const m=cell.meas,s=cell.scale,cls=new Uint8Array(m.n+1);const c={pos:0,neg:0,vessel:0,ignored:0,corr:0,rescued:0};
+  const ar=roi||{x:0,y:0,w:orig.width,h:orig.height};
+  for(let l=1;l<=m.n;l++){const ce=m.cells[l];if(!ce)continue;const x=ce.cx/s,y=ce.cy/s;
+    if(!inRect(x,y,ar)||isExc(x,y)){cls[l]=4;continue}
+    let k=ce.auto; if(vesselRects.some(r=>inRect(x,y,r)))k='vessel';
+    const ov=cell.overrides[l]; if(ov){k=ov;c.corr++}
+    cls[l]=CLS_CODE[k];
+    const wgt=ce.rescued?ce.est:1;
+    if(k==='pos'){c.pos+=wgt;if(ce.rescued)c.rescued+=wgt}else if(k==='neg')c.neg++;else if(k==='vessel')c.vessel++;else c.ignored++;}
+  cell.cls=cls;cell.counts=c;
+  stats.raw=(c.pos+c.neg)?c.pos/(c.pos+c.neg)*100:0;stats.bracket=(c.pos+c.neg)?bracket(stats.raw):'Not run';
+  const diam=2*m.medRadius/s;
+  $('cellDetail').innerHTML=`Nuclei segmented: ${m.nNuclei.toLocaleString()} · median nuclear diameter ${diam.toFixed(1)} px on screen (${(2*m.medRadius).toFixed(1)} px to model) · ring ${m.ringW} px · vessels auto-detected: ${m.vesselComps} · endothelial/vessel cells excluded: ${c.vessel} · DAB-obscured cells counted: ${c.rescued} · manual corrections: ${c.corr}`;
+  $('nucSizeNote').textContent=(2*m.medRadius<11)?'Nuclei look small for the model (median < 11 px). Try a larger image scale.':(2*m.medRadius>32)?'Nuclei look large for the model (median > 32 px). Try a smaller image scale.':'Nuclear size is in the model\u2019s working range.';
+  updateFields();updateReport();cellDraw();
+}
+function cellDraw(){
+  if(!loaded)return;const w=ann.width,h=ann.height;actx.clearRect(0,0,w,h);actx.drawImage(orig,0,0);
+  if(overlay&&cell.meas&&cell.cls){
+    const m=cell.meas,aw=cell.aw,ah=cell.ah,lab=m.labels,cls=cell.cls,op=$('copT').value/100,fill=$('ovStyle').value==='fill';
+    const oc=document.createElement('canvas');oc.width=aw;oc.height=ah;const c=oc.getContext('2d');const im=c.createImageData(aw,ah),d=im.data;
+    const col=[null,[37,99,235],[245,158,11],[147,51,234],[150,150,150]];
+    for(let y=0;y<ah;y++)for(let x=0;x<aw;x++){const i=y*aw+x,l=lab[i];
+      if(l){const k=cls[l];if(!k)continue;const edge=x===0||y===0||x===aw-1||y===ah-1||lab[i-1]!==l||lab[i+1]!==l||lab[i-aw]!==l||lab[i+aw]!==l;
+        if(edge||fill){const cc=col[k],j=i*4;d[j]=cc[0];d[j+1]=cc[1];d[j+2]=cc[2];d[j+3]=Math.round(255*op*(edge?1:(k===4?0.25:k===2?0.6:0.45)))}}
+      else if(m.vesselPix[i]&&$('vesselChk').checked){const j=i*4;d[j]=147;d[j+1]=51;d[j+2]=234;d[j+3]=Math.round(90*op)}}
+    c.putImageData(im,0,0);actx.imageSmoothingEnabled=false;actx.drawImage(oc,0,0,w,h);actx.imageSmoothingEnabled=true;
+  }
+  drawRects();
+}
+function labelAt(p){const m=cell.meas;if(!m)return 0;const s=cell.scale;const x=Math.round(p.x*s),y=Math.round(p.y*s);
+  for(let r=0;r<=3;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=cell.aw||yy>=cell.ah)continue;const l=m.labels[yy*cell.aw+xx];if(l&&m.cells[l])return l}return 0}
+function cellClick(p){const l=labelAt(p);if(!l)return;const cyc=['pos','neg','vessel','ignore',null];const cur=cell.overrides[l]||null;const nx=cyc[(cyc.indexOf(cur)+1)%cyc.length];if(nx)cell.overrides[l]=nx;else delete cell.overrides[l];cellCount();cellHover(p)}
+function cellHover(p){const l=labelAt(p);if(!l){$('hoverInfo').innerHTML='&nbsp;';return}const c=cell.meas.cells[l];const name={1:'negative',2:'CD34+',3:'vessel / endothelial',4:'ignored / outside ROI'}[cell.cls?cell.cls[l]:0]||'';
+  $('hoverInfo').textContent=c.rescued?`Cell #${l}: DAB-obscured cell (no visible nucleus), area ${Math.round(c.area)} px, counted as ${c.est} cell(s) → ${name}`:`Cell #${l}: ${name}${cell.overrides[l]?' (manual)':''} · ring DAB+ ${(c.ringFrac*100).toFixed(0)}% · coverage ${(c.coverage*100).toFixed(0)}% · ring on vessel ${(c.vesselFrac*100).toFixed(0)}% · nuclear elongation ${c.elong.toFixed(1)} · area ${Math.round(c.area)} px`}
+function clearOverrides(){cell.overrides={};cellCount()}
+function downloadCellCSV(){if(!cell.meas)return;const m=cell.meas,s=cell.scale;const rows=[['cell_id','x_px','y_px','area_px','nuclear_elongation','ring_dab_fraction','ring_coverage','ring_on_vessel_fraction','dab_obscured','auto_class','manual_class','final_class']];
+  const name={1:'neg',2:'pos',3:'vessel',4:'ignored'};
+  for(let l=1;l<=m.n;l++){const c=m.cells[l];if(!c)continue;rows.push([l,(c.cx/s).toFixed(1),(c.cy/s).toFixed(1),Math.round(c.area/(s*s)),c.elong.toFixed(2),c.ringFrac.toFixed(3),c.coverage.toFixed(3),c.vesselFrac.toFixed(3),c.rescued?1:0,c.auto,cell.overrides[l]||'',name[cell.cls[l]]||''])}
+  csvDownload(rows,'cd34_cells.csv')}
 </script>
 <div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
