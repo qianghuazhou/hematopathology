@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Schistocyte Counter v3 (cell-based)</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#d1d5db;
+  --accent:#7f1d1d; --blue:#2563eb; --red:#dc2626; --green:#16a34a; --orange:#f59e0b;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:white;border-bottom:1px solid var(--line);padding:16px 22px} h1{margin:0;font-size:23px}.subtitle{font-size:13px;color:var(--muted);margin-top:5px}
+main{display:grid;grid-template-columns:350px 1fr;gap:14px;padding:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:13px;font-weight:bold;margin:9px 0 4px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;background:white}textarea{min-height:90px}
+button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 10px;margin:3px 2px;cursor:pointer;font-size:13px}button.active,button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.blue{background:var(--blue);color:white;border-color:var(--blue)}button.green{background:var(--green);color:white;border-color:var(--green)}button.red{background:#fee2e2;color:#991b1b;border-color:#fecaca}button:disabled{opacity:.5;cursor:not-allowed}.small{font-size:12px;color:var(--muted);line-height:1.35}.btnrow{display:flex;flex-wrap:wrap;gap:4px}
+.viewer{background:white;border:1px solid var(--line);border-radius:12px;padding:12px}.canvasWrap{position:relative;background:#222;border-radius:10px;overflow:auto;max-height:72vh;text-align:center}canvas{max-width:100%;height:auto;cursor:crosshair;background:#eee}.results{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.metric{background:#f3f4f6;border-radius:10px;padding:10px}.metric .lab{font-size:12px;color:var(--muted)}.metric .val{font-size:22px;font-weight:bold;margin-top:3px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.redDot{background:var(--red)}.blueDot{background:var(--blue)}.orangeDot{background:var(--orange)}.greenDot{background:var(--green)}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{border-bottom:1px solid #e5e7eb;padding:6px;text-align:left}.note{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:9px;font-size:12px;line-height:1.35}.brackets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.brackets button{margin:0}.brackets button.active{background:#111827;color:white}.status{font-size:12px;padding:8px;border-radius:8px;background:#f3f4f6;margin-top:8px}.rangeRow{display:grid;grid-template-columns:1fr 58px;gap:8px;align-items:center}.rangeRow output{text-align:right;font-size:12px;color:var(--muted)}
+@media(max-width:950px){main{grid-template-columns:1fr}.results{grid-template-columns:1fr 1fr}.canvasWrap{max-height:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+.pinkDot{background:#db2777}.greyDot{background:#9ca3af}.progress{height:8px;background:#f3f4f6;border-radius:5px;overflow:hidden;margin:6px 0}.progress i{display:block;height:100%;width:0;background:var(--green)}
+.brackets button.active{background:#111827;color:white}
+</style>
+<link rel="stylesheet" href="css/legacy-bridge.css">
+</head>
+<body class="legacy cat-utilities">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting">Reporting tools</a>
+        <a href="index.html#utilities" aria-current="page">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#utilities">Utilities</a> / <span aria-current="page">Schistocyte Counter v3</span></nav></div>
+
+<header>
+  <h1>Schistocyte Counter v3 (cell-based)</h1>
+  <div class="subtitle">Segments every red cell, measures its shape and flags schistocyte forms by ICSH morphology (helmet, triangular, keratocyte, fragment; microspherocytes only with other forms). You review and correct each flag. Processing stays in the browser.</div>
+</header>
+<main>
+<aside>
+  <div class="card">
+    <h2>1. Case / image</h2>
+    <label>Image upload (one field at a time)</label><input type="file" id="upload" accept="image/*">
+    <label>Case / slide</label><input type="text" id="caseId" placeholder="Optional" oninput="updateAll()">
+    <label>Region assessed</label>
+    <select id="region" onchange="updateAll()">
+      <option>well-spread monolayer fields</option><option>representative monolayer field</option><option>area of optimal RBC separation</option><option>user-selected fields</option>
+    </select>
+    <p class="small">Previous versions: <a href="schistocyte_assisted_counter_v2.html">v2 (circle detection, manual marking)</a> · <a href="schistocyte_manual_counter.html">manual counter</a></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Automated detection</h2>
+    <div class="btnrow"><button id="detectBtn" class="green" onclick="detect()" disabled>Detect cells</button><button onclick="clearDetection()">Clear detection</button></div>
+    <label>Foreground sensitivity: <output id="sensVal">0</output></label>
+    <input id="sens" type="range" min="-30" max="30" value="0" oninput="sensVal.value=this.value;scheduleDetect()">
+    <label>Expected RBC diameter: <output id="diamVal">auto</output></label>
+    <input id="diam" type="range" min="0" max="80" value="0" oninput="diamVal.value=+this.value?this.value+' px':'auto';scheduleDetect()">
+    <label><input type="checkbox" id="splitChk" checked onchange="scheduleDetect()" style="width:auto"> Split touching cells</label>
+    <label>Small-cell cut-off: <output id="smallVal">0.80</output> × normal RBC</label>
+    <input id="small" type="range" min="0.6" max="0.95" step="0.01" value="0.8" oninput="smallVal.value=(+this.value).toFixed(2);reclassify()">
+    <div id="status" class="status">Upload an image to start.</div>
+    <p class="small">Schistocytes are smaller than intact red cells (ICSH). Cells under the cut-off with sharp corners, straight borders or horns are flagged. Cells touching the image edge, white cells and platelets are left out.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Review</h2>
+    <div class="btnrow">
+      <button id="modeCycle" class="active" onclick="setMode('cycle')">Click cell to change class</button>
+      <button id="modeAddRbc" onclick="setMode('addRbc')">Add missed RBC</button>
+      <button id="modeAddSch" onclick="setMode('addSch')">Add missed schistocyte</button>
+      <button id="modeErase" onclick="setMode('erase')">Erase added mark</button>
+    </div>
+    <p class="small">Clicking a cell cycles: schistocyte → uncertain → normal RBC → excluded → automatic.</p>
+    <div class="legend">
+      <span><span class="dot greenDot"></span>RBC</span>
+      <span><span class="dot redDot"></span>Schistocyte</span>
+      <span><span class="dot pinkDot"></span>Microspherocyte</span>
+      <span><span class="dot orangeDot"></span>Uncertain</span>
+      <span><span class="dot greyDot"></span>Excluded (edge, WBC, platelet)</span>
+      <span><span class="dot blueDot"></span>Added mark</span>
+    </div>
+    <label><input type="checkbox" id="showRbc" checked onchange="draw()" style="width:auto"> Show normal RBC outlines</label>
+    <div class="btnrow"><button onclick="undoLast()">Undo</button><button onclick="clearCorrections()">Clear corrections</button></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Multi-field tally</h2>
+    <p class="small">ICSH recommends counting about 1000 red cells. Add each reviewed field, then load the next image.</p>
+    <div class="progress"><i id="tallyBar"></i></div>
+    <div class="small" id="tallyText">0 of 1000 red cells counted.</div>
+    <div class="btnrow"><button class="blue" onclick="addField()">Add this field to the tally</button><button onclick="removeLastField()">Remove last field</button><button class="red" onclick="resetTally()">Clear tally</button></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Final bracket (optional)</h2>
+    <div class="brackets" id="bracketButtons"></div>
+  </div>
+
+  <div class="note">Decision-support only, not a validated diagnostic device. The shape rules were tested on synthetic smear images, not against expert counts. Review every flag; schistocyte identification remains a morphologic judgement.</div>
+</aside>
+
+<section>
+  <div class="card results">
+    <div class="metric"><div class="lab">RBCs counted (tally + field)</div><div class="val" id="rbcCount">0</div></div>
+    <div class="metric"><div class="lab">Schistocytes</div><div class="val" id="schCount">0</div></div>
+    <div class="metric"><div class="lab">Schistocyte %</div><div class="val" id="pct">0%</div></div>
+    <div class="metric"><div class="lab">Uncertain</div><div class="val" id="uncCount">0</div></div>
+    <div class="metric"><div class="lab">This field</div><div class="val" id="fieldCount">0</div></div>
+  </div>
+  <div class="viewer">
+    <h2>Image annotation</h2>
+    <div class="canvasWrap"><canvas id="canvas"></canvas></div>
+    <div class="small" id="hoverInfo">&nbsp;</div>
+  </div>
+  <div class="card">
+    <h2>Count summary</h2>
+    <table class="table" id="fieldTable"></table>
+  </div>
+  <div class="card">
+    <h2>Report text</h2>
+    <textarea id="report"></textarea>
+    <div class="btnrow">
+      <button class="green" onclick="copyReport()">Copy report</button>
+      <button class="blue" onclick="downloadAnnotated()">Download annotated image</button>
+      <button onclick="downloadCSV()">Export CSV</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="small" style="padding-left:18px;margin:0">
+      <li><b>Foreground.</b> Red cells absorb green light, so the green channel is thresholded (Otsu, with the sensitivity offset). Central pallor holes are filled.</li>
+      <li><b>White cells and platelets.</b> Purple pixels (blue above red, darker than background) mark nuclei and platelets; those objects are left out.</li>
+      <li><b>Separating cells.</b> A distance transform gives one peak per cell. Peaks are merged when there is no narrowing (neck) between them, and an object no larger than one cell keeps a single peak. A marker-controlled watershed then splits touching cells. Arc-shaped pieces of one pale cell are re-joined.</li>
+      <li><b>Shape.</b> For each cell: size relative to the median intact red cell (convex outline), circularity, solidity, sharp convex corners, longest straight border, depth of the deepest notch and central pallor.</li>
+      <li><b>Class.</b> Keratocyte: deep notch between two horns. Triangular: three sharp corners. Helmet: a straight border with corners. Fragment: small and irregular. Microspherocyte: small, round, dense, no pallor; counted only when other schistocyte forms are present. Borderline small cells are marked uncertain and stay in the denominator only.</li>
+      <li><b>Result.</b> % schistocytes = schistocytes / all red cells counted, across the fields in the tally plus the current field.</li>
+    </ol>
+    <p class="small">References: Zini G, d'Onofrio G, Briggs C, et al. ICSH recommendations for identification, diagnostic value, and quantitation of schistocytes. Int J Lab Hematol 2012;34:107–16. Zini G, d'Onofrio G, Erber WN, et al. 2021 update of the 2012 ICSH recommendations for identification, diagnostic value, and quantitation of schistocytes: impact and revisions. Int J Lab Hematol 2021;43:1264–71.</p>
+  </div>
+</section>
+</main>
+<script src="js/rbc_cellmodel.js"></script>
+<script src="js/schistocyte_app.js"></script>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
+</body>
+</html>
