@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nuclear IHC Cell Estimator</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#d1d5db;
+  --accent:#1f2937; --blue:#2563eb; --amber:#f59e0b; --green:#22c55e; --red:#ef4444;
+}
+*{box-sizing:border-box}
+:root{color-scheme:light}
+input[type=text],select,option,textarea{color:var(--ink,#111827)!important;background-color:#fff!important}
+select{text-overflow:ellipsis}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--accent);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:22px} header p{margin:6px 0 0;color:#d1d5db;font-size:14px}
+main{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+h2{font-size:16px;margin:0 0 10px} h3{font-size:14px;margin:0 0 8px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px;background:#fff}
+input[type=range]{width:100%} textarea{min-height:110px;resize:vertical}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;margin:3px 2px}
+button:hover{background:#eef2f7}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.active{background:var(--accent);color:#fff;border-color:var(--accent)}.danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.btnrow{display:flex;flex-wrap:wrap;gap:4px}.small{font-size:12px;color:var(--muted);line-height:1.35}.warn{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:10px;font-size:13px;line-height:1.35}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#eef2f7;border-radius:10px;padding:10px}.metric .lab{font-size:12px;color:var(--muted)}.metric .val{font-size:20px;font-weight:700;margin-top:3px}
+.canvases{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}canvas{width:100%;max-height:72vh;object-fit:contain;background:#eee;border:1px solid #ddd;border-radius:8px;cursor:crosshair}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.amber{background:var(--amber)}.purple{background:#9333ea}.poscell{background:#ff1744}.grey{background:#999}.blue{background:var(--blue)}.green{background:var(--green)}.red{background:var(--red)}
+.brackets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.brackets button{width:100%;margin:0}
+.status{font-size:12px;color:var(--muted);margin-top:8px}.bar{height:6px;background:#eef2f7;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}input[type=checkbox]{margin-right:6px;vertical-align:-2px}
+@media(max-width:1050px){main{grid-template-columns:1fr}.canvases{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+.dot.g1{background:#facc15}.dot.g2{background:#f97316}.dot.g3{background:#dc2626}.dot.teal{background:#0d9488}
+.dist{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px;background:#eef2f7}.dist i{display:block;height:100%}
+.pattern{margin-top:10px;background:#eef2f7;border-radius:10px;padding:10px;font-size:13px;line-height:1.4}.pattern:empty{display:none}
+.btnrow button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+<link rel="stylesheet" href="css/legacy-bridge.css">
+</head>
+<body class="legacy cat-utilities">
+<div class="topbar" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#3B3F8F"/><circle cx="21" cy="14" r="7" fill="#C2456F" fill-opacity="0.85"/><circle cx="15" cy="23" r="6" fill="#3B3F8F" fill-opacity="0.7"/></svg>
+        Hematopathology Resources
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="index.html#reporting">Reporting tools</a>
+        <a href="index.html#utilities" aria-current="page">Utilities</a>
+        <a href="index.html#references">References</a>
+        <a href="RCReview/RCReview_index.html">Education</a>
+        <a class="nav-search" href="index.html#searchInput">Search <kbd>/</kbd></a>
+      </nav>
+    </div>
+  </div>
+<div class="legacy-shell"><nav class="legacy-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#utilities">Utilities</a> / <span aria-current="page">Nuclear IHC Cell Estimator</span></nav></div>
+
+<header>
+  <h1 id="pageTitle">Nuclear IHC Cell Estimator</h1>
+  <p>Cell-based model: StarDist nuclear segmentation on a stain-normalised image, then per-nucleus DAB optical density graded negative / 1+ / 2+ / 3+. Ki-67 index, p53 pattern, H-score and hotspot. Runs in your browser; the image never leaves your computer.</p>
+</header>
+<main>
+<aside>
+  <div class="card">
+    <h2>Model</h2>
+    <p class="small" id="modelNote">Counts positive nuclei over all segmented nuclei in the tumour region. Uses TensorFlow.js (WebGL when available).</p>
+    <div id="cellStatus" class="status">Model not loaded</div>
+    <div class="bar"><i id="cellProg"></i></div>
+    <p class="small">Original colour-threshold tools: <a href="ki67_automated_estimator.html">Ki-67 v1</a> · <a href="p53_estimator.html">p53 v1</a> · <a href="Tumor_ROI_Smart_Assist_Layer.html">nuclear DAB v1</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Case / image</h2>
+    <label>Assay</label>
+    <select id="assay" onchange="setAssay(this.value)">
+      <option value="ki67">Ki-67 proliferation index</option>
+      <option value="p53">p53 pattern</option>
+      <option value="nuclear">Other nuclear stain (MUM1, BCL6, MYC, cyclin D1, SOX11, TdT…)</option>
+    </select>
+    <label>Upload IHC image</label><input type="file" id="upload" accept="image/*">
+    <label>Case / block</label><input type="text" id="caseId" placeholder="Optional" oninput="updateReport()">
+    <div id="stainWrap"><label>Stain</label><select id="stainName" onchange="updateReport()">
+      <option>MUM1/IRF4</option><option>BCL6</option><option>c-MYC</option><option>Cyclin D1</option><option>SOX11</option><option>TdT</option><option>LEF1</option><option>FOXP1</option><option>ER</option><option>PR</option><option>Other nuclear stain</option></select></div>
+    <label>Region assessed</label><select id="region" onchange="updateReport()"><option>representative tumour area</option><option>tumour-rich region of interest</option><option>hotspot</option><option>whole image</option></select>
+  </div>
+
+  <div class="card">
+    <h2>Regions</h2>
+    <label>Shape</label><select id="shapeType" onchange="cancelPoly()"><option value="rect">Rectangle (drag)</option><option value="poly">Polygon (click points, double-click to close)</option></select>
+    <div class="btnrow" style="margin-top:6px"><button id="modeRoi" class="active" onclick="setMode('roi')">Tumour ROI</button><button id="modeExclude" onclick="setMode('exclude')">Exclude</button><button id="modeControl" class="p53only" onclick="setMode('control')">Internal control</button><button id="modeInspect" onclick="setMode('inspect')">Inspect / correct</button></div>
+    <p class="small">With no ROI drawn, the whole image is counted. Several ROIs can be drawn; excludes are subtracted. <span class="p53only">Draw "Internal control" around stromal cells or lymphocytes to check that staining worked (needed to call a null pattern).</span> In "Inspect / correct", click a nucleus to cycle 3+ → 2+ → 1+ → negative → excluded → automatic.</p>
+    <div class="btnrow"><button onclick="finishPoly()" id="finishBtn" disabled>Finish polygon</button><button onclick="undoShape()">Undo last region</button><button onclick="clearShapes()">Clear regions</button><button onclick="clearOverrides()">Clear corrections</button><button class="danger" onclick="resetAll()">Reset all</button></div>
+    <div class="legend"><span><i class="dot green"></i>ROI</span><span><i class="dot red"></i>Exclude</span><span class="p53only"><i class="dot teal"></i>Control</span><span><i class="dot blue"></i>negative</span><span><i class="dot g1"></i>1+</span><span><i class="dot g2"></i>2+</span><span><i class="dot g3"></i>3+</span><span><i class="dot grey"></i>excluded / outside</span><span class="p53only"><i class="dot purple"></i>cytoplasmic DAB</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Cell model settings</h2>
+    <label>Image scale for nuclei</label>
+    <select id="scaleSel" onchange="cellStage('seg')">
+      <option value="0.5">0.5× (high-res 60–80× images)</option>
+      <option value="1" selected>1× (40× scan, nuclei ~15–25 px)</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2× (20× scan / small nuclei)</option>
+    </select>
+    <p class="small" id="nucSizeNote">The model expects nuclei about 15–25 px across. Check the median nucleus size after a run.</p>
+    <label><input type="checkbox" id="recolChk" checked onchange="cellStage('seg')"> Stain-normalise before segmentation (DAB and haematoxylin nuclei shown to the network as H&amp;E nuclei)</label>
+    <label>Nucleus probability threshold: <span id="probVal">0.50</span></label><input type="range" id="probT" min="0.30" max="0.90" step="0.01" value="0.50" oninput="syncCell(); cellStage('nms')">
+    <label>Nucleus overlap (NMS): <span id="nmsVal">0.30</span></label><input type="range" id="nmsT" min="0.10" max="0.60" step="0.01" value="0.30" oninput="syncCell(); cellStage('nms')">
+    <label>1+ (weak) nuclear DAB OD: <span id="t1Val">0.20</span></label><input type="range" id="t1T" min="0.05" max="0.60" step="0.01" value="0.20" oninput="syncCell(); cellStage('classify')">
+    <label>2+ (moderate) nuclear DAB OD: <span id="t2Val">0.40</span></label><input type="range" id="t2T" min="0.10" max="1.00" step="0.01" value="0.40" oninput="syncCell(); cellStage('classify')">
+    <label>3+ (strong) nuclear DAB OD: <span id="t3Val">0.60</span></label><input type="range" id="t3T" min="0.20" max="1.50" step="0.01" value="0.60" oninput="syncCell(); cellStage('classify')">
+    <label id="posRuleWrap">Count as positive<select id="posRule" onchange="cellCount()"><option value="1">1+ or stronger (any nuclear staining)</option><option value="2">2+ or stronger</option><option value="3">3+ only</option></select></label>
+    <label><input type="checkbox" id="spindleChk" checked onchange="syncCell(); cellStage('classify')"> Exclude spindle nuclei (stroma, endothelium)</label>
+    <label>Spindle elongation (length:width): <span id="spVal">3.0</span></label><input type="range" id="spT" min="2" max="6" step="0.1" value="3" oninput="syncCell(); cellStage('classify')">
+    <label>Exclude nuclei smaller than: <span id="minAVal">off</span></label><input type="range" id="minAT" min="0" max="0.8" step="0.05" value="0" oninput="syncCell(); cellStage('classify')">
+    <p class="small">Fraction of the median nuclear area. Use it to leave small lymphocytes out when the tumour cells are large.</p>
+    <div class="p53only">
+      <label>Cytoplasmic DAB OD (flag): <span id="cyVal">0.20</span></label><input type="range" id="cyT" min="0.05" max="0.80" step="0.01" value="0.20" oninput="syncCell(); cellStage('classify')">
+    </div>
+    <label>Overlay</label><select id="ovStyle" onchange="drawOverlay()"><option value="contour">Nuclear contours</option><option value="fill">Filled nuclei</option></select>
+    <label>Overlay opacity: <span id="copVal">75</span>%</label><input type="range" id="copT" min="10" max="100" step="5" value="75" oninput="syncCell(); drawOverlay()">
+    <div class="btnrow"><button onclick="toggleOverlay()" class="ovBtn active">Overlay on</button><button onclick="resetCellSettings()">Reset settings</button></div>
+  </div>
+
+  <div class="card ki67only">
+    <h2>Hotspot</h2>
+    <label><input type="checkbox" id="hotChk" onchange="cellCount()"> Find hotspot (highest index among the nearest cells)</label>
+    <label>Cells in hotspot: <span id="hotKVal">500</span></label><input type="range" id="hotK" min="100" max="2000" step="50" value="500" oninput="$('hotKVal').textContent=this.value;cellCount()">
+    <p class="small">The hotspot is the area holding this many counted cells with the highest positive fraction, searched on a grid inside the ROI. Counting 500–1000 cells is usual practice.</p>
+  </div>
+
+  <div class="card p53only">
+    <h2>p53 pattern rules</h2>
+    <label>Preset</label>
+    <select id="p53Preset" onchange="applyP53Preset()">
+      <option value="solid">Solid-tumour style: strong 3+ in ≥80% = overexpression</option>
+      <option value="lymphoma">Lymphoma series style: positive ≥50% = overexpression</option>
+      <option value="myeloid">Myeloid marrow style: strong 3+ in ≥10% = overexpression</option>
+      <option value="custom">Custom</option>
+    </select>
+    <label>Overexpression measure</label><select id="overMetric" onchange="markCustom()"><option value="strong">% strong (3+) nuclei</option><option value="modstrong">% moderate-to-strong (2+/3+) nuclei</option><option value="any">% any positive nuclei</option></select>
+    <label>Overexpression cut-off: <span id="overVal">80</span>%</label><input type="range" id="overT" min="1" max="100" step="1" value="80" oninput="markCustom()">
+    <label>Null cut-off (any positive below): <span id="nullVal">1</span>%</label><input type="range" id="nullT" min="0" max="10" step="0.5" value="1" oninput="markCustom()">
+    <label>Cytoplasmic pattern cut-off: <span id="cytoCutVal">50</span>% of cells</label><input type="range" id="cytoCutT" min="10" max="90" step="5" value="50" oninput="markCustom()">
+    <p class="small">Published cut-offs differ by tumour type and antibody. These presets are starting points; use the cut-off your laboratory has validated. The suggested pattern needs your review of tumour nuclei and internal controls.</p>
+  </div>
+
+  <div class="card" id="finalCard">
+    <h2>Final estimate</h2>
+    <div class="nonp53"><div class="brackets" id="bracketGrid"></div>
+    <label>Final estimate slider: <span id="manualVal">Not set</span></label><input type="range" min="0" max="100" step="1" id="manualSlider" value="0" oninput="setManual(this.value + '%')"></div>
+    <div class="p53only"><div class="btnrow" id="p53Final"></div></div>
+  </div>
+</aside>
+<section>
+  <div class="card">
+    <div class="metrics">
+      <div class="metric"><div class="lab" id="m1lab">Positive nuclei</div><div class="val" id="rawPct">0%</div></div>
+      <div class="metric"><div class="lab" id="m2lab">Algorithm bracket</div><div class="val" id="algoBracket">Not run</div></div>
+      <div class="metric"><div class="lab">Final</div><div class="val" id="finalEstimate">Not set</div></div>
+      <div class="metric"><div class="lab">Positive / counted nuclei</div><div class="val" id="cellPix">0</div></div>
+    </div>
+    <div class="dist" id="distBar"></div>
+    <div class="small" id="distText" style="margin-top:6px"></div>
+    <div class="pattern p53only" id="patternBox"></div>
+    <div class="small" id="cellDetail" style="margin-top:8px"></div>
+  </div>
+  <div class="canvases">
+    <div class="box"><h3>Original image</h3><canvas id="origCanvas"></canvas></div>
+    <div class="box"><h3>Annotated image: segmented nuclei</h3><canvas id="annCanvas"></canvas><div class="small" id="hoverInfo">&nbsp;</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>Report text</h2><textarea id="report"></textarea>
+    <div class="btnrow"><button class="primary" onclick="copyReport()">Copy report</button><button onclick="downloadAnnotated()">Download annotated image</button><button onclick="downloadCSV()">Export summary CSV</button><button onclick="downloadCellCSV()">Export cell CSV</button></div>
+  </div>
+  <div class="warn"><b>Use note:</b> Decision-support only, not validated diagnostic AI. Nuclear segmentation uses StarDist weights trained on H&amp;E (2D_versatile_he) applied to a stain-normalised copy of the IHC image; the grading thresholds are optical-density rules, not a trained classifier, and have not been validated against pathologist counts. The model cannot tell tumour from non-tumour cells: draw the tumour region and exclude non-tumour areas. Check the overlay and correct cells before using the number.</div>
+  <div class="card" style="margin-top:14px">
+    <h2>How the model works</h2>
+    <ol class="small" style="padding-left:18px;margin:0">
+      <li><b>Colour deconvolution.</b> The image is split into haematoxylin and DAB optical density (Ruifrok &amp; Johnston H-DAB vectors).</li>
+      <li><b>Stain normalisation for segmentation.</b> A copy of the image is redrawn as pseudo-H&amp;E: haematoxylin and DAB nuclear signal both become haematoxylin-coloured nuclei. This lets the H&amp;E-trained network find pale counterstained nuclei and dark brown positive nuclei equally. Measurements always come from the original image.</li>
+      <li><b>Nuclear segmentation.</b> StarDist (star-convex polygons, 32 rays) in TensorFlow.js, then non-maximum suppression.</li>
+      <li><b>Nuclear DAB.</b> For each nucleus, the mean DAB optical density is taken over the nuclear core (the outer 30% of the radius is left out so membrane or cytoplasmic staining at the edge does not count as nuclear). Nuclei are graded negative, 1+, 2+ or 3+ by three thresholds (defaults 0.20 / 0.40 / 0.60, as in QuPath positive cell detection).</li>
+      <li><b>Exclusions.</b> Spindle nuclei (elongation above the set ratio) and, optionally, nuclei much smaller than the median are left out of the denominator.</li>
+      <li><b>Results.</b> % positive, intensity distribution, H-score (1×%1+ + 2×%2+ + 3×%3+, 0–300) and Allred-style score. Ki-67: optional hotspot of the K nearest cells. p53: a pattern suggestion (overexpression, null, cytoplasmic, wild-type) from the cut-offs set, with an internal control check.</li>
+    </ol>
+    <p class="small">References: Schmidt U, Weigert M, et al. Cell detection with star-convex polygons. MICCAI 2018. Ruifrok AC, Johnston DA. Quantification of histochemical staining by color deconvolution. Anal Quant Cytol Histol 2001;23:291–9. Bankhead P, et al. QuPath: open source software for digital pathology image analysis. Sci Rep 2017;7:16878. Köbel M, et al. Optimized p53 immunohistochemistry is an accurate predictor of TP53 mutation in ovarian carcinoma. J Pathol Clin Res 2016;2:247–58.</p>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+<script src="js/cd34_cellmodel.js"></script>
+<script src="js/ihc_cellmodel.js"></script>
+<script src="js/nuclear_ihc_app.js"></script>
+<div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
+</body>
+</html>

@@ -449,6 +449,10 @@
     }
   };
 
+  // shared helpers for the other cell-based tools (js/ihc_cellmodel.js, js/megakaryocyte_cellmodel.js)
+  CD34Cell._ringMap = ringMap; CD34Cell._components = components; CD34Cell._morph = morph;
+  CD34Cell._shapeStats = shapeStats; CD34Cell._rasterSpans = rasterSpans; CD34Cell._polyOf = polyOf;
+
   if (typeof module !== 'undefined' && module.exports) module.exports = CD34Cell;
   else root.CD34Cell = CD34Cell;
 })(typeof self !== 'undefined' ? self : this);
