@@ -56,6 +56,28 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
     <div class="btnbar"><button class="secondary" onclick="suggestFromText()">Auto-suggest fields from text</button><button class="secondary" onclick="normalTemplate()">Insert normal template</button><button class="secondary" onclick="clearDescription()">Clear description</button></div>
   </div>
 
+  <div class="card" id="mkAssist">
+    <h2>Image assist (beta): detect and measure megakaryocytes</h2>
+    <p class="sub">Optional. Upload an H&amp;E trephine or clot section field. The tool finds megakaryocytes, measures nuclear size, lobes, hyperchromasia and clustering, and suggests values for the structured fields below. Nothing changes until you press Apply. The image stays in your browser.</p>
+    <div class="row"><div><label>H&amp;E image</label><input type="file" id="mkUpload" accept="image/*"></div>
+      <div><label>Scale (µm per pixel, 0 = estimate)</label><input type="number" id="mkUm" value="0" min="0" step="0.01" onchange="mkDetect()"></div></div>
+    <div class="row3">
+      <div><label>Nuclear threshold shift</label><input type="number" id="mkSens" value="0" step="0.02" onchange="mkDetect()"></div>
+      <div><label>Minimum MK nucleus (µm²)</label><input type="number" id="mkMinNuc" value="90" step="10" onchange="mkDetect()"></div>
+      <div><label>High-power field (mm²)</label><input type="number" id="mkHpf" value="0.237" step="0.001" onchange="mkUpdate()"></div>
+    </div>
+    <div class="row"><div><label>Your normal range per HPF: low</label><input type="number" id="mkLo" value="2" step="0.5" onchange="mkUpdate()"></div><div><label>high</label><input type="number" id="mkHi" value="4" step="0.5" onchange="mkUpdate()"></div></div>
+    <p class="sub" style="margin-top:6px">The scale is estimated by assuming ordinary marrow nuclei are about 7.5 µm across; enter the true µm/pixel of your camera for exact sizes. 0.237 mm² is one field of a 40× objective with a 22 mm eyepiece. The normal range is a common rule of thumb; use your own laboratory's.</p>
+    <div class="btnbar"><button onclick="mkDetect()">Detect</button><button class="secondary" id="mkModeToggle" onclick="mkSetMode('toggle')">Click: count / do not count</button><button class="secondary" id="mkModeAdd" onclick="mkSetMode('add')">Click: add missed MK</button><button class="secondary" onclick="mkClear()">Clear corrections</button></div>
+    <div class="small" id="mkStatus" style="margin:8px 0">No image loaded.</div>
+    <canvas id="mkCanvas" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#eee;cursor:crosshair"></canvas>
+    <div class="small" id="mkHover">&nbsp;</div>
+    <div class="result" id="mkMetrics" style="margin-top:8px">Detected megakaryocytes are outlined green; candidates that failed the cytoplasm test are grey and dashed.</div>
+    <table style="margin-top:10px"><thead><tr><th>Field</th><th>Suggested</th><th>Current</th></tr></thead><tbody id="mkSuggest"></tbody></table>
+    <div class="btnbar" style="margin-top:10px"><button onclick="mkApply()">Apply suggestions to the structured fields</button><button class="secondary" onclick="mkAddText()">Add count to the description</button></div>
+    <p class="sub" style="margin-top:8px">Limits: tested on synthetic marrow images only. Micromegakaryocytes, emperipolesis and cytoplasmic granularity are not assessed and are better seen at high power or on CD61/CD42b. Crowded or crushed areas, osteoclasts and tangentially cut cells can mislead; check every outline.</p>
+  </div>
+
   <div class="card">
     <h2>2. Structured morphology</h2><p class="sub"><strong>Framework:</strong> WHO-HAEM5 / ICC 2022 (current diagnostic standards); CAM 2026 (proposed recommendations). Morphology is descriptive and supportive, not a standalone disease diagnosis.</p>
     <p class="sub">Describe number, maturation, cytology, clustering and marrow context. Classification is based on these features.</p>
@@ -300,6 +322,8 @@ function resetForm(){document.querySelectorAll('select').forEach(s=>s.selectedIn
 function copyReport(){navigator.clipboard.writeText(el('report').textContent)}
 updateITP();
 </script>
+<script src="js/megakaryocyte_cellmodel.js"></script>
+<script src="js/megakaryocyte_image_assist.js"></script>
 <div class="site-footer"><div class="wrap">© 2026 Dr. Steven Zhou, MD, FRCPC. All rights reserved.</div></div>
 </body>
 </html>
